@@ -605,18 +605,31 @@ describe('Justus', () => {
   it('gives the first level of every skill for free and the other levels the EXP of the learning time', () => {
     const exp = justus().skills.map((s) => s.costs.map((c) => c.exp));
     expect(exp).toEqual([
-      [0, 103200, 207000, 310800, 414600],
-      [0, 181200, 362400, 544200, 725400],
-      [0, 207000, 414600, 621600, 829200],
-      [0, 108600, 217200, 326400, 435000, 544200, 652800, 762000, 870600, 979800],
+      [0, 103200, 207360, 311040, 414720],
+      [0, 181440, 362880, 544320, 725760],
+      [0, 207360, 414720, 622080, 829440],
+      [0, 108900, 217740, 326640, 435480, 544320, 653220, 762060, 870960, 979800],
     ]);
-    expect(exp.flat().reduce((sum, e) => sum + e, 0)).toBe(9817800);
+    expect(exp.flat().reduce((sum, e) => sum + e, 0)).toBe(9823440);
     for (const skill of justus().skills) {
       expect(skill.costs[0]).toEqual({ level: 1, exp: 0, books: 0 });
       expect(skill.costs.map((c) => c.level)).toEqual(
         Array.from({ length: skill.maxLevel }, (_, i) => i + 1),
       );
     }
+  });
+
+  it('has an icon file for every skill and for the talent', () => {
+    const { skills, talent } = justus();
+    const icons = [...skills, talent!].map((s) => s.img);
+    expect(icons).toEqual([
+      '/images/experts/Justus/skills/Justus-GloriousGains.png',
+      '/images/experts/Justus/skills/Justus-TreasureSeeker.png',
+      '/images/experts/Justus/skills/Justus-MasterDiplomat.png',
+      '/images/experts/Justus/skills/Justus-FortuneWayfarer.png',
+      '/images/experts/Justus/skills/Justus-FormerGlory.png',
+    ]);
+    for (const icon of icons) expect(existsSync(join(__dirname, '../..', icon))).toBe(true);
   });
 
   it('gates the levels of Glorious Gains and Treasure Seeker by affinity level', () => {
@@ -693,9 +706,25 @@ describe('Justus', () => {
     expect(rows.reduce((sum, l) => sum + (l.advancementCost ?? 0), 0)).toBe(440);
   });
 
-  it('has no stat bonus and no power on its affinity levels, which the data does not hold yet', () => {
+  it('has the stat bonus of each of its 100 affinity levels, ending at its base bonus', () => {
+    const rows = justus().affinityLevels;
+    expect(rows.map((l) => l.statBonus)).toEqual([
+      1.58, 1.65, 1.73, 1.8, 1.88, 1.95, 2.03, 2.1, 2.18, 2.85, 2.93, 3.0, 3.08, 3.15, 3.23, 3.3,
+      3.38, 3.45, 3.53, 4.2, 4.28, 4.35, 4.43, 4.5, 4.58, 4.65, 4.73, 4.8, 4.88, 5.55, 5.63, 5.7,
+      5.78, 5.85, 5.93, 6.0, 6.08, 6.15, 6.23, 6.9, 6.98, 7.05, 7.13, 7.2, 7.28, 7.35, 7.43, 7.5,
+      7.58, 8.25, 8.33, 8.4, 8.48, 8.55, 8.63, 8.7, 8.78, 8.85, 8.93, 9.6, 9.68, 9.75, 9.83, 9.9,
+      9.98, 10.05, 10.13, 10.2, 10.28, 10.95, 11.03, 11.1, 11.18, 11.25, 11.33, 11.4, 11.48, 11.55,
+      11.63, 12.3, 12.38, 12.45, 12.53, 12.6, 12.68, 12.75, 12.83, 12.9, 13.05, 13.65, 13.73, 13.8,
+      13.88, 13.95, 14.03, 14.1, 14.18, 14.25, 14.33, 15.0,
+    ]);
+    expect(rows[99].statBonus).toBe(justus().baseBonuses![0].amount);
+    for (let i = 1; i < rows.length; i++) {
+      expect(rows[i].statBonus).toBeGreaterThan(rows[i - 1].statBonus);
+    }
+  });
+
+  it('has no power on its affinity levels, which the data does not hold yet', () => {
     for (const row of justus().affinityLevels) {
-      expect(row.statBonus).toBeUndefined();
       expect(row.levelPower).toBeUndefined();
       expect(row.affinityPower).toBeUndefined();
     }

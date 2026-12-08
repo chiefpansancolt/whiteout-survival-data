@@ -78,8 +78,7 @@ export interface ExpertAffinityLevel {
   level: number;
   affinityRequired: number;
   advancementCost?: number;
-  /** Absent when the data does not state the stat bonus of the level. */
-  statBonus?: number;
+  statBonus: number;
   levelPower?: number;
   affinityPower?: number;
   affinityPowerAfterAdvancement?: number;

@@ -142,8 +142,8 @@ describe('calculateExperts', () => {
       affinity: 6780,
       skillLevels: 4,
       books: 12000,
-      exp: 1035600,
-      learningMinutes: 17260,
+      exp: 1036320,
+      learningMinutes: 17272,
     });
   });
 
