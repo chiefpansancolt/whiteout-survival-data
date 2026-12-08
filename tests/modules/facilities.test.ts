@@ -1,4 +1,4 @@
-import { facilities, FacilityQuery, STARTING_BUILDING_POWER } from '@/modules/facilities';
+import { facilities, FacilityQuery } from '@/modules/facilities';
 import { pets } from '@/modules/pets';
 import { testQueryBaseContract } from '../helpers';
 
@@ -113,9 +113,5 @@ describe('facility power', () => {
     );
     expect(monument.img).toBeUndefined();
     expect(monument.unlockFurnaceLevel).toBeUndefined();
-  });
-
-  it('exports the starting building power every chief has', () => {
-    expect(STARTING_BUILDING_POWER).toBe(400);
   });
 });

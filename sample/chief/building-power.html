@@ -138,7 +138,7 @@
   <p><a href="../index.html">&larr; All sample pages</a></p>
 
 <h1>Building Power Score</h1>
-<p class="sub">Pick the facilities and the level of each building to see the building power of a chief. It uses <code>buildings()</code> and <code>facilities()</code>, and starts from <code>STARTING_BUILDING_POWER</code>.</p>
+<p class="sub">Pick the facilities and the level of each building to see the building power of a chief. It uses <code>buildings()</code> and <code>facilities()</code>.</p>
 
 <div class="summary" id="summary"></div>
 
@@ -151,7 +151,6 @@
 
 <script id="power-data" type="application/json">
 {
-  "startingPower": 400,
   "facilities": [
     {
       "id": "hero-hall",
@@ -3847,10 +3846,9 @@
     const facilityPower = sum(DATA.facilities, powerOfFacility);
     const categoryPower = CATEGORIES.map((c) => [c, sum(buildingsIn(c), powerOfBuilding)]);
     const total =
-      DATA.startingPower + facilityPower + categoryPower.reduce((t, entry) => t + entry[1], 0);
+      facilityPower + categoryPower.reduce((t, entry) => t + entry[1], 0);
     document.getElementById('summary').innerHTML =
       summaryCard('Total building power', total, 'total') +
-      summaryCard('Starting', DATA.startingPower) +
       summaryCard('Facilities', facilityPower) +
       categoryPower.map((entry) => summaryCard(entry[0], entry[1])).join('');
   }

@@ -6,7 +6,7 @@ the game and how much power it adds.
 ## Usage
 
 ```ts
-import { facilities, STARTING_BUILDING_POWER } from "whiteout-survival-data";
+import { facilities } from "whiteout-survival-data";
 
 const heroHall = facilities().findByName("Hero Hall");
 console.log(heroHall?.description);
@@ -17,7 +17,6 @@ console.log(matches.map((facility) => facility.name)); // [ 'Enlistment Office' 
 console.log(facilities().count()); // 10
 
 console.log(heroHall?.power); // 50
-console.log(STARTING_BUILDING_POWER); // 400
 ```
 
 ## Query methods
@@ -38,8 +37,7 @@ Box, Enlistment Office, and Monument.
 These buildings have no upgrade levels and no build cost. A `Building` entry would leave `levels`
 and `maxLevelLabel` empty, so facilities use their own minimal shape.
 
-Each chief starts with `STARTING_BUILDING_POWER` (400) of building power. A facility adds its
-`power` on top of that:
+A facility with a known `power` adds it to the building power of a chief:
 
 | Facility         | Power |
 | ---------------- | ----- |

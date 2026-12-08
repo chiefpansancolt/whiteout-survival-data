@@ -25,7 +25,6 @@ import {
   serverTimeline,
   serverTimelineStatus,
   skins,
-  STARTING_BUILDING_POWER,
   troopPower,
   troops,
 } from '../src';
@@ -102,7 +101,6 @@ console.log('\n--- Facilities ---');
 console.log('total facilities:', facilities().count());
 console.log('Arena description:', facilities().findByName('Arena')?.description);
 console.log('Arena power:', facilities().findByName('Arena')?.power);
-console.log('Starting building power:', STARTING_BUILDING_POWER);
 
 console.log('\n--- Heroes ---');
 console.log('total heroes:', heroes().count());
