@@ -180,23 +180,25 @@ interface BuffEntry {
   source: BuffSource;
 }
 
-const HERO_BUFF_STAT_KEYS: Record<string, string> = {
-  'Training Speed': 'training-speed',
-  'Research Speed': 'research-speed',
-  'Healing Speed': 'healing-speed',
-  'Building Upgrade Speed': 'construction-speed',
-  'Gathering Speed (Iron)': 'iron-gathering-speed',
-  'Gathering Speed (Wood)': 'wood-gathering-speed',
-  'Gathering Speed (Coal)': 'coal-gathering-speed',
-  'Gathering Speed (Meat)': 'meat-gathering-speed',
-  'Mine Output (Iron)': 'iron-mine-output',
-  'Mine Output (Coal)': 'coal-mine-output',
-  'Sawmill Output': 'sawmill-output',
-  "Hunter's Hut Output": 'hunters-hut-output',
-  'March Speed (Hunting)': 'hunting-march-speed',
-  'March Speed (Wilderness)': 'wilderness-march-speed',
-  'Stamina Cost Reduction': 'stamina-cost-reduction',
-  'Resource Consumption Reduction': 'resource-consumption-reduction',
+const HERO_BUFF_STAT_KEYS: Record<string, string[]> = {
+  'Training Speed': ['training-speed'],
+  'Research Speed': ['research-speed'],
+  'Healing Speed': ['healing-speed'],
+  'Building Upgrade Speed': ['construction-speed'],
+  'Gathering Speed (Iron)': ['iron-gathering-speed'],
+  'Gathering Speed (Wood)': ['wood-gathering-speed'],
+  'Gathering Speed (Coal)': ['coal-gathering-speed'],
+  'Gathering Speed (Meat)': ['meat-gathering-speed'],
+  'Mine Output (Iron)': ['iron-mine-output'],
+  'Mine Output (Coal)': ['coal-mine-output'],
+  'Sawmill Output': ['sawmill-output'],
+  "Hunter's Hut Output": ['hunters-hut-output'],
+  'March Speed (Hunting)': ['hunting-march-speed'],
+  'March Speed (Wilderness)': ['wilderness-march-speed'],
+  'Stamina Cost Reduction': ['stamina-cost-reduction'],
+  'Resource Consumption Reduction': ['resource-consumption-reduction'],
+  'Attack and Defense': ['troops-attack', 'troops-defense'],
+  'Lethality and Health': ['troops-lethality', 'troops-health'],
 };
 
 /** These skills only apply while you use the hero, so they add nothing to the city total. */
@@ -449,8 +451,10 @@ function heroEntries(profile: BuffProfile): BuffEntry[] {
       const label = `Hero: ${hero.name}, Skill: ${skill.name} Lv ${level}`;
       return skill.levels[level - 1].effects
         .filter((effect) => effect.name in HERO_BUFF_STAT_KEYS)
-        .map((effect) =>
-          entry('hero', hero.id, label, HERO_BUFF_STAT_KEYS[effect.name], 'percent', effect.amount),
+        .flatMap((effect) =>
+          HERO_BUFF_STAT_KEYS[effect.name].map((statKey) =>
+            entry('hero', hero.id, label, statKey, 'percent', effect.amount),
+          ),
         );
     });
   });
