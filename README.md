@@ -208,7 +208,7 @@ This is what the data does not hold yet. Each module README gives the detail.
 - **Items.** 28 items have no icon: the shared Blueprint and the furniture of the six entertainment
   buildings other than the Farm, the Climbing Gym, and the Yoga Studio. See
   [Items](src/modules/items/README.md).
-- **Skins.** The 43 newest skins have no `img`. See [Skins](src/modules/skins/README.md).
+- **Skins.** The 39 newest skins have no `img`. See [Skins](src/modules/skins/README.md).
 - **Facilities.** The Monument has no `img` and no `unlockFurnaceLevel`. See
   [Facilities](src/modules/facilities/README.md).
 - **Buildings.** The nine entertainment buildings have no `img`. See

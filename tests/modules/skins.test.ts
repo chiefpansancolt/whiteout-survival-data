@@ -162,13 +162,17 @@ describe('Skins with the stat and source stated by the package owner', () => {
     },
   );
 
-  it('has no icon for the 43 new skins and an icon file for every other skin', () => {
+  it('has no icon for the 39 new skins and an icon file for every other skin', () => {
+    const iconIds = ['helios-outpost', 'phantom-waltz', 'nightmare-mansion', 'bountiful-banqueter'];
     const withoutImg = skins()
       .get()
       .filter((s) => s.img === undefined);
     expect(withoutImg.map((s) => s.id).sort()).toEqual(
-      [...stated.map((s) => s[0]), ...nocturnalIds, ...newSkinIds].sort(),
+      [...stated.map((s) => s[0]), ...nocturnalIds, ...newSkinIds]
+        .filter((id) => !iconIds.includes(id))
+        .sort(),
     );
+    for (const id of iconIds) expect(skins().find(id)!.img).toBe(`/images/skins/${id}.png`);
     for (const skin of skins()
       .get()
       .filter((s) => s.img !== undefined)) {

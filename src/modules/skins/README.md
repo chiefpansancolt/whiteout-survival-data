@@ -53,7 +53,7 @@ slug.
 
 ## Notes
 
-The 43 skins added most recently have no `img`, because no icon exists for them yet. The skins
+The 39 skins added most recently have no `img`, because no icon exists for them yet. The skins
 `tundra-adventure` and `wing-of-the-icy-wind` keep their ids and icons. Their names are
 `Tundra Adventurer` and `Wings of the Icy Wind`.
 
