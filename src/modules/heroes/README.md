@@ -131,9 +131,9 @@ stars 1/2/3/4/5.
 
 | Rarity    | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
 | --------- | ------- | ------- | ------- | ------- | ------- |
-| Rare      | 540     | 2,030   | 3,780   | 6,426   | 10,152  |
-| Epic      | 720     | 2,707   | 5,040   | 8,568   | 13,536  |
-| Legendary | 900     | 3,380   | 6,300   | 10,710  | 16,920  |
+| Rare      | 540     | 1,890   | 3,780   | 6,426   | 10,152  |
+| Epic      | 720     | 2,520   | 5,040   | 8,568   | 13,536  |
+| Legendary | 900     | 3,150   | 6,300   | 10,710  | 16,920  |
 
 The Talent skill `powerGain` is a `0` placeholder. The Power per Legendary hero level covers "all 6
 skills", which excludes Talent.

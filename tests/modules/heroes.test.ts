@@ -247,8 +247,8 @@ describe('Generation 0 heroes', () => {
     expect(hammerBurn.levels.map((l) => l.manualsRequired)).toEqual([0, 10, 30, 50, 75]);
   });
 
-  it('gives every Rare skill the confirmed per-level Power Gain table (540/2,030/3,780/6,426/10,152)', () => {
-    const powerByLevel = { 1: 540, 2: 2030, 3: 3780, 4: 6426, 5: 10152 };
+  it('gives every Rare skill the confirmed per-level Power Gain table (540/1,890/3,780/6,426/10,152)', () => {
+    const powerByLevel = { 1: 540, 2: 1890, 3: 3780, 4: 6426, 5: 10152 };
     heroes()
       .byRarity('Rare')
       .get()
@@ -261,8 +261,8 @@ describe('Generation 0 heroes', () => {
       });
   });
 
-  it('gives every Epic skill the confirmed per-level Power Gain table (720/2,707/5,040/8,568/13,536)', () => {
-    const powerByLevel = { 1: 720, 2: 2707, 3: 5040, 4: 8568, 5: 13536 };
+  it('gives every Epic skill the confirmed per-level Power Gain table (720/2,520/5,040/8,568/13,536)', () => {
+    const powerByLevel = { 1: 720, 2: 2520, 3: 5040, 4: 8568, 5: 13536 };
     heroes()
       .byRarity('Epic')
       .get()
@@ -275,8 +275,8 @@ describe('Generation 0 heroes', () => {
       });
   });
 
-  it('gives every Legendary exploration/expedition skill the confirmed per-level Power Gain table (900/3,380/6,300/10,710/16,920)', () => {
-    const powerByLevel = { 1: 900, 2: 3380, 3: 6300, 4: 10710, 5: 16920 };
+  it('gives every Legendary exploration/expedition skill the confirmed per-level Power Gain table (900/3,150/6,300/10,710/16,920)', () => {
+    const powerByLevel = { 1: 900, 2: 3150, 3: 6300, 4: 10710, 5: 16920 };
     heroes()
       .byRarity('Legendary')
       .get()
