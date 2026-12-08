@@ -18,6 +18,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 #### Calculators
 
 - `calculateBuffs()`: every profile starts with the Deployment Capacity of the account.
+- `calculateBuffs()`: the talents of Natalia and Jeronimo add to the troop stats.
 
 ### Changed
 

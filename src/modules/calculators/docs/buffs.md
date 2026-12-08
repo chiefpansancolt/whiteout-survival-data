@@ -188,6 +188,12 @@ and Emerald Warrior of Lumak Bokan. `BUFF_HERO_ONLY_SKILLS` lists them. The gath
 of Smith, Eugene, Charlie, and Cloris count, and so do the skills of Ling Xue, Jasser, Seo-yoon, and
 Zinman.
 
+The talents of Natalia and Jeronimo also count. Each level of Ursus Strength of Natalia gives its
+percent to both `troops-attack` and `troops-defense`. Each level of Natural Leader of Jeronimo gives
+its percent to both `troops-lethality` and `troops-health`. These are the stats of all troops, not
+of one troop type. A talent level unlocks at the hero star of the same number, and you give the
+level that the hero has reached.
+
 A stat that is general to the four resources has no category of its own. The Resource Gathering
 Speed of an Alliance Facility, an Alliance Prestige Building, or a skin counts in each of
 `meat-gathering-speed`, `wood-gathering-speed`, `coal-gathering-speed`, and `iron-gathering-speed`.
