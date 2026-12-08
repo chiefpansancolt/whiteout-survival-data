@@ -28,6 +28,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 #### Game Data
 
 - `skins()`: Avatar Frame names no longer repeat the words Avatar Frame.
+- `skins()`: a new icon for the City Skin Frostflame Knight.
 - `heroes()`: corrected the unlock star of the first Expedition skill for every hero.
 - `heroes()`: corrected skill Power Gain for Rare, Epic, and Legendary heroes.
 
