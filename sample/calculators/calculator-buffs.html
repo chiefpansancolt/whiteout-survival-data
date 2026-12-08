@@ -144,7 +144,7 @@
   const DATA = JSON.parse(document.getElementById('buff-data').textContent);
   const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 4 });
   const round = (v) => Math.round(v * 10000) / 10000;
-  const emptyState = () => ({ prestige: {}, facilities: {}, pack: false, heroSkills: {}, experts: {}, affinity: {}, research: {}, alliance: {}, vip: 0, collection: 0, buildings: {}, skins: [], albums: [], decorations: [], tree: 0, castle: '', orders: [], president: [], pets: [], gear: {}, charms: {} });
+  const emptyState = () => ({ prestige: {}, facilities: {}, pack: false, heroSkills: {}, experts: {}, affinity: {}, research: {}, alliance: {}, vip: 0, vipOn: true, collection: 0, buildings: {}, skins: [], albums: [], decorations: [], tree: 0, castle: '', orders: [], president: [], pets: [], gear: {}, charms: {} });
   let state = emptyState();
   let categoryFilter = '';
   let kind = 'all';
@@ -196,7 +196,7 @@
     DATA.facilities.forEach((f) => {
       f.levels.forEach((l) => { if ((s.facilities[f.id] || []).includes(l.label)) add(l.entries); });
     });
-    if (s.vip) add(DATA.vip[s.vip - 1]);
+    if (s.vip && s.vipOn) add(DATA.vip[s.vip - 1]);
     if (s.collection) add(DATA.collection[s.collection - 1]);
     DATA.buildings.forEach((b) => {
       const label = s.buildings[b.id];
@@ -284,6 +284,7 @@
     DATA.research.forEach((o) => { const l = whole(map(r.research)[o.id], o.levels.length); if (l) out.research[o.id] = l; });
     DATA.alliance.forEach((o) => { const l = whole(map(r.alliance)[o.id], o.levels.length); if (l) out.alliance[o.id] = l; });
     out.vip = whole(r.vip, DATA.vip.length);
+    out.vipOn = r.vipOn !== false;
     out.collection = whole(r.collection, DATA.collection.length);
     out.pack = r.pack === true;
     DATA.prestige.forEach((b) => { const v = map(r.prestige)[b.id]; if (b.tiers.some((x) => x.label === v)) out.prestige[b.id] = v; });
@@ -732,7 +733,8 @@
       })));
     root.append(section('Alliance Prestige Buildings', 'The tier of each prestige building that your alliance holds. One tier for each building. The bonus counts in all four gathering speeds.',
       DATA.prestige.map((b) => row(b.label, labelSelect(b.tiers.map((x) => ({ label: x.label })), state.prestige[b.id], (v) => { state.prestige[b.id] = v; }, 'None')))));
-    root.append(section('VIP', null, [row('VIP level', levelSelect(DATA.vip.length, state.vip, (v) => { state.vip = v; }))]));
+    root.append(section('VIP', 'Turn VIP off to remove its bonuses and keep the level.',
+      [row('VIP level', levelSelect(DATA.vip.length, state.vip, (v) => { state.vip = v; }), el('label', 'inline', 'Active'), (() => { const box = el('input'); box.type = 'checkbox'; box.checked = state.vipOn; box.setAttribute('aria-label', 'VIP active'); box.addEventListener('input', () => { state.vipOn = box.checked; render(); }); refreshers.push(() => { box.checked = state.vipOn; }); return box; })())]));
     root.append(section('Buildings', 'Level label of the Research Center, War Academy, and the three camps.',
       DATA.buildings.map((b) => row(b.label, labelSelect(b.labels.map((l) => ({ label: l.label })), state.buildings[b.id], (v) => { state.buildings[b.id] = v; }, 'None')))));
     root.append(section('Chief Gear', 'The piece worn in each slot. Three pieces of one tier add the Defense set bonus, and six add the Attack set bonus.',
