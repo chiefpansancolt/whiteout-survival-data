@@ -238,6 +238,10 @@ The account gives `march-queue` as a flat number. The starting March Queue is 1 
 and the pack adds 1 more when `marchQueuePack` is `true`. Research and VIP add to the same category.
 `BUFF_STARTING_MARCH_QUEUE` and `BUFF_MARCH_QUEUE_PACK` hold the two numbers.
 
+The account also gives `troops-deployment-capacity` as a flat number. The starting Deployment
+Capacity is 500 for every profile, with no option to turn it off. Experts, buildings, and the other
+sources add to the same category. `BUFF_STARTING_DEPLOYMENT_CAPACITY` holds the number.
+
 The Research Center gives its research speed to `research-speed`. The War Academy gives its research
 speed to the same `research-speed`. Each camp gives its training speed to the general
 `training-speed`, so the three camps add to the Training Speed of research, heroes, and the other

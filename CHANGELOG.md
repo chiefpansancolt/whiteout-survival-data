@@ -14,6 +14,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `facilities()`: the building power of the facilities that have a known value, a constant for the
   starting building power, and the new Monument facility.
 
+#### Calculators
+
+- `calculateBuffs()`: every profile starts with the Deployment Capacity of the account.
+
 ### Changed
 
 #### Game Data
