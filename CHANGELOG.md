@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+#### Game Data
+
+- `heroes()`: corrected the unlock star of the first Expedition skill for every hero.
+
 ## [0.11.0] - 2026-11-25
 
 ### Added

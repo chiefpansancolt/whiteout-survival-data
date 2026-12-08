@@ -122,9 +122,10 @@ skill of every hero. The Talent skill of Jeronimo and Natalia needs no Manuals, 
 level.
 
 `starRequired` is the hero star needed to unlock the skill level. It depends on the skill slot and
-not on the skill. A 1st Exploration skill unlocks its levels at stars 0/1/2/3/4. A 3rd Exploration
-skill or a 2nd Expedition skill needs stars 2/2/2/3/4. The Talent skill of Jeronimo and Natalia
-needs the star of the same number as the level: stars 1/2/3/4/5.
+not on the skill. A 1st Exploration or 1st Expedition skill unlocks its levels at stars 0/1/2/3/4. A
+2nd Exploration or 2nd Expedition skill needs stars 1/1/2/3/4. A 3rd Exploration skill needs stars
+2/2/2/3/4. The Talent skill of Jeronimo and Natalia needs the star of the same number as the level:
+stars 1/2/3/4/5.
 
 `powerGain` is the same for every skill of a rarity, in every slot.
 
