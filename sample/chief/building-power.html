@@ -107,6 +107,19 @@
   .row input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
   label.row { cursor: pointer; }
   .note { color: var(--text-dim); font-size: 0.78rem; margin: 10px 0 0; }
+  .section-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .tool-label { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-dim); }
+  .tool-label select {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+    min-height: 40px;
+  }
+  .tool-status { flex-basis: 100%; font-size: 0.78rem; color: var(--text-dim); }
+  .tool-status:empty { display: none; }
 
   .row.multi { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 8px; }
   .multi-head { display: flex; align-items: center; gap: 10px; }
@@ -3768,6 +3781,8 @@
 
   const INSTANCE_COUNTS = { shelter: 8 };
   const buildingLevels = {};
+  const massLevelChoice = {};
+  const massStatus = {};
   const facilityBuilt = {};
 
   function fmt(value) {
@@ -3897,15 +3912,77 @@
     return INSTANCE_COUNTS[building.id] ? multiBuildingRow(building) : singleBuildingRow(building);
   }
 
+  function levelLabelsIn(category) {
+    const labels = [];
+    for (const building of buildingsIn(category)) {
+      for (const level of building.levels) {
+        if (!labels.includes(level.label)) labels.push(level.label);
+      }
+    }
+    return labels;
+  }
+
+  function sectionTools(category) {
+    const chosen = massLevelChoice[category] || '';
+    const options = ['<option value="">Not built</option>']
+      .concat(
+        levelLabelsIn(category).map(
+          (label) => `<option value="${label}"${label === chosen ? ' selected' : ''}>${label}</option>`,
+        ),
+      )
+      .join('');
+    return `<div class="section-tools">
+      <label class="tool-label">Set all to
+        <select data-mass-select="${category}" aria-label="${category} level for all">${options}</select>
+      </label>
+      <button type="button" data-mass-apply="${category}">Apply</button>
+      <button type="button" data-mass-max="${category}">Max</button>
+      <button type="button" data-mass-clear="${category}">Clear</button>
+      <span class="tool-status">${massStatus[category] || ''}</span>
+    </div>`;
+  }
+
+  function setCategoryLevels(category, label) {
+    const skipped = [];
+    for (const building of buildingsIn(category)) {
+      const index = label === '' ? -1 : building.levels.findIndex((l) => l.label === label);
+      if (label !== '' && index === -1) {
+        skipped.push(building.name);
+        continue;
+      }
+      for (const key of instanceKeys(building)) {
+        if (index === -1) delete buildingLevels[key];
+        else buildingLevels[key] = index;
+      }
+    }
+    massStatus[category] = skipped.length ? 'No level ' + label + ' for ' + skipped.join(', ') + '. Left unchanged.' : '';
+  }
+
+  function setCategoryMax(category) {
+    for (const building of buildingsIn(category)) {
+      for (const key of instanceKeys(building)) buildingLevels[key] = building.levels.length - 1;
+    }
+    massStatus[category] = '';
+  }
+
+  function facilityTools() {
+    return `<div class="section-tools">
+      <button type="button" data-facility-all="true">Select all</button>
+      <button type="button" data-facility-all="false">Select none</button>
+    </div>`;
+  }
+
   function renderSections() {
     const facilitySection = `<div class="section">
       <div class="section-head"><h2>Facilities</h2><span class="subtotal">${fmt(sum(DATA.facilities, powerOfFacility))}</span></div>
+      ${facilityTools()}
       <div class="grid">${DATA.facilities.map(facilityRow).join('')}</div>
       <p class="note">No power is recorded yet for ${DATA.facilitiesWithoutPower.join(', ')}.</p>
     </div>`;
     const buildingSections = CATEGORIES.map(
       (category) => `<div class="section">
         <div class="section-head"><h2>${category}</h2><span class="subtotal">${fmt(sum(buildingsIn(category), powerOfBuilding))}</span></div>
+        ${sectionTools(category)}
         <div class="grid">${buildingsIn(category).map(buildingRow).join('')}</div>
       </div>`,
     ).join('');
@@ -3928,7 +4005,26 @@
     render();
   });
 
+  document.getElementById('sections').addEventListener('input', (event) => {
+    const category = event.target.dataset.massSelect;
+    if (category !== undefined) massLevelChoice[category] = event.target.value;
+  });
+
+  document.getElementById('sections').addEventListener('click', (event) => {
+    const data = event.target.dataset;
+    if (data.massApply !== undefined) setCategoryLevels(data.massApply, massLevelChoice[data.massApply] || '');
+    else if (data.massMax !== undefined) setCategoryMax(data.massMax);
+    else if (data.massClear !== undefined) {
+      massLevelChoice[data.massClear] = '';
+      setCategoryLevels(data.massClear, '');
+    } else if (data.facilityAll !== undefined) {
+      for (const facility of DATA.facilities) facilityBuilt[facility.id] = data.facilityAll === 'true';
+    } else return;
+    render();
+  });
+
   document.getElementById('max-all').addEventListener('click', () => {
+    for (const key of Object.keys(massStatus)) delete massStatus[key];
     for (const building of DATA.buildings) {
       for (const key of instanceKeys(building)) buildingLevels[key] = building.levels.length - 1;
     }
@@ -3937,6 +4033,7 @@
   });
 
   document.getElementById('clear-all').addEventListener('click', () => {
+    for (const key of Object.keys(massStatus)) delete massStatus[key];
     for (const key of Object.keys(buildingLevels)) delete buildingLevels[key];
     for (const key of Object.keys(facilityBuilt)) delete facilityBuilt[key];
     render();
