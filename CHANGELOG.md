@@ -14,6 +14,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `facilities()`: the building power of the facilities that have a known value, and the new Monument
   facility.
 - `heroes()`: the Troop Capacity of each hero level.
+- `experts()`: the stat bonus of each affinity level of Justus.
 - `skins()`: 13 new City Skins with icons, and icons for four existing City Skins.
 
 #### Calculators
@@ -21,6 +22,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `calculateBuffs()`: every profile starts with the Deployment Capacity of the account.
 - `calculateBuffs()`: the talents of Natalia and Jeronimo add to the troop stats.
 - `calculateBuffs()`: VIP can be switched off while the profile keeps its level.
+- `calculateBuffs()`: the affinity of Justus counts, as for the other experts.
 
 ### Changed
 
@@ -28,6 +30,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `skins()`: Avatar Frame, Name Card, and Nameplate names no longer repeat the type.
 - `skins()`: a new icon for the City Skin Frostflame Knight.
+- `experts()`: corrected the skill EXP of Justus and added the icons of his skills and talent.
 - `heroes()`: corrected the unlock star of the first Expedition skill for every hero.
 - `heroes()`: corrected skill Power Gain for Rare, Epic, and Legendary heroes.
 

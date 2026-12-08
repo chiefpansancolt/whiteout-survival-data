@@ -202,8 +202,7 @@ This is what the data does not hold yet. Each module README gives the detail.
   39 heroes of Generations 5 to 17 have a shard `power` of 0. Stars 4 and 5 of Generation 5 are not
   read. The Talent of Jeronimo and Natalia has no star requirement and no power gain. See
   [Heroes](src/modules/heroes/README.md).
-- **Experts.** Justus has no stat bonus or power on his affinity levels, no power on his skills, and
-  no skill icons. The buff calculator rejects his affinity. See
+- **Experts.** Justus has no power on his affinity levels and no power on his skills. See
   [Experts](src/modules/experts/README.md).
 - **Items.** 28 items have no icon: the shared Blueprint and the furniture of the six entertainment
   buildings other than the Farm, the Climbing Gym, and the Yoga Studio. See

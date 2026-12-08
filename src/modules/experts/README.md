@@ -135,21 +135,21 @@ Justus is generation 3, Royal Counselor, with the specialty Expert Growth. His b
 percent Troops Attack and Defense. His `unlockRequirement` is day 360, the day of the generation 6
 heroes. The four skills are Glorious Gains, Treasure Seeker, Master Diplomat, and Fortune Wayfarer,
 and the talent is Former Glory. All four skills have a free first level, and all their levels cost
-73,500 Books of Knowledge and 9,817,800 EXP in all. Master Diplomat and Fortune Wayfarer pay Dynasty
+73,500 Books of Knowledge and 9,823,440 EXP in all. Master Diplomat and Fortune Wayfarer pay Dynasty
 Honor Chests. The talent has the drop table of one chest.
 
 His 100 affinity rows have the affinity and the sigils of each level. The affinity of each level and
 the sigils of the 10 advancement levels are the same as for Holger and Ronne, 513,070 affinity and
-440 sigils in all. The skill EXP of a level is the learning time of the level in seconds.
+440 sigils in all. The skill EXP of a level is the learning time of the level in seconds. Each
+affinity row has a `statBonus`, the Troops Attack and Troops Defense that Justus gives at that
+level, from 1.58 percent at level 1 to his base bonus of 15 percent at level 100.
 
 The data does not hold all values of Justus yet, so the entry has these gaps:
 
-- The affinity rows have no `statBonus`, `levelPower`, or `affinityPower`. `calculateBuffs` throws
-  `Error` for his affinity, because it needs the stat bonus.
+- The affinity rows have no `levelPower` or `affinityPower`.
 - Glorious Gains and Treasure Seeker have a `progressions` entry for the values that the data
   states. Master Diplomat, Fortune Wayfarer, and the talent have no `progressions`, and no skill has
   power.
-- The skills have an empty `img`, because the package has no icons for them.
 
 ### Relationships
 
