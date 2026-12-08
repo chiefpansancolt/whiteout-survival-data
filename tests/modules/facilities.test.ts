@@ -77,7 +77,7 @@ describe('facility unlock levels', () => {
 });
 
 describe('facility power', () => {
-  it('gives the six facilities with a known power their power', () => {
+  it('gives the nine facilities with a known power their power', () => {
     expect(
       facilities()
         .get()
@@ -85,10 +85,13 @@ describe('facility power', () => {
         .map((f) => [f.id, f.power]),
     ).toEqual([
       ['hero-hall', 50],
+      ['dawn-academy', 100],
+      ['beast-cage', 100],
       ['lighthouse', 100],
       ['arena', 100],
       ['chiefs-house', 100],
       ['explorers-cabin', 50],
+      ['enlistment-office', 100],
       ['monument', 100],
     ]);
   });
@@ -98,12 +101,7 @@ describe('facility power', () => {
       .get()
       .filter((f) => f.power === undefined)
       .map((f) => f.id);
-    expect(withoutPower).toEqual([
-      'dawn-academy',
-      'beast-cage',
-      'suggestion-box',
-      'enlistment-office',
-    ]);
+    expect(withoutPower).toEqual(['suggestion-box']);
   });
 
   it('gives the Monument its description and leaves its icon and unlock level out', () => {

@@ -39,17 +39,20 @@ and `maxLevelLabel` empty, so facilities use their own minimal shape.
 
 A facility with a known `power` adds it to the building power of a chief:
 
-| Facility         | Power |
-| ---------------- | ----- |
-| Hero Hall        | 50    |
-| Explorer's Cabin | 50    |
-| Lighthouse       | 100   |
-| Arena            | 100   |
-| Chief's House    | 100   |
-| Monument         | 100   |
+| Facility          | Power |
+| ----------------- | ----- |
+| Hero Hall         | 50    |
+| Explorer's Cabin  | 50    |
+| Lighthouse        | 100   |
+| Arena             | 100   |
+| Chief's House     | 100   |
+| Monument          | 100   |
+| Dawn Academy      | 100   |
+| Beast Cage        | 100   |
+| Enlistment Office | 100   |
 
-The package owner gave these values. Dawn Academy, Beast Cage, Suggestion Box, and Enlistment Office
-have no `power` yet, because no value is known for them.
+The package owner gave these values. Suggestion Box has no `power` yet, because no value is known
+for it.
 
 Enlistment Office replaces troops lost in battle from a reserve pool once the Infirmary's injured
 troops capacity is exceeded. Accumulated Loyalty gates it, and its capacity is four times the

@@ -12,14 +12,16 @@
     "name": "Dawn Academy",
     "img": "/images/facilities/DawnAcademy.png",
     "description": "An Expert System building, unlocked at Furnace Level 25 (Fire Crystal Level 5 era), where Experts recruited during Tundra Trek settle and hold lectures teaching townspeople and soldiers their specialty, providing skill-based town bonuses. Also distributes Trek Supplies daily (20 units at 00:00 UTC, plus 10 more at 08:00 and 16:00 UTC).",
-    "unlockFurnaceLevel": 25
+    "unlockFurnaceLevel": 25,
+    "power": 100
   },
   {
     "id": "beast-cage",
     "name": "Beast Cage",
     "img": "/images/facilities/BeastCage.png",
     "description": "Where beasts captured from the Wilderness are kept (only one of each type can be captured). Tamed pets can be upgraded, advanced, and dispatched on Wilderness treasure hunts; reaching Pet Lv.10 and completing advancement unlocks a special Talent Skill.",
-    "unlockFurnaceLevel": 18
+    "unlockFurnaceLevel": 18,
+    "power": 100
   },
   {
     "id": "lighthouse",
@@ -65,7 +67,8 @@
     "name": "Enlistment Office",
     "img": "/images/facilities/EnlistmentOffice.png",
     "description": "Recruits reserve Troops to replace battle losses once the Infirmary's injured-Troops capacity is exceeded, drawing on accumulated Loyalty (capacity 4x the Infirmary's own). Loyalty accumulates faster the lower it currently is, the fewer severely injured Troops sit in the Infirmary, and the more reserves are waiting to be recruited, stopping once it hits its cap. It's earned from daily mission and gathering rewards (more as Furnace level rises), but only while the Enlistment Office's reserve isn't empty.",
-    "unlockFurnaceLevel": 11
+    "unlockFurnaceLevel": 11,
+    "power": 100
   },
   {
     "id": "monument",
