@@ -7,6 +7,30 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+#### Game Data
+
+- `facilities()`: the building power of the facilities that have a known value, and the new Monument
+  facility.
+- `heroes()`: the Troop Capacity of each hero level.
+- `skins()`: 13 new City Skins with icons, and icons for four existing City Skins.
+
+#### Calculators
+
+- `calculateBuffs()`: every profile starts with the Deployment Capacity of the account.
+- `calculateBuffs()`: the talents of Natalia and Jeronimo add to the troop stats.
+- `calculateBuffs()`: VIP can be switched off while the profile keeps its level.
+
+### Changed
+
+#### Game Data
+
+- `skins()`: Avatar Frame, Name Card, and Nameplate names no longer repeat the type.
+- `skins()`: a new icon for the City Skin Frostflame Knight.
+- `heroes()`: corrected the unlock star of the first Expedition skill for every hero.
+- `heroes()`: corrected skill Power Gain for Rare, Epic, and Legendary heroes.
+
 ## [0.11.0] - 2026-11-25
 
 ### Added

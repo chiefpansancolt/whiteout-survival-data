@@ -93,6 +93,7 @@ export interface HeroLevel {
   furnaceLevelRequired: number;
   xpRequired: number;
   power: number;
+  troopCapacity: number;
 }
 
 export interface Hero {

@@ -53,6 +53,7 @@ profile gives one category, `march-queue`.
 | `allianceFacilities` | `Record<facilityId, level[]>`            | The levels of each Alliance Facility that your alliance holds, such as `{ construction: [1, 3] }`.                                                                             |
 | `alliancePrestige`   | `Record<buildingId, tierName>`           | The tier of each Alliance Prestige Building that your alliance holds, such as `{ 'championship-statue': 'Gold' }`. One tier for each building.                                 |
 | `vipLevel`           | `number`                                 | VIP level, 0 to 12.                                                                                                                                                            |
+| `vipActive`          | `boolean`                                | Set to `false` to switch VIP off and keep the level. VIP is on when this is not set.                                                                                           |
 | `marchQueuePack`     | `boolean`                                | `true` when the March Queue pack was bought. It adds 1 March Queue.                                                                                                            |
 | `buildingLevels`     | `Record<buildingId, levelLabel>`         | The level label of a building, such as `"30"` or `"FC 10"`.                                                                                                                    |
 | `skins`              | `string[]`                               | Ids of the skins that you own.                                                                                                                                                 |
@@ -188,6 +189,12 @@ and Emerald Warrior of Lumak Bokan. `BUFF_HERO_ONLY_SKILLS` lists them. The gath
 of Smith, Eugene, Charlie, and Cloris count, and so do the skills of Ling Xue, Jasser, Seo-yoon, and
 Zinman.
 
+The talents of Natalia and Jeronimo also count. Each level of Ursus Strength of Natalia gives its
+percent to both `troops-attack` and `troops-defense`. Each level of Natural Leader of Jeronimo gives
+its percent to both `troops-lethality` and `troops-health`. These are the stats of all troops, not
+of one troop type. A talent level unlocks at the hero star of the same number, and you give the
+level that the hero has reached.
+
 A stat that is general to the four resources has no category of its own. The Resource Gathering
 Speed of an Alliance Facility, an Alliance Prestige Building, or a skin counts in each of
 `meat-gathering-speed`, `wood-gathering-speed`, `coal-gathering-speed`, and `iron-gathering-speed`.
@@ -237,6 +244,10 @@ stats and are not in the result.
 The account gives `march-queue` as a flat number. The starting March Queue is 1 for every profile,
 and the pack adds 1 more when `marchQueuePack` is `true`. Research and VIP add to the same category.
 `BUFF_STARTING_MARCH_QUEUE` and `BUFF_MARCH_QUEUE_PACK` hold the two numbers.
+
+The account also gives `troops-deployment-capacity` as a flat number. The starting Deployment
+Capacity is 500 for every profile, with no option to turn it off. Experts, buildings, and the other
+sources add to the same category. `BUFF_STARTING_DEPLOYMENT_CAPACITY` holds the number.
 
 The Research Center gives its research speed to `research-speed`. The War Academy gives its research
 speed to the same `research-speed`. Each camp gives its training speed to the general

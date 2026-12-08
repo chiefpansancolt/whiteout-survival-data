@@ -54,20 +54,24 @@ covers level 80 only.
 
 The data is in `data/chief/heroes.json`. Each hero has these fields.
 
-| Field             | Meaning                                                                    |
-| ----------------- | -------------------------------------------------------------------------- |
-| `rarity`          | `Rare`, `Epic`, or `Legendary`                                             |
-| `class`           | `Infantry`, `Lancer`, or `Marksman`                                        |
-| `subClass`        | `Growth` or `Combat`, stored for each hero                                 |
-| `generation`      | 0 for the pre-Legendary heroes, 1 to 17 for Legendary heroes               |
-| `stats`           | Level 80, 5-star stats: `exploration` and `expedition`                     |
-| `skills`          | `exploration[]`, `expedition[]`, and an optional `talent`                  |
-| `exclusiveWeapon` | Legendary heroes only: bonus stats, `power`, `levels`, and two skills      |
-| `shardCosts`      | 5 stars of 6 tier costs, with `total`, `power`, and `tierPower`            |
-| `powerAtStarZero` | Star Power at star 0, set for 29 heroes                                    |
-| `shardSources`    | Where the shards come from                                                 |
-| `shardImg`        | Shard icon, set for 30 heroes                                              |
-| `levels`          | 80 entries of `furnaceLevelRequired`, `xpRequired`, and cumulative `power` |
+| Field             | Meaning                                                                      |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `rarity`          | `Rare`, `Epic`, or `Legendary`                                               |
+| `class`           | `Infantry`, `Lancer`, or `Marksman`                                          |
+| `subClass`        | `Growth` or `Combat`, stored for each hero                                   |
+| `generation`      | 0 for the pre-Legendary heroes, 1 to 17 for Legendary heroes                 |
+| `stats`           | Level 80, 5-star stats: `exploration` and `expedition`                       |
+| `skills`          | `exploration[]`, `expedition[]`, and an optional `talent`                    |
+| `exclusiveWeapon` | Legendary heroes only: bonus stats, `power`, `levels`, and two skills        |
+| `shardCosts`      | 5 stars of 6 tier costs, with `total`, `power`, and `tierPower`              |
+| `powerAtStarZero` | Star Power at star 0, set for 29 heroes                                      |
+| `shardSources`    | Where the shards come from                                                   |
+| `shardImg`        | Shard icon, set for 30 heroes                                                |
+| `levels`          | 80 entries of `furnaceLevelRequired`, `xpRequired`, `power`, `troopCapacity` |
+
+Each hero level has a cumulative `power` and a `troopCapacity`, the Troop Capacity that the hero
+gives at that level. `troopCapacity` is the same for every hero and goes from 65 at level 1 to
+13,470 at level 80.
 
 The data holds 65 heroes. Generation 0 has 13 pre-Legendary heroes (4 Rare, 9 Epic). Legendary
 Generations 1 to 17 have 52 heroes. Generation 1 has 4, because Jeronimo and Natalia are both
@@ -122,17 +126,18 @@ skill of every hero. The Talent skill of Jeronimo and Natalia needs no Manuals, 
 level.
 
 `starRequired` is the hero star needed to unlock the skill level. It depends on the skill slot and
-not on the skill. A 1st Exploration skill unlocks its levels at stars 0/1/2/3/4. A 3rd Exploration
-skill or a 2nd Expedition skill needs stars 2/2/2/3/4. The Talent skill of Jeronimo and Natalia
-needs the star of the same number as the level: stars 1/2/3/4/5.
+not on the skill. A 1st Exploration or 1st Expedition skill unlocks its levels at stars 0/1/2/3/4. A
+2nd Exploration or 2nd Expedition skill needs stars 1/1/2/3/4. A 3rd Exploration skill needs stars
+2/2/2/3/4. The Talent skill of Jeronimo and Natalia needs the star of the same number as the level:
+stars 1/2/3/4/5.
 
 `powerGain` is the same for every skill of a rarity, in every slot.
 
 | Rarity    | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
 | --------- | ------- | ------- | ------- | ------- | ------- |
-| Rare      | 540     | 2,030   | 3,780   | 6,426   | 10,152  |
-| Epic      | 720     | 2,707   | 5,040   | 8,568   | 13,536  |
-| Legendary | 900     | 3,380   | 6,300   | 10,710  | 16,920  |
+| Rare      | 540     | 1,890   | 3,780   | 6,426   | 10,152  |
+| Epic      | 720     | 2,520   | 5,040   | 8,568   | 13,536  |
+| Legendary | 900     | 3,150   | 6,300   | 10,710  | 16,920  |
 
 The Talent skill `powerGain` is a `0` placeholder. The Power per Legendary hero level covers "all 6
 skills", which excludes Talent.

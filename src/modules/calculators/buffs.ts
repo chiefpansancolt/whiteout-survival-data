@@ -44,6 +44,7 @@ export const BUFF_COLLECTION_MAX_LEVEL = COLLECTION_MAX_LEVEL;
 export const BUFF_EXPERT_ADVANCEMENT_INTERVAL = 10;
 export const BUFF_CHARMS_PER_GEAR_SLOT = 3;
 export const BUFF_STARTING_MARCH_QUEUE = 1;
+export const BUFF_STARTING_DEPLOYMENT_CAPACITY = 500;
 export const BUFF_MARCH_QUEUE_PACK = 1;
 
 const EXPERT_BUFFS: Record<string, { progression: string; statKeys: string[]; unit: BuffUnit }[]> =
@@ -179,23 +180,25 @@ interface BuffEntry {
   source: BuffSource;
 }
 
-const HERO_BUFF_STAT_KEYS: Record<string, string> = {
-  'Training Speed': 'training-speed',
-  'Research Speed': 'research-speed',
-  'Healing Speed': 'healing-speed',
-  'Building Upgrade Speed': 'construction-speed',
-  'Gathering Speed (Iron)': 'iron-gathering-speed',
-  'Gathering Speed (Wood)': 'wood-gathering-speed',
-  'Gathering Speed (Coal)': 'coal-gathering-speed',
-  'Gathering Speed (Meat)': 'meat-gathering-speed',
-  'Mine Output (Iron)': 'iron-mine-output',
-  'Mine Output (Coal)': 'coal-mine-output',
-  'Sawmill Output': 'sawmill-output',
-  "Hunter's Hut Output": 'hunters-hut-output',
-  'March Speed (Hunting)': 'hunting-march-speed',
-  'March Speed (Wilderness)': 'wilderness-march-speed',
-  'Stamina Cost Reduction': 'stamina-cost-reduction',
-  'Resource Consumption Reduction': 'resource-consumption-reduction',
+const HERO_BUFF_STAT_KEYS: Record<string, string[]> = {
+  'Training Speed': ['training-speed'],
+  'Research Speed': ['research-speed'],
+  'Healing Speed': ['healing-speed'],
+  'Building Upgrade Speed': ['construction-speed'],
+  'Gathering Speed (Iron)': ['iron-gathering-speed'],
+  'Gathering Speed (Wood)': ['wood-gathering-speed'],
+  'Gathering Speed (Coal)': ['coal-gathering-speed'],
+  'Gathering Speed (Meat)': ['meat-gathering-speed'],
+  'Mine Output (Iron)': ['iron-mine-output'],
+  'Mine Output (Coal)': ['coal-mine-output'],
+  'Sawmill Output': ['sawmill-output'],
+  "Hunter's Hut Output": ['hunters-hut-output'],
+  'March Speed (Hunting)': ['hunting-march-speed'],
+  'March Speed (Wilderness)': ['wilderness-march-speed'],
+  'Stamina Cost Reduction': ['stamina-cost-reduction'],
+  'Resource Consumption Reduction': ['resource-consumption-reduction'],
+  'Attack and Defense': ['troops-attack', 'troops-defense'],
+  'Lethality and Health': ['troops-lethality', 'troops-health'],
 };
 
 /** These skills only apply while you use the hero, so they add nothing to the city total. */
@@ -448,8 +451,10 @@ function heroEntries(profile: BuffProfile): BuffEntry[] {
       const label = `Hero: ${hero.name}, Skill: ${skill.name} Lv ${level}`;
       return skill.levels[level - 1].effects
         .filter((effect) => effect.name in HERO_BUFF_STAT_KEYS)
-        .map((effect) =>
-          entry('hero', hero.id, label, HERO_BUFF_STAT_KEYS[effect.name], 'percent', effect.amount),
+        .flatMap((effect) =>
+          HERO_BUFF_STAT_KEYS[effect.name].map((statKey) =>
+            entry('hero', hero.id, label, statKey, 'percent', effect.amount),
+          ),
         );
     });
   });
@@ -464,9 +469,18 @@ function accountEntries(profile: BuffProfile): BuffEntry[] {
     'flat',
     BUFF_STARTING_MARCH_QUEUE,
   );
-  if (!profile.marchQueuePack) return [start];
+  const startingDeploymentCapacity = entry(
+    'account',
+    'starting-deployment-capacity',
+    'Account: Starting Deployment Capacity',
+    'troops-deployment-capacity',
+    'flat',
+    BUFF_STARTING_DEPLOYMENT_CAPACITY,
+  );
+  if (!profile.marchQueuePack) return [start, startingDeploymentCapacity];
   return [
     start,
+    startingDeploymentCapacity,
     entry(
       'account',
       'march-queue-pack',
@@ -613,7 +627,7 @@ function alliancePrestigeEntries(profile: BuffProfile): BuffEntry[] {
 function vipEntries(profile: BuffProfile): BuffEntry[] {
   const level = profile.vipLevel ?? 0;
   checkLevel('vipLevel', level, BUFF_VIP_MAX_LEVEL);
-  if (level === 0) return [];
+  if (level === 0 || profile.vipActive === false) return [];
   return vip()
     .find(`vip-${level}`)!
     .bonuses.map((bonus) =>

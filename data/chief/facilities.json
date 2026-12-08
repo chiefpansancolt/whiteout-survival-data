@@ -4,49 +4,56 @@
     "name": "Hero Hall",
     "img": "/images/facilities/HeroHall.png",
     "description": "Where you use Platinum and Gold keys to recruit Heroes to your team. Platinum keys open Advanced chests and Gold keys open Epic chests, both yielding heroes, hero shards, exploration and expedition manuals, hero XP, and speedups or resources.",
-    "unlockFurnaceLevel": 4
+    "unlockFurnaceLevel": 4,
+    "power": 50
   },
   {
     "id": "dawn-academy",
     "name": "Dawn Academy",
     "img": "/images/facilities/DawnAcademy.png",
     "description": "An Expert System building, unlocked at Furnace Level 25 (Fire Crystal Level 5 era), where Experts recruited during Tundra Trek settle and hold lectures teaching townspeople and soldiers their specialty, providing skill-based town bonuses. Also distributes Trek Supplies daily (20 units at 00:00 UTC, plus 10 more at 08:00 and 16:00 UTC).",
-    "unlockFurnaceLevel": 25
+    "unlockFurnaceLevel": 25,
+    "power": 100
   },
   {
     "id": "beast-cage",
     "name": "Beast Cage",
     "img": "/images/facilities/BeastCage.png",
     "description": "Where beasts captured from the Wilderness are kept (only one of each type can be captured). Tamed pets can be upgraded, advanced, and dispatched on Wilderness treasure hunts; reaching Pet Lv.10 and completing advancement unlocks a special Talent Skill.",
-    "unlockFurnaceLevel": 18
+    "unlockFurnaceLevel": 18,
+    "power": 100
   },
   {
     "id": "lighthouse",
     "name": "Lighthouse",
     "img": "/images/facilities/Lighthouse.png",
     "description": "Hosts Intelligence missions — rescuing Survivors, hunting beasts, or sending Heroes to investigate a building. Its Searchlight can be upgraded (to a maximum of Level 20) by completing missions, increasing both the quantity and quality of missions available at each refresh.",
-    "unlockFurnaceLevel": 7
+    "unlockFurnaceLevel": 7,
+    "power": 100
   },
   {
     "id": "arena",
     "name": "Arena",
     "img": "/images/facilities/Arena.png",
     "description": "The PvP combat facility where Chiefs challenge each other and climb the ranks. Arena points are earned only by initiating and winning a challenge; losing a challenge you initiated costs no points, and being challenged by someone else never changes your points either way. Wins also earn Arena Tokens for a dedicated store, with rewards on daily and weekly schedules and a weekly seasonal reset.",
-    "unlockFurnaceLevel": 8
+    "unlockFurnaceLevel": 8,
+    "power": 100
   },
   {
     "id": "chiefs-house",
     "name": "Chief's House",
     "img": "/images/facilities/ChiefsHouse.png",
     "description": "Houses Edicts, special town-wide abilities activated by spending Contentment (earned by working Survivors, or purchased with Diamonds): Urgent Mobilization, Rush Job, Comprehensive Care, Double Time, Productivity Day, and Festivities, each with its own Contentment cost and cooldown.",
-    "unlockFurnaceLevel": 6
+    "unlockFurnaceLevel": 6,
+    "power": 100
   },
   {
     "id": "explorers-cabin",
     "name": "Explorer's Cabin",
     "img": "/images/facilities/ExplorersCabin.png",
     "description": "Collects offline Idle rewards once your maximum Idle time is reached (a chest appears above it for direct collection), and otherwise serves as the entry point into Exploration mode.",
-    "unlockFurnaceLevel": 4
+    "unlockFurnaceLevel": 4,
+    "power": 50
   },
   {
     "id": "suggestion-box",
@@ -60,6 +67,13 @@
     "name": "Enlistment Office",
     "img": "/images/facilities/EnlistmentOffice.png",
     "description": "Recruits reserve Troops to replace battle losses once the Infirmary's injured-Troops capacity is exceeded, drawing on accumulated Loyalty (capacity 4x the Infirmary's own). Loyalty accumulates faster the lower it currently is, the fewer severely injured Troops sit in the Infirmary, and the more reserves are waiting to be recruited, stopping once it hits its cap. It's earned from daily mission and gathering rewards (more as Furnace level rises), but only while the Enlistment Office's reserve isn't empty.",
-    "unlockFurnaceLevel": 11
+    "unlockFurnaceLevel": 11,
+    "power": 100
+  },
+  {
+    "id": "monument",
+    "name": "Monument",
+    "description": "Track Milestones and track your puzzle pieces for Tundra Album.",
+    "power": 100
   }
 ]

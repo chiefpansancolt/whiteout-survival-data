@@ -1,6 +1,6 @@
 # Skins
 
-The 234 cosmetic skins of the game: avatar frames, nameplates, and march, city, and teleport skins.
+The 247 cosmetic skins of the game: avatar frames, nameplates, and march, city, and teleport skins.
 Use it to look up a skin, its source, and the stat bonus it grants.
 
 ## Usage
@@ -41,19 +41,23 @@ slug.
 | ------------- | ----- |
 | Avatar Frame  | 80    |
 | March Skin    | 56    |
-| City Skin     | 49    |
+| City Skin     | 62    |
 | Nameplate     | 23    |
 | Name Card     | 14    |
 | Teleport Skin | 6     |
 | Chat          | 4     |
 | Chief Profile | 2     |
 
-`bonus` is a `{ stat, value }` pair, for example `Troops Defense` and `+2%`. It is set on 191 of the
-234 skins. It is `undefined` when a skin grants no stat bonus. The `value` is a string.
+`bonus` is a `{ stat, value }` pair, for example `Troops Defense` and `+2%`. It is set on 204 of the
+247 skins. It is `undefined` when a skin grants no stat bonus. The `value` is a string.
 
 ## Notes
 
-The 43 skins added most recently have no `img`, because no icon exists for them yet. The skins
+The name of an Avatar Frame, a Name Card, or a Nameplate does not repeat its type, so the frame
+`helios-lion-avatar-frame` is named `Helios Lion`. The `description` keeps the in-game item text,
+such as `[Helios Lion Avatar Frame]`. The ids keep the type text.
+
+The 39 skins added most recently have no `img`, because no icon exists for them yet. The skins
 `tundra-adventure` and `wing-of-the-icy-wind` keep their ids and icons. Their names are
 `Tundra Adventurer` and `Wings of the Icy Wind`.
 

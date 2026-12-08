@@ -100,6 +100,7 @@ for (const name of [
 console.log('\n--- Facilities ---');
 console.log('total facilities:', facilities().count());
 console.log('Arena description:', facilities().findByName('Arena')?.description);
+console.log('Arena power:', facilities().findByName('Arena')?.power);
 
 console.log('\n--- Heroes ---');
 console.log('total heroes:', heroes().count());

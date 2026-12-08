@@ -79,7 +79,7 @@ notes on where the data came from. The counts below are the number of entries ea
 | Factory                   | Entries | Description                                                                   | Details                                                  |
 | ------------------------- | ------- | ----------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `buildings()`             | 27      | Every building with its per-level cost, build time, power, and requirements   | [README](src/modules/buildings/README.md)                |
-| `facilities()`            | 9       | Buildings that have no upgrade levels                                         | [README](src/modules/facilities/README.md)               |
+| `facilities()`            | 10      | Buildings that have no upgrade levels                                         | [README](src/modules/facilities/README.md)               |
 | `fireCrystalTable()`      | 8       | Fire Crystals and Refined Fire Crystals each building needs for FC 1 to FC 10 | [README](src/modules/fire-crystal-table/README.md)       |
 | `fireCrystalLevels()`     | 10      | FC 1 to FC 10 level badge icons                                               | [README](src/modules/fire-crystal-table/README.md)       |
 | `fireCrystalShardTable()` | 9       | Fire Crystal Shards and Refined Fire Crystals for T11 and T12 troop research  | [README](src/modules/fire-crystal-shard-table/README.md) |
@@ -135,7 +135,7 @@ notes on where the data came from. The counts below are the number of entries ea
 | `events()`                 | 65      | Game events with scoring, rewards, and tips                                                | [README](src/modules/events/README.md)                   |
 | `eventBuff()`              | 14      | Buff sources that apply in each game mode                                                  | [README](src/modules/event-buff/README.md)               |
 | `items()`                  | 422     | Item catalog with icons and sources                                                        | [README](src/modules/items/README.md)                    |
-| `skins()`                  | 234     | Cosmetic skins                                                                             | [README](src/modules/skins/README.md)                    |
+| `skins()`                  | 247     | Cosmetic skins                                                                             | [README](src/modules/skins/README.md)                    |
 | `serverTimeline()`         | 33      | Server age timeline of unlocks, with `serverAge()` and `serverTimelineStatus()`            | [README](src/modules/server-timeline/README.md)          |
 | `chiefOrders()`            | 9       | The Chief Orders, with the three that replace others at Fire Crystal 1                     | [README](src/modules/chief-orders/README.md)             |
 | `castleAppointments()`     | 8       | Castle positions and the buffs they give                                                   | [README](src/modules/castle-appointments/README.md)      |
@@ -208,7 +208,9 @@ This is what the data does not hold yet. Each module README gives the detail.
 - **Items.** 28 items have no icon: the shared Blueprint and the furniture of the six entertainment
   buildings other than the Farm, the Climbing Gym, and the Yoga Studio. See
   [Items](src/modules/items/README.md).
-- **Skins.** The 43 newest skins have no `img`. See [Skins](src/modules/skins/README.md).
+- **Skins.** The 39 newest skins have no `img`. See [Skins](src/modules/skins/README.md).
+- **Facilities.** The Monument has no `img` and no `unlockFurnaceLevel`. See
+  [Facilities](src/modules/facilities/README.md).
 - **Buildings.** The nine entertainment buildings have no `img`. See
   [Buildings](src/modules/buildings/README.md).
 - **Alliance prestige buildings.** The tiers of five of the six buildings are numbered, because

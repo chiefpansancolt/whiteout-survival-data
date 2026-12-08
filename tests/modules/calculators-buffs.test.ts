@@ -11,6 +11,7 @@ import {
   BUFF_GROUPS,
   BUFF_HERO_ONLY_SKILLS,
   BUFF_MARCH_QUEUE_PACK,
+  BUFF_STARTING_DEPLOYMENT_CAPACITY,
   BUFF_STARTING_MARCH_QUEUE,
   BUFF_TREE_OF_LIFE_MAX_LEVEL,
   BUFF_VIP_MAX_LEVEL,
@@ -56,6 +57,41 @@ describe('calculateBuffs', () => {
   });
 });
 
+describe('calculateBuffs Deployment Capacity of the account', () => {
+  const deploymentCapacity = (result: BuffCalculation) =>
+    category(result, 'troops-deployment-capacity', 'flat')!;
+
+  it('exports the starting Deployment Capacity', () => {
+    expect(BUFF_STARTING_DEPLOYMENT_CAPACITY).toBe(500);
+  });
+
+  it('gives a Deployment Capacity of 500 to every profile, even an empty one', () => {
+    for (const result of [calculateBuffsWithAccount(), calculateBuffsWithAccount({})]) {
+      expect(deploymentCapacity(result)).toMatchObject({
+        total: 500,
+        sources: [
+          {
+            type: 'account',
+            id: 'starting-deployment-capacity',
+            label: 'Account: Starting Deployment Capacity',
+            amount: 500,
+          },
+        ],
+      });
+    }
+  });
+
+  it('puts the account first in the Deployment Capacity of a profile with an expert', () => {
+    const result = calculateBuffsWithAccount({
+      experts: [{ expertId: 'romulus', skills: { "Commander's Crest": 1 } }],
+    });
+    const sources = deploymentCapacity(result).sources;
+    expect(sources[0]).toMatchObject({ type: 'account', amount: 500 });
+    expect(sources).toHaveLength(2);
+    expect(deploymentCapacity(result).total).toBe(500 + sources[1].amount);
+  });
+});
+
 describe('calculateBuffs March Queue of the account', () => {
   const marchQueue = (result: BuffCalculation) => category(result, 'march-queue', 'flat')!;
 
@@ -66,7 +102,7 @@ describe('calculateBuffs March Queue of the account', () => {
 
   it('gives a March Queue of 1 to every profile, even an empty one', () => {
     for (const result of [calculateBuffsWithAccount(), calculateBuffsWithAccount({})]) {
-      expect(result.categories).toHaveLength(1);
+      expect(result.categories).toHaveLength(2);
       expect(marchQueue(result)).toMatchObject({
         name: 'March Queue',
         total: 1,
@@ -131,7 +167,7 @@ describe('calculateBuffs March Queue of the account', () => {
     const result = calculateBuffsWithAccount({ marchQueuePack: true, vipLevel: 1 });
     expect(
       result.categories.flatMap((c) => c.sources).filter((s) => s.type === 'account'),
-    ).toHaveLength(2);
+    ).toHaveLength(3);
     expect(buffGroupOf('march-queue')).toBe('military');
   });
 });
@@ -652,7 +688,15 @@ describe('calculateBuffs bySource', () => {
       {
         id: 'account',
         name: 'Account',
-        stats: [{ statKey: 'march-queue', name: 'March Queue', unit: 'flat', total: 1 }],
+        stats: [
+          { statKey: 'march-queue', name: 'March Queue', unit: 'flat', total: 1 },
+          {
+            statKey: 'troops-deployment-capacity',
+            name: 'Troops Deployment Capacity',
+            unit: 'flat',
+            total: 500,
+          },
+        ],
       },
     ]);
   });
@@ -984,14 +1028,75 @@ describe('calculateBuffs hero skills', () => {
     }
   });
 
-  it('adds nothing for a battle skill, a skill at level 0, or a talent without a city effect', () => {
+  it('adds nothing for a battle skill or a skill at level 0', () => {
     const result = calculateBuffs({
       heroSkills: [
         { heroId: 'gina', skills: { 'Incendiary Arrow': 3, 'Endurance Training': 0 } },
-        { heroId: 'jeronimo', skills: { 'Natural Leader': 5 } },
+        { heroId: 'natalia', skills: { 'Ursus Strength': 0 } },
       ],
     });
     expect(result.categories).toEqual([]);
+  });
+
+  it('gives the Troops Attack and Troops Defense of the Ursus Strength talent of Natalia', () => {
+    const levels = heroes().find('natalia')!.skills.talent!.levels;
+    for (const level of [1, 2, 3, 4, 5]) {
+      const result = calculateBuffs({
+        heroSkills: [{ heroId: 'natalia', skills: { 'Ursus Strength': level } }],
+      });
+      const amount = levels[level - 1].effects[0].amount;
+      expect(amount).toBe(level * 2);
+      expect(result.categories.map((c) => [c.statKey, c.total])).toEqual([
+        ['troops-attack', amount],
+        ['troops-defense', amount],
+      ]);
+      expect(category(result, 'troops-attack')!.sources).toEqual([
+        {
+          type: 'hero',
+          id: 'natalia',
+          label: `Hero: Natalia, Skill: Ursus Strength Lv ${level}`,
+          amount,
+        },
+      ]);
+    }
+  });
+
+  it('gives the Troops Lethality and Troops Health of the Natural Leader talent of Jeronimo', () => {
+    const levels = heroes().find('jeronimo')!.skills.talent!.levels;
+    for (const level of [1, 2, 3, 4, 5]) {
+      const result = calculateBuffs({
+        heroSkills: [{ heroId: 'jeronimo', skills: { 'Natural Leader': level } }],
+      });
+      const amount = levels[level - 1].effects[0].amount;
+      expect(amount).toBe(level * 3);
+      expect(result.categories.map((c) => [c.statKey, c.total])).toEqual([
+        ['troops-health', amount],
+        ['troops-lethality', amount],
+      ]);
+      expect(category(result, 'troops-lethality')!.sources).toEqual([
+        {
+          type: 'hero',
+          id: 'jeronimo',
+          label: `Hero: Jeronimo, Skill: Natural Leader Lv ${level}`,
+          amount,
+        },
+      ]);
+    }
+  });
+
+  it('adds the talents of Natalia and Jeronimo to the four troop stats', () => {
+    const result = calculateBuffs({
+      heroSkills: [
+        { heroId: 'natalia', skills: { 'Ursus Strength': 5 } },
+        { heroId: 'jeronimo', skills: { 'Natural Leader': 5 } },
+      ],
+    });
+    expect(Object.fromEntries(result.categories.map((c) => [c.statKey, c.total]))).toEqual({
+      'troops-attack': 10,
+      'troops-defense': 10,
+      'troops-health': 15,
+      'troops-lethality': 15,
+    });
   });
 
   it('lists the skills that only apply while you use the hero', () => {
@@ -1027,7 +1132,7 @@ describe('calculateBuffs hero skills', () => {
     ).toThrow(RangeError);
   });
 
-  it('counts the city skills of eight heroes, and every skill on the list adds nothing', () => {
+  it('counts the city skills of ten heroes, and every skill on the list adds nothing', () => {
     const counted = new Set<string>();
     for (const hero of heroes().get()) {
       const skills = [
@@ -1051,7 +1156,9 @@ describe('calculateBuffs hero skills', () => {
       'cloris',
       'eugene',
       'jasser',
+      'jeronimo',
       'ling-xue',
+      'natalia',
       'seo-yoon',
       'smith',
       'zinman',
@@ -1119,6 +1226,10 @@ describe('calculateBuffs hero skills', () => {
       'research-speed',
       'resource-consumption-reduction',
       'training-speed',
+      'troops-attack',
+      'troops-defense',
+      'troops-health',
+      'troops-lethality',
       'wood-gathering-speed',
     ]);
     for (const c of result.categories) {
@@ -1441,6 +1552,24 @@ describe('calculateBuffs VIP, buildings, and castle', () => {
 
   it('adds nothing at VIP 0', () => {
     expect(calculateBuffs({ vipLevel: 0 }).categories).toEqual([]);
+  });
+
+  it('adds nothing when VIP is not active, and keeps the level in the profile', () => {
+    const profile = { vipLevel: 12, vipActive: false };
+    expect(calculateBuffs(profile).categories).toEqual([]);
+    expect(profile.vipLevel).toBe(12);
+  });
+
+  it('gives the same result when VIP is active or when vipActive is not set', () => {
+    const withoutFlag = calculateBuffs({ vipLevel: 12 });
+    expect(calculateBuffs({ vipLevel: 12, vipActive: true })).toEqual(withoutFlag);
+    expect(withoutFlag.categories.length).toBeGreaterThan(0);
+  });
+
+  it('still rejects an invalid VIP level when VIP is not active', () => {
+    expect(() => calculateBuffs({ vipLevel: 13, vipActive: false })).toThrow(
+      'vipLevel must be a whole number from 0 to 12',
+    );
   });
 
   it('adds the research speed of the Research Center and the War Academy to the general Research Speed', () => {
