@@ -44,6 +44,7 @@ export const BUFF_COLLECTION_MAX_LEVEL = COLLECTION_MAX_LEVEL;
 export const BUFF_EXPERT_ADVANCEMENT_INTERVAL = 10;
 export const BUFF_CHARMS_PER_GEAR_SLOT = 3;
 export const BUFF_STARTING_MARCH_QUEUE = 1;
+export const BUFF_STARTING_DEPLOYMENT_CAPACITY = 500;
 export const BUFF_MARCH_QUEUE_PACK = 1;
 
 const EXPERT_BUFFS: Record<string, { progression: string; statKeys: string[]; unit: BuffUnit }[]> =
@@ -464,9 +465,18 @@ function accountEntries(profile: BuffProfile): BuffEntry[] {
     'flat',
     BUFF_STARTING_MARCH_QUEUE,
   );
-  if (!profile.marchQueuePack) return [start];
+  const startingDeploymentCapacity = entry(
+    'account',
+    'starting-deployment-capacity',
+    'Account: Starting Deployment Capacity',
+    'troops-deployment-capacity',
+    'flat',
+    BUFF_STARTING_DEPLOYMENT_CAPACITY,
+  );
+  if (!profile.marchQueuePack) return [start, startingDeploymentCapacity];
   return [
     start,
+    startingDeploymentCapacity,
     entry(
       'account',
       'march-queue-pack',

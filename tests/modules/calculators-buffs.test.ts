@@ -11,6 +11,7 @@ import {
   BUFF_GROUPS,
   BUFF_HERO_ONLY_SKILLS,
   BUFF_MARCH_QUEUE_PACK,
+  BUFF_STARTING_DEPLOYMENT_CAPACITY,
   BUFF_STARTING_MARCH_QUEUE,
   BUFF_TREE_OF_LIFE_MAX_LEVEL,
   BUFF_VIP_MAX_LEVEL,
@@ -56,6 +57,41 @@ describe('calculateBuffs', () => {
   });
 });
 
+describe('calculateBuffs Deployment Capacity of the account', () => {
+  const deploymentCapacity = (result: BuffCalculation) =>
+    category(result, 'troops-deployment-capacity', 'flat')!;
+
+  it('exports the starting Deployment Capacity', () => {
+    expect(BUFF_STARTING_DEPLOYMENT_CAPACITY).toBe(500);
+  });
+
+  it('gives a Deployment Capacity of 500 to every profile, even an empty one', () => {
+    for (const result of [calculateBuffsWithAccount(), calculateBuffsWithAccount({})]) {
+      expect(deploymentCapacity(result)).toMatchObject({
+        total: 500,
+        sources: [
+          {
+            type: 'account',
+            id: 'starting-deployment-capacity',
+            label: 'Account: Starting Deployment Capacity',
+            amount: 500,
+          },
+        ],
+      });
+    }
+  });
+
+  it('puts the account first in the Deployment Capacity of a profile with an expert', () => {
+    const result = calculateBuffsWithAccount({
+      experts: [{ expertId: 'romulus', skills: { "Commander's Crest": 1 } }],
+    });
+    const sources = deploymentCapacity(result).sources;
+    expect(sources[0]).toMatchObject({ type: 'account', amount: 500 });
+    expect(sources).toHaveLength(2);
+    expect(deploymentCapacity(result).total).toBe(500 + sources[1].amount);
+  });
+});
+
 describe('calculateBuffs March Queue of the account', () => {
   const marchQueue = (result: BuffCalculation) => category(result, 'march-queue', 'flat')!;
 
@@ -66,7 +102,7 @@ describe('calculateBuffs March Queue of the account', () => {
 
   it('gives a March Queue of 1 to every profile, even an empty one', () => {
     for (const result of [calculateBuffsWithAccount(), calculateBuffsWithAccount({})]) {
-      expect(result.categories).toHaveLength(1);
+      expect(result.categories).toHaveLength(2);
       expect(marchQueue(result)).toMatchObject({
         name: 'March Queue',
         total: 1,
@@ -131,7 +167,7 @@ describe('calculateBuffs March Queue of the account', () => {
     const result = calculateBuffsWithAccount({ marchQueuePack: true, vipLevel: 1 });
     expect(
       result.categories.flatMap((c) => c.sources).filter((s) => s.type === 'account'),
-    ).toHaveLength(2);
+    ).toHaveLength(3);
     expect(buffGroupOf('march-queue')).toBe('military');
   });
 });
@@ -652,7 +688,15 @@ describe('calculateBuffs bySource', () => {
       {
         id: 'account',
         name: 'Account',
-        stats: [{ statKey: 'march-queue', name: 'March Queue', unit: 'flat', total: 1 }],
+        stats: [
+          { statKey: 'march-queue', name: 'March Queue', unit: 'flat', total: 1 },
+          {
+            statKey: 'troops-deployment-capacity',
+            name: 'Troops Deployment Capacity',
+            unit: 'flat',
+            total: 500,
+          },
+        ],
       },
     ]);
   });
