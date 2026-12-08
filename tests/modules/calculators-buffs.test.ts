@@ -1554,6 +1554,24 @@ describe('calculateBuffs VIP, buildings, and castle', () => {
     expect(calculateBuffs({ vipLevel: 0 }).categories).toEqual([]);
   });
 
+  it('adds nothing when VIP is not active, and keeps the level in the profile', () => {
+    const profile = { vipLevel: 12, vipActive: false };
+    expect(calculateBuffs(profile).categories).toEqual([]);
+    expect(profile.vipLevel).toBe(12);
+  });
+
+  it('gives the same result when VIP is active or when vipActive is not set', () => {
+    const withoutFlag = calculateBuffs({ vipLevel: 12 });
+    expect(calculateBuffs({ vipLevel: 12, vipActive: true })).toEqual(withoutFlag);
+    expect(withoutFlag.categories.length).toBeGreaterThan(0);
+  });
+
+  it('still rejects an invalid VIP level when VIP is not active', () => {
+    expect(() => calculateBuffs({ vipLevel: 13, vipActive: false })).toThrow(
+      'vipLevel must be a whole number from 0 to 12',
+    );
+  });
+
   it('adds the research speed of the Research Center and the War Academy to the general Research Speed', () => {
     const result = calculateBuffs({
       buildingLevels: { 'research-center': '30', 'war-academy': 'FC 10' },

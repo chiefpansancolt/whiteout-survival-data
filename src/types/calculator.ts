@@ -643,6 +643,7 @@ export interface BuffProfile {
   allianceFacilities?: Record<string, number[]>;
   alliancePrestige?: Record<string, string>;
   vipLevel?: number;
+  vipActive?: boolean;
   buildingLevels?: Record<string, string>;
   skins?: string[];
   tundraAlbums?: string[];

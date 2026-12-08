@@ -627,7 +627,7 @@ function alliancePrestigeEntries(profile: BuffProfile): BuffEntry[] {
 function vipEntries(profile: BuffProfile): BuffEntry[] {
   const level = profile.vipLevel ?? 0;
   checkLevel('vipLevel', level, BUFF_VIP_MAX_LEVEL);
-  if (level === 0) return [];
+  if (level === 0 || profile.vipActive === false) return [];
   return vip()
     .find(`vip-${level}`)!
     .bonuses.map((bonus) =>
