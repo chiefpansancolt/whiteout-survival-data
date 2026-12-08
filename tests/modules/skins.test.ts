@@ -180,6 +180,15 @@ describe('Skins with the stat and source stated by the package owner', () => {
     }
   });
 
+  it('does not repeat the type Avatar Frame in the name of an Avatar Frame', () => {
+    for (const skin of skins().bySkinType('Avatar Frame').get()) {
+      expect(skin.name).not.toContain('Avatar Frame');
+    }
+    const frame = skins().find('helios-lion-avatar-frame')!;
+    expect(frame.name).toBe('Helios Lion');
+    expect(frame.description).toContain('[Helios Lion Avatar Frame]');
+  });
+
   it('keeps the id and icon of the two renamed March Skins', () => {
     const adventurer = skins().find('tundra-adventure')!;
     expect(adventurer.name).toBe('Tundra Adventurer');

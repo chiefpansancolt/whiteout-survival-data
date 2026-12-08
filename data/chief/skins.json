@@ -60,7 +60,7 @@
   },
   {
     "id": "birthday-avatar-frame",
-    "name": "Birthday Avatar Frame",
+    "name": "Birthday",
     "img": "/images/skins/birthday-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants [Birthday Avatar Frame](30-days). Unlocked after completing a survey received upon reaching a $1,000 top-up milestone. Delivered on your birthday every year.",
@@ -82,7 +82,7 @@
   },
   {
     "id": "blue-flame-avatar-frame",
-    "name": "Blue Flame Avatar Frame",
+    "name": "Blue Flame",
     "img": "/images/skins/blue-flame-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Blue Flame Avatar Frame](14 Days). Awarded to players who rank in the top 5 in Frostfire Mine Event.",
@@ -208,7 +208,7 @@
   },
   {
     "id": "cupids-arrow-avatar-frame",
-    "name": "Cupid’s Arrow Avatar Frame",
+    "name": "Cupid’s Arrow",
     "img": "/images/skins/cupids-arrow-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Cupid's Arrow Avatar Frame](Permanent). Bonus: Troops Defense +1.5%.",
@@ -276,7 +276,7 @@
   },
   {
     "id": "easter-egg-party-avatar-frame",
-    "name": "Easter Eggs Party Avatar Frame",
+    "name": "Easter Eggs Party",
     "img": "/images/skins/easter-egg-party-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Easter Egg Avatar Frame] (Permanent). Bonus: Troop Defense +2%",
@@ -336,7 +336,7 @@
   },
   {
     "id": "fantasy-mushroom-avatar-frame",
-    "name": "Fantasy Mushroom Avatar Frame",
+    "name": "Fantasy Mushroom",
     "img": "/images/skins/fantasy-mushroom-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Fantasy Mushroom Avatar Frame] (Permanent). Bonus: Troops Defense +2%.",
@@ -381,7 +381,7 @@
   },
   {
     "id": "frost-domain-avatar-frame",
-    "name": "Frost Domain Avatar Frame",
+    "name": "Frost Domain",
     "img": "/images/skins/frost-domain-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Frost Domain Avatar Frame] (30-Days). Exclusive to VIP Club members. Received as a welcome gift upon $10,000 top-up, then renewed monthly with $1,000 top-up. Bonus: Troops Defense +2%.",
@@ -396,7 +396,7 @@
   },
   {
     "id": "frostwing-avatar-frame",
-    "name": "Frostwing Avatar Frame",
+    "name": "Frostwing",
     "img": "/images/skins/frostwing-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Gives [Frostwing Avatar Frame] for 30 days. Supreme Frostdragon Tyrant's Benefits for the chief to dominate the Capital longest. Bonus: Troops Defense +3%.",
@@ -500,7 +500,7 @@
   },
   {
     "id": "helios-lion-avatar-frame",
-    "name": "Helios Lion Avatar Frame",
+    "name": "Helios Lion",
     "img": "/images/skins/helios-lion-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Gives [Helios Lion Avatar Frame] for (7/14/30)days. Obtained by ranking Top 100 in the King of Icefield event.",
@@ -508,7 +508,7 @@
   },
   {
     "id": "ice-age-avatar-frame",
-    "name": "Ice Age Avatar Frame",
+    "name": "Ice Age",
     "img": "/images/skins/ice-age-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Ice Age Avatar Frame](Permanent). VIP 12 Prestige-exclusive, available in the Prestige Shop once Prestige Benefits are unlocked. Bonus: Troops Defense +2%.",
@@ -560,7 +560,7 @@
   },
   {
     "id": "knights-glory-avatar-frame",
-    "name": "Knight’s Glory Avatar Frame",
+    "name": "Knight’s Glory",
     "img": "/images/skins/knights-glory-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Knight's Glory Avatar Frame] (14 days) after battling in the Ultimate tier of the Alliance Championship.",
@@ -568,7 +568,7 @@
   },
   {
     "id": "love-melody-avatar-frame",
-    "name": "Love Melody Avatar Frame",
+    "name": "Love Melody",
     "img": "/images/skins/love-melody-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Love Melody Avatar Frame](Permanent). Bonus: Troops Defense +1.5%.",
@@ -658,7 +658,7 @@
   },
   {
     "id": "master-of-the-seas-avatar-frame",
-    "name": "Master of the Seas Avatar Frame",
+    "name": "Master of the Seas",
     "img": "/images/skins/master-of-the-seas-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Master of the Seas Avatar Frame] (Permanent) Bonus: Troops Defense +2%.",
@@ -710,7 +710,7 @@
   },
   {
     "id": "naver-honorary-player-avatar-frame",
-    "name": "Naver Honorary Player Avatar Frame",
+    "name": "Naver Honorary Player",
     "img": "/images/skins/naver-honorary-player-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Naver Honorary Player Avatar Frame] (7/30 - Days). Earned by participating in official Naver community events.",
@@ -822,7 +822,7 @@
   },
   {
     "id": "romantic-gentleman-avatar-frame",
-    "name": "Romantic Gentleman Avatar Frame",
+    "name": "Romantic Gentleman",
     "img": "/images/skins/romantic-gentleman-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Romantic Gentleman Avatar Frame](Permanent). Bonus: Troops Defense +1.5%.",
@@ -837,7 +837,7 @@
   },
   {
     "id": "rose-lady-avatar-frame",
-    "name": "Rose Lady Avatar Frame",
+    "name": "Rose Lady",
     "img": "/images/skins/rose-lady-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Rose Lady Avatar Frame](Permanent). Bonus: Troops Defense +1.5%.",
@@ -890,7 +890,7 @@
   },
   {
     "id": "snowbuster-squad-avatar-frame",
-    "name": "Snowbuster Squad Avatar Frame",
+    "name": "Snowbuster Squad",
     "img": "/images/skins/snowbuster-squad-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Snowbusters Squad Avatar Frame] (Permanent). Bonus: Troops Defense +2%.",
@@ -920,7 +920,7 @@
   },
   {
     "id": "song-of-ocean-avatar-frame",
-    "name": "Song of Ocean Avatar Frame",
+    "name": "Song of Ocean",
     "img": "/images/skins/song-of-ocean-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Song of Ocean Avatar Frame] (30 Days). Awarded to the Top 50 players in the Fishing Event. Bonus: Troops Defense +2%.",
@@ -935,7 +935,7 @@
   },
   {
     "id": "steam-mania-avatar-frame",
-    "name": "Steam Mania Avatar Frame",
+    "name": "Steam Mania",
     "img": "/images/skins/steam-mania-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants the [Steam Mania Avatar Frame] (3/7/30 days). Alliance members receive season rewards based on the Alliance’s season points from Fortress Battle.",
@@ -958,7 +958,7 @@
   },
   {
     "id": "top-fan-avatar-frame",
-    "name": "Top Fan Avatar Frame",
+    "name": "Top Fan",
     "img": "/images/skins/top-fan-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Grants [Top Fan Avatar Frame](7-days). Earned by participating in official Facebook community events.",
@@ -996,7 +996,7 @@
   },
   {
     "id": "wings-of-victory-avatar-frame",
-    "name": "Wings of Victory Avatar Frame",
+    "name": "Wings of Victory",
     "img": "/images/skins/wings-of-victory-avatar-frame.png",
     "skinType": "Avatar Frame",
     "description": "Gives [Wings of Victory Avatar Frame] for 7 days. This exclusive item can only be purchased by winners of the [State of Power] event shop.",
@@ -1034,7 +1034,7 @@
   },
   {
     "id": "top-fan-avatar-frame-2",
-    "name": "X Honorary Player Avatar Frame",
+    "name": "X Honorary Player",
     "img": "/images/skins/top-fan-avatar-frame-2.png",
     "skinType": "Avatar Frame",
     "description": "Grants [X Honorary Player Avatar Frame](7-days). Earned by participating in official X (Twitter) community events.",
