@@ -53,9 +53,9 @@ slug.
 
 ## Notes
 
-The name of an Avatar Frame does not repeat its type, so the frame `helios-lion-avatar-frame` is
-named `Helios Lion`. The `description` keeps the in-game item text, such as
-`[Helios Lion Avatar Frame]`. The ids keep the type text.
+The name of an Avatar Frame, a Name Card, or a Nameplate does not repeat its type, so the frame
+`helios-lion-avatar-frame` is named `Helios Lion`. The `description` keeps the in-game item text,
+such as `[Helios Lion Avatar Frame]`. The ids keep the type text.
 
 The 39 skins added most recently have no `img`, because no icon exists for them yet. The skins
 `tundra-adventure` and `wing-of-the-icy-wind` keep their ids and icons. Their names are

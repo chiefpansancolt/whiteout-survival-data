@@ -2540,7 +2540,7 @@
   },
   {
     "id": "froststar-radiance-name-card",
-    "name": "Froststar Radiance Name Card",
+    "name": "Froststar Radiance",
     "skinType": "Name Card",
     "description": "Grants the [Froststar Radiance Name Card]. Bonus: Troops Lethality +1.5%.",
     "bonus": {
@@ -2599,7 +2599,7 @@
   },
   {
     "id": "moon-bloom-name-card",
-    "name": "Moon Bloom Name Card",
+    "name": "Moon Bloom",
     "skinType": "Name Card",
     "description": "Grants the [Moon Bloom Name Card]. Bonus: Troops Lethality +1.5%.",
     "bonus": {
@@ -2666,7 +2666,7 @@
   },
   {
     "id": "birthday-nameplate",
-    "name": "Birthday Nameplate",
+    "name": "Birthday",
     "img": "/images/skins/birthday-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants [Birthday Nameplate](30-days). Unlocked after completing a survey received upon reaching a $1,000 top-up milestone. Delivered on your birthday every year.",
@@ -2682,7 +2682,7 @@
   },
   {
     "id": "easter-bunny-nameplate",
-    "name": "Easter Bunny Nameplate",
+    "name": "Easter Bunny",
     "img": "/images/skins/easter-bunny-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Easter Bunny Nameplate](Permanent).",
@@ -2698,7 +2698,7 @@
   },
   {
     "id": "fantasy-mushroom-nameplate",
-    "name": "Fantasy Mushroom Nameplate",
+    "name": "Fantasy Mushroom",
     "img": "/images/skins/fantasy-mushroom-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Fantasy Mushroom Nameplate] (Permanent).",
@@ -2706,7 +2706,7 @@
   },
   {
     "id": "frostwing-nameplate",
-    "name": "Frostwing Nameplate",
+    "name": "Frostwing",
     "img": "/images/skins/frostwing-nameplate.png",
     "skinType": "Nameplate",
     "description": "Gives [Frostwing Nameplate] for 30 days. Supreme Frostdragon Tyrant's Benefits for the chief to dominate the Capital longest.",
@@ -2714,7 +2714,7 @@
   },
   {
     "id": "golden-symphony-nameplate",
-    "name": "Golden Symphony Nameplate",
+    "name": "Golden Symphony",
     "img": "/images/skins/golden-symphony-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Golden Symphony Nameplate](Permanent).",
@@ -2722,7 +2722,7 @@
   },
   {
     "id": "honor-feather-nameplate",
-    "name": "Honor Feather Nameplate",
+    "name": "Honor Feather",
     "img": "/images/skins/honor-feather-nameplate.png",
     "skinType": "Nameplate",
     "description": "Gives [Honor Feather Nameplate] for 7 days.",
@@ -2730,7 +2730,7 @@
   },
   {
     "id": "ice-age-nameplate",
-    "name": "Ice Age Nameplate",
+    "name": "Ice Age",
     "img": "/images/skins/ice-age-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Ice Age Nameplate](Permanent). VIP 12 Prestige-exclusive, available in the Prestige Shop once Prestige Benefits are unlocked.",
@@ -2746,7 +2746,7 @@
   },
   {
     "id": "knights-glory-nameplate",
-    "name": "Knight’s Glory Nameplate",
+    "name": "Knight’s Glory",
     "img": "/images/skins/knights-glory-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Knight's Glory Nameplate] (14 days) after battling in the Ultimate tier of the Alliance Championship.",
@@ -2754,7 +2754,7 @@
   },
   {
     "id": "master-of-the-seas-nameplate",
-    "name": "Master of the Seas Nameplate",
+    "name": "Master of the Seas",
     "img": "/images/skins/master-of-the-seas-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Master of the Seas Nameplate] (Permanent). Collect all sunken chests to claim this nameplate in Fishing Event.",
@@ -2770,7 +2770,7 @@
   },
   {
     "id": "romantic-gentleman-nameplate",
-    "name": "Romantic Gentleman Nameplate",
+    "name": "Romantic Gentleman",
     "img": "/images/skins/romantic-gentleman-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Romantic Gentleman Nameplate](Permanent).",
@@ -2778,7 +2778,7 @@
   },
   {
     "id": "rose-lady-nameplate",
-    "name": "Rose Lady Nameplate",
+    "name": "Rose Lady",
     "img": "/images/skins/rose-lady-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Rose Lady Nameplate](Permanent).",
@@ -2786,7 +2786,7 @@
   },
   {
     "id": "snowbusters-squad-nameplate",
-    "name": "Snowbusters Squad Nameplate",
+    "name": "Snowbusters Squad",
     "img": "/images/skins/snowbusters-squad-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Snowbusters Squad Nameplate](Permanent).",
@@ -2794,7 +2794,7 @@
   },
   {
     "id": "song-of-ocean-nameplate",
-    "name": "Song of Ocean Nameplate",
+    "name": "Song of Ocean",
     "img": "/images/skins/song-of-ocean-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Song of Ocean Nameplate](Permanent).",
@@ -2802,7 +2802,7 @@
   },
   {
     "id": "steam-mania-nameplate",
-    "name": "Steam Mania Nameplate",
+    "name": "Steam Mania",
     "img": "/images/skins/steam-mania-nameplate.png",
     "skinType": "Nameplate",
     "description": "Grants the [Steam Mania Nameplate] (Permanent).",
@@ -2810,7 +2810,7 @@
   },
   {
     "id": "sun-crown-nameplate",
-    "name": "Sun Crown Nameplate",
+    "name": "Sun Crown",
     "img": "/images/skins/sun-crown-nameplate.png",
     "skinType": "Nameplate",
     "description": "Gives the [Sun Crown Nameplate] for (7/14/30) days. Obtained by ranking Top 300 in the King of Icefield event.",

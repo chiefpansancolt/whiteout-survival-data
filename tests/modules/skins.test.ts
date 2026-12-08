@@ -221,6 +221,17 @@ describe('Skins with the stat and source stated by the package owner', () => {
     );
   });
 
+  it('does not repeat the type Name Card or Nameplate in the name of a Name Card or a Nameplate', () => {
+    for (const skin of skins().bySkinType('Name Card').get()) {
+      expect(skin.name).not.toContain('Name Card');
+    }
+    for (const skin of skins().bySkinType('Nameplate').get()) {
+      expect(skin.name).not.toContain('Nameplate');
+    }
+    expect(skins().find('moon-bloom-name-card')!.name).toBe('Moon Bloom');
+    expect(skins().find('sun-crown-nameplate')!.name).toBe('Sun Crown');
+  });
+
   it('keeps the id and icon of the two renamed March Skins', () => {
     const adventurer = skins().find('tundra-adventure')!;
     expect(adventurer.name).toBe('Tundra Adventurer');
