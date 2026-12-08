@@ -1,7 +1,8 @@
 export interface Facility {
   id: string;
   name: string;
-  img: string;
+  img?: string;
   description: string;
-  unlockFurnaceLevel: number;
+  unlockFurnaceLevel?: number;
+  power?: number;
 }

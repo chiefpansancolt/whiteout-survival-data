@@ -1,4 +1,4 @@
-import { facilities, FacilityQuery } from '@/modules/facilities';
+import { facilities, FacilityQuery, STARTING_BUILDING_POWER } from '@/modules/facilities';
 import { pets } from '@/modules/pets';
 import { testQueryBaseContract } from '../helpers';
 
@@ -14,8 +14,8 @@ describe('FacilityQuery', () => {
     expect(new FacilityQuery().count()).toBeGreaterThan(0);
   });
 
-  it('tracks all 9 descriptive facilities', () => {
-    expect(facilities().count()).toBe(9);
+  it('tracks all 10 descriptive facilities', () => {
+    expect(facilities().count()).toBe(10);
   });
 
   it('has a non-empty description for every facility', () => {
@@ -32,6 +32,7 @@ describe('facility unlock levels', () => {
     expect(
       facilities()
         .get()
+        .filter((f) => f.unlockFurnaceLevel !== undefined)
         .map((f) => [f.id, f.unlockFurnaceLevel]),
     ).toEqual([
       ['hero-hall', 4],
@@ -68,8 +69,53 @@ describe('facility unlock levels', () => {
 
   it('keeps every unlock level within the 30 Furnace levels', () => {
     for (const facility of facilities().get()) {
+      if (facility.unlockFurnaceLevel === undefined) continue;
       expect(facility.unlockFurnaceLevel).toBeGreaterThanOrEqual(1);
       expect(facility.unlockFurnaceLevel).toBeLessThanOrEqual(30);
     }
+  });
+});
+
+describe('facility power', () => {
+  it('gives the six facilities with a known power their power', () => {
+    expect(
+      facilities()
+        .get()
+        .filter((f) => f.power !== undefined)
+        .map((f) => [f.id, f.power]),
+    ).toEqual([
+      ['hero-hall', 50],
+      ['lighthouse', 100],
+      ['arena', 100],
+      ['chiefs-house', 100],
+      ['explorers-cabin', 50],
+      ['monument', 100],
+    ]);
+  });
+
+  it('leaves the power out for the facilities without a stated power', () => {
+    const withoutPower = facilities()
+      .get()
+      .filter((f) => f.power === undefined)
+      .map((f) => f.id);
+    expect(withoutPower).toEqual([
+      'dawn-academy',
+      'beast-cage',
+      'suggestion-box',
+      'enlistment-office',
+    ]);
+  });
+
+  it('gives the Monument its description and leaves its icon and unlock level out', () => {
+    const monument = facilities().find('monument')!;
+    expect(monument.description).toBe(
+      'Track Milestones and track your puzzle pieces for Tundra Album.',
+    );
+    expect(monument.img).toBeUndefined();
+    expect(monument.unlockFurnaceLevel).toBeUndefined();
+  });
+
+  it('exports the starting building power every chief has', () => {
+    expect(STARTING_BUILDING_POWER).toBe(400);
   });
 });
