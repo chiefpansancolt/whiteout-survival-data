@@ -23,13 +23,13 @@ describe('SkinQuery', () => {
 });
 
 describe('Skin catalog', () => {
-  it('tracks 234 skins across 8 skin types', () => {
-    expect(skins().count()).toBe(234);
+  it('tracks 247 skins across 8 skin types', () => {
+    expect(skins().count()).toBe(247);
     expect(skins().bySkinType('Avatar Frame').count()).toBe(80);
     expect(skins().bySkinType('Chat').count()).toBe(4);
     expect(skins().bySkinType('Nameplate').count()).toBe(23);
     expect(skins().bySkinType('March Skin').count()).toBe(56);
-    expect(skins().bySkinType('City Skin').count()).toBe(49);
+    expect(skins().bySkinType('City Skin').count()).toBe(62);
     expect(skins().bySkinType('Teleport Skin').count()).toBe(6);
     expect(skins().bySkinType('Name Card').count()).toBe(14);
     expect(skins().bySkinType('Chief Profile').count()).toBe(2);
@@ -187,6 +187,38 @@ describe('Skins with the stat and source stated by the package owner', () => {
     const frame = skins().find('helios-lion-avatar-frame')!;
     expect(frame.name).toBe('Helios Lion');
     expect(frame.description).toContain('[Helios Lion Avatar Frame]');
+  });
+
+  it.each([
+    ['bunny-castle', 'Bunny Castle', ['Tundra Adventure']],
+    ['childrens-wonderland', 'Children’s Wonderland', ['Tundra Adventure']],
+    ['celestial-palace', 'Celestial Palace', ['Silver Shell']],
+    ['gingerbread-house', 'Gingerbread House', ['Christmas 2023', 'Christmas 2025']],
+    ['pastry-palace', 'Pastry Palace', ['1st Anniversary Event']],
+    ['fantasy-circus', 'Fantasy Circus', ['Childhood Memory Festival 2024']],
+    ['nimbus-citadel', 'Nimbus Citadel', ['Harvest Moon 2024']],
+    ['crystal-christmas-tree', 'Crystal Christmas Tree', ['Christmas 2024']],
+    ['celebratory-pudding', 'Celebratory Pudding', ['2nd Anniversary Event']],
+    ['winter-wanderer', 'Winter Wanderer', ['Tundra Adventure']],
+    ['gacha-rocket', 'Gacha Rocket', ['Childhood Memory Festival 2025']],
+    ['icebear-saga', 'Icebear Saga', ['3rd Anniversary']],
+    ['dragon-invasion', 'Dragon Invasion', ['Children’s Day 2026']],
+  ])('has the permanent City Skin %s with Troops Attack +2%%', (id, name, sources) => {
+    const skin = skins().find(id)!;
+    expect(skin.name).toBe(name);
+    expect(skin.skinType).toBe('City Skin');
+    expect(skin.img).toBe(`/images/skins/${id}.png`);
+    expect(skin.bonus).toEqual({
+      stat: 'Troops Attack',
+      statKey: 'troops-attack',
+      value: '+2%',
+      amount: 2,
+      unit: 'percent',
+    });
+    expect(skin.sources).toEqual(sources);
+    expect(skin.description).toBe(
+      `Grants the [${name} City Skin] (Permanent). Bonus: Troops Attack +2%.`,
+    );
   });
 
   it('keeps the id and icon of the two renamed March Skins', () => {

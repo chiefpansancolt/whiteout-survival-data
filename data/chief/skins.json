@@ -3093,6 +3093,201 @@
     "sources": []
   },
   {
+    "id": "bunny-castle",
+    "name": "Bunny Castle",
+    "img": "/images/skins/bunny-castle.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Bunny Castle City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Tundra Adventure"]
+  },
+  {
+    "id": "childrens-wonderland",
+    "name": "Children’s Wonderland",
+    "img": "/images/skins/childrens-wonderland.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Children’s Wonderland City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Tundra Adventure"]
+  },
+  {
+    "id": "celestial-palace",
+    "name": "Celestial Palace",
+    "img": "/images/skins/celestial-palace.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Celestial Palace City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Silver Shell"]
+  },
+  {
+    "id": "gingerbread-house",
+    "name": "Gingerbread House",
+    "img": "/images/skins/gingerbread-house.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Gingerbread House City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Christmas 2023", "Christmas 2025"]
+  },
+  {
+    "id": "pastry-palace",
+    "name": "Pastry Palace",
+    "img": "/images/skins/pastry-palace.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Pastry Palace City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["1st Anniversary Event"]
+  },
+  {
+    "id": "fantasy-circus",
+    "name": "Fantasy Circus",
+    "img": "/images/skins/fantasy-circus.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Fantasy Circus City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Childhood Memory Festival 2024"]
+  },
+  {
+    "id": "nimbus-citadel",
+    "name": "Nimbus Citadel",
+    "img": "/images/skins/nimbus-citadel.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Nimbus Citadel City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Harvest Moon 2024"]
+  },
+  {
+    "id": "crystal-christmas-tree",
+    "name": "Crystal Christmas Tree",
+    "img": "/images/skins/crystal-christmas-tree.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Crystal Christmas Tree City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Christmas 2024"]
+  },
+  {
+    "id": "celebratory-pudding",
+    "name": "Celebratory Pudding",
+    "img": "/images/skins/celebratory-pudding.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Celebratory Pudding City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["2nd Anniversary Event"]
+  },
+  {
+    "id": "winter-wanderer",
+    "name": "Winter Wanderer",
+    "img": "/images/skins/winter-wanderer.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Winter Wanderer City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Tundra Adventure"]
+  },
+  {
+    "id": "gacha-rocket",
+    "name": "Gacha Rocket",
+    "img": "/images/skins/gacha-rocket.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Gacha Rocket City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Childhood Memory Festival 2025"]
+  },
+  {
+    "id": "icebear-saga",
+    "name": "Icebear Saga",
+    "img": "/images/skins/icebear-saga.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Icebear Saga City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["3rd Anniversary"]
+  },
+  {
+    "id": "dragon-invasion",
+    "name": "Dragon Invasion",
+    "img": "/images/skins/dragon-invasion.png",
+    "skinType": "City Skin",
+    "description": "Grants the [Dragon Invasion City Skin] (Permanent). Bonus: Troops Attack +2%.",
+    "bonus": {
+      "stat": "Troops Attack",
+      "statKey": "troops-attack",
+      "value": "+2%",
+      "amount": 2,
+      "unit": "percent"
+    },
+    "sources": ["Children’s Day 2026"]
+  },
+  {
     "id": "star-cruiser",
     "name": "Star Cruiser",
     "skinType": "March Skin",

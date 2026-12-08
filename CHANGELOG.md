@@ -14,8 +14,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `facilities()`: the building power of the facilities that have a known value, a constant for the
   starting building power, and the new Monument facility.
 - `heroes()`: the Troop Capacity of each hero level.
-- `skins()`: icons for the City Skins Helios Outpost, Phantom Waltz, Nightmare Mansion, and
-  Bountiful Banqueter.
+- `skins()`: 13 new City Skins with icons, and icons for four existing City Skins.
 
 #### Calculators
 
