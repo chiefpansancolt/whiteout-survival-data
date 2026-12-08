@@ -1,0 +1,3949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building Power Score</title>
+<style>
+  :root {
+    --bg: #0f1720;
+    --panel: #16202c;
+    --panel-border: #26374a;
+    --text: #e6edf5;
+    --text-dim: #8fa1b3;
+    --accent: #4fc3f7;
+    --row-alt: #131d27;
+    --row-hover: #1c2e42;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 20px 16px 60px;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 0.85rem; margin: 0 0 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+  p.sub { color: var(--text-dim); margin: 0 0 18px; font-size: 0.85rem; }
+  a { color: var(--accent); }
+  code { background: var(--row-alt); padding: 1px 5px; border-radius: 4px; }
+
+  .summary {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    padding: 8px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    min-width: 120px;
+  }
+  .card .value { font-size: 1.3rem; font-weight: 700; }
+  .card .label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+  .card.total { border-color: var(--accent); }
+  .card.total .value { color: var(--accent); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  button:hover { background: var(--row-hover); }
+
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .section-head .subtotal { color: var(--accent); font-weight: 700; font-size: 0.95rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--row-alt);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    min-height: 48px;
+  }
+  .row img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+  .row .icon-fallback { width: 32px; height: 32px; border-radius: 6px; background: var(--row-hover); flex-shrink: 0; }
+  .row .name { flex: 1; min-width: 0; font-size: 0.85rem; }
+  .row .power { font-size: 0.78rem; color: var(--text-dim); white-space: nowrap; min-width: 64px; text-align: right; }
+  .row .power.on { color: var(--accent); font-weight: 600; }
+  .row select {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+    min-height: 36px;
+    max-width: 110px;
+  }
+  .row input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
+  label.row { cursor: pointer; }
+  .note { color: var(--text-dim); font-size: 0.78rem; margin: 10px 0 0; }
+
+  .row.multi { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 8px; }
+  .multi-head { display: flex; align-items: center; gap: 10px; }
+  .instances { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+  .instance { display: flex; align-items: center; gap: 8px; }
+  .instance-name { width: 16px; color: var(--text-dim); font-size: 0.78rem; text-align: right; }
+
+  @media (max-width: 760px) {
+    .summary { position: static; display: grid; grid-template-columns: 1fr 1fr; }
+    .card { min-width: 0; padding: 8px 12px; }
+    .card.total { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+  <p><a href="../index.html">&larr; All sample pages</a></p>
+
+<h1>Building Power Score</h1>
+<p class="sub">Pick the facilities and the level of each building to see the building power of a chief. It uses <code>buildings()</code> and <code>facilities()</code>, and starts from <code>STARTING_BUILDING_POWER</code>.</p>
+
+<div class="summary" id="summary"></div>
+
+<div class="toolbar">
+  <button type="button" id="max-all">Set all to max level</button>
+  <button type="button" id="clear-all">Clear all</button>
+</div>
+
+<div id="sections"></div>
+
+<script id="power-data" type="application/json">
+{
+  "startingPower": 400,
+  "facilities": [
+    {
+      "id": "hero-hall",
+      "name": "Hero Hall",
+      "power": 50,
+      "img": "/images/facilities/HeroHall.png"
+    },
+    {
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "power": 100,
+      "img": "/images/facilities/Lighthouse.png"
+    },
+    {
+      "id": "arena",
+      "name": "Arena",
+      "power": 100,
+      "img": "/images/facilities/Arena.png"
+    },
+    {
+      "id": "chiefs-house",
+      "name": "Chief's House",
+      "power": 100,
+      "img": "/images/facilities/ChiefsHouse.png"
+    },
+    {
+      "id": "explorers-cabin",
+      "name": "Explorer's Cabin",
+      "power": 50,
+      "img": "/images/facilities/ExplorersCabin.png"
+    },
+    {
+      "id": "monument",
+      "name": "Monument",
+      "power": 100
+    }
+  ],
+  "facilitiesWithoutPower": [
+    "Dawn Academy",
+    "Beast Cage",
+    "Suggestion Box",
+    "Enlistment Office"
+  ],
+  "buildings": [
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "category": "Military",
+      "img": "/images/buildings/Furnace.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 2000
+        },
+        {
+          "label": "2",
+          "power": 3800
+        },
+        {
+          "label": "3",
+          "power": 6500
+        },
+        {
+          "label": "4",
+          "power": 10100
+        },
+        {
+          "label": "5",
+          "power": 15500
+        },
+        {
+          "label": "6",
+          "power": 23600
+        },
+        {
+          "label": "7",
+          "power": 35300
+        },
+        {
+          "label": "8",
+          "power": 47000
+        },
+        {
+          "label": "9",
+          "power": 58700
+        },
+        {
+          "label": "10",
+          "power": 75700
+        },
+        {
+          "label": "11",
+          "power": 92700
+        },
+        {
+          "label": "12",
+          "power": 109700
+        },
+        {
+          "label": "13",
+          "power": 138400
+        },
+        {
+          "label": "14",
+          "power": 167100
+        },
+        {
+          "label": "15",
+          "power": 195800
+        },
+        {
+          "label": "16",
+          "power": 236200
+        },
+        {
+          "label": "17",
+          "power": 276600
+        },
+        {
+          "label": "18",
+          "power": 317000
+        },
+        {
+          "label": "19",
+          "power": 374400
+        },
+        {
+          "label": "20",
+          "power": 431800
+        },
+        {
+          "label": "21",
+          "power": 489200
+        },
+        {
+          "label": "22",
+          "power": 575300
+        },
+        {
+          "label": "23",
+          "power": 661400
+        },
+        {
+          "label": "24",
+          "power": 747500
+        },
+        {
+          "label": "25",
+          "power": 833600
+        },
+        {
+          "label": "26",
+          "power": 960100
+        },
+        {
+          "label": "27",
+          "power": 1086600
+        },
+        {
+          "label": "28",
+          "power": 1213100
+        },
+        {
+          "label": "29",
+          "power": 1339600
+        },
+        {
+          "label": "30",
+          "power": 1523500
+        },
+        {
+          "label": "30-1",
+          "power": 1580900
+        },
+        {
+          "label": "30-2",
+          "power": 1638300
+        },
+        {
+          "label": "30-3",
+          "power": 1695700
+        },
+        {
+          "label": "30-4",
+          "power": 1753100
+        },
+        {
+          "label": "FC 1",
+          "power": 1810500
+        },
+        {
+          "label": "FC 1-1",
+          "power": 1867900
+        },
+        {
+          "label": "FC 1-2",
+          "power": 1925300
+        },
+        {
+          "label": "FC 1-3",
+          "power": 1982700
+        },
+        {
+          "label": "FC 1-4",
+          "power": 2040100
+        },
+        {
+          "label": "FC 2",
+          "power": 2097500
+        },
+        {
+          "label": "FC 2-1",
+          "power": 2154900
+        },
+        {
+          "label": "FC 2-2",
+          "power": 2212300
+        },
+        {
+          "label": "FC 2-3",
+          "power": 2269700
+        },
+        {
+          "label": "FC 2-4",
+          "power": 2327100
+        },
+        {
+          "label": "FC 3",
+          "power": 2384500
+        },
+        {
+          "label": "FC 3-1",
+          "power": 2447700
+        },
+        {
+          "label": "FC 3-2",
+          "power": 2510900
+        },
+        {
+          "label": "FC 3-3",
+          "power": 2574100
+        },
+        {
+          "label": "FC 3-4",
+          "power": 2637300
+        },
+        {
+          "label": "FC 4",
+          "power": 2700500
+        },
+        {
+          "label": "FC 4-1",
+          "power": 2763700
+        },
+        {
+          "label": "FC 4-2",
+          "power": 2826900
+        },
+        {
+          "label": "FC 4-3",
+          "power": 2890100
+        },
+        {
+          "label": "FC 4-4",
+          "power": 2953300
+        },
+        {
+          "label": "FC 5",
+          "power": 3016500
+        },
+        {
+          "label": "FC 5-1",
+          "power": 3084100
+        },
+        {
+          "label": "FC 5-2",
+          "power": 3151700
+        },
+        {
+          "label": "FC 5-3",
+          "power": 3219300
+        },
+        {
+          "label": "FC 5-4",
+          "power": 3286900
+        },
+        {
+          "label": "FC 6",
+          "power": 3354500
+        },
+        {
+          "label": "FC 6-1",
+          "power": 3422100
+        },
+        {
+          "label": "FC 6-2",
+          "power": 3489700
+        },
+        {
+          "label": "FC 6-3",
+          "power": 3557300
+        },
+        {
+          "label": "FC 6-4",
+          "power": 3624900
+        },
+        {
+          "label": "FC 7",
+          "power": 3692500
+        },
+        {
+          "label": "FC 7-1",
+          "power": 3760100
+        },
+        {
+          "label": "FC 7-2",
+          "power": 3827700
+        },
+        {
+          "label": "FC 7-3",
+          "power": 3895300
+        },
+        {
+          "label": "FC 7-4",
+          "power": 3962900
+        },
+        {
+          "label": "FC 8",
+          "power": 4030500
+        },
+        {
+          "label": "FC 8-1",
+          "power": 4102900
+        },
+        {
+          "label": "FC 8-2",
+          "power": 4175300
+        },
+        {
+          "label": "FC 8-3",
+          "power": 4247700
+        },
+        {
+          "label": "FC 8-4",
+          "power": 4320100
+        },
+        {
+          "label": "FC 9",
+          "power": 4392500
+        },
+        {
+          "label": "FC 9-1",
+          "power": 4464900
+        },
+        {
+          "label": "FC 9-2",
+          "power": 4537300
+        },
+        {
+          "label": "FC 9-3",
+          "power": 4609700
+        },
+        {
+          "label": "FC 9-4",
+          "power": 4682100
+        },
+        {
+          "label": "FC 10",
+          "power": 4754500
+        }
+      ]
+    },
+    {
+      "id": "embassy",
+      "name": "Embassy",
+      "category": "Military",
+      "img": "/images/buildings/Embassy.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 440
+        },
+        {
+          "label": "2",
+          "power": 836
+        },
+        {
+          "label": "3",
+          "power": 1430
+        },
+        {
+          "label": "4",
+          "power": 2222
+        },
+        {
+          "label": "5",
+          "power": 3410
+        },
+        {
+          "label": "6",
+          "power": 5192
+        },
+        {
+          "label": "7",
+          "power": 7766
+        },
+        {
+          "label": "8",
+          "power": 10340
+        },
+        {
+          "label": "9",
+          "power": 12914
+        },
+        {
+          "label": "10",
+          "power": 16654
+        },
+        {
+          "label": "11",
+          "power": 20394
+        },
+        {
+          "label": "12",
+          "power": 24134
+        },
+        {
+          "label": "13",
+          "power": 30448
+        },
+        {
+          "label": "14",
+          "power": 36762
+        },
+        {
+          "label": "15",
+          "power": 43076
+        },
+        {
+          "label": "16",
+          "power": 51964
+        },
+        {
+          "label": "17",
+          "power": 60852
+        },
+        {
+          "label": "18",
+          "power": 69740
+        },
+        {
+          "label": "19",
+          "power": 82368
+        },
+        {
+          "label": "20",
+          "power": 94996
+        },
+        {
+          "label": "21",
+          "power": 107624
+        },
+        {
+          "label": "22",
+          "power": 126566
+        },
+        {
+          "label": "23",
+          "power": 145508
+        },
+        {
+          "label": "24",
+          "power": 164450
+        },
+        {
+          "label": "25",
+          "power": 183392
+        },
+        {
+          "label": "26",
+          "power": 211222
+        },
+        {
+          "label": "27",
+          "power": 239052
+        },
+        {
+          "label": "28",
+          "power": 266882
+        },
+        {
+          "label": "29",
+          "power": 294712
+        },
+        {
+          "label": "30",
+          "power": 335170
+        },
+        {
+          "label": "30-1",
+          "power": 347798
+        },
+        {
+          "label": "30-2",
+          "power": 360426
+        },
+        {
+          "label": "30-3",
+          "power": 373054
+        },
+        {
+          "label": "30-4",
+          "power": 385682
+        },
+        {
+          "label": "FC 1",
+          "power": 398310
+        },
+        {
+          "label": "FC 1-1",
+          "power": 410938
+        },
+        {
+          "label": "FC 1-2",
+          "power": 423566
+        },
+        {
+          "label": "FC 1-3",
+          "power": 436194
+        },
+        {
+          "label": "FC 1-4",
+          "power": 448822
+        },
+        {
+          "label": "FC 2",
+          "power": 461450
+        },
+        {
+          "label": "FC 2-1",
+          "power": 474078
+        },
+        {
+          "label": "FC 2-2",
+          "power": 486706
+        },
+        {
+          "label": "FC 2-3",
+          "power": 499334
+        },
+        {
+          "label": "FC 2-4",
+          "power": 511962
+        },
+        {
+          "label": "FC 3",
+          "power": 524590
+        },
+        {
+          "label": "FC 3-1",
+          "power": 538494
+        },
+        {
+          "label": "FC 3-2",
+          "power": 552398
+        },
+        {
+          "label": "FC 3-3",
+          "power": 566302
+        },
+        {
+          "label": "FC 3-4",
+          "power": 580206
+        },
+        {
+          "label": "FC 4",
+          "power": 594110
+        },
+        {
+          "label": "FC 4-1",
+          "power": 608014
+        },
+        {
+          "label": "FC 4-2",
+          "power": 621918
+        },
+        {
+          "label": "FC 4-3",
+          "power": 635822
+        },
+        {
+          "label": "FC 4-4",
+          "power": 649726
+        },
+        {
+          "label": "FC 5",
+          "power": 663630
+        },
+        {
+          "label": "FC 5-1",
+          "power": 678502
+        },
+        {
+          "label": "FC 5-2",
+          "power": 693374
+        },
+        {
+          "label": "FC 5-3",
+          "power": 708246
+        },
+        {
+          "label": "FC 5-4",
+          "power": 723118
+        },
+        {
+          "label": "FC 6",
+          "power": 737990
+        },
+        {
+          "label": "FC 6-1",
+          "power": 752862
+        },
+        {
+          "label": "FC 6-2",
+          "power": 767734
+        },
+        {
+          "label": "FC 6-3",
+          "power": 782606
+        },
+        {
+          "label": "FC 6-4",
+          "power": 797478
+        },
+        {
+          "label": "FC 7",
+          "power": 812350
+        },
+        {
+          "label": "FC 7-1",
+          "power": 827222
+        },
+        {
+          "label": "FC 7-2",
+          "power": 842094
+        },
+        {
+          "label": "FC 7-3",
+          "power": 856966
+        },
+        {
+          "label": "FC 7-4",
+          "power": 871838
+        },
+        {
+          "label": "FC 8",
+          "power": 886710
+        },
+        {
+          "label": "FC 8-1",
+          "power": 902638
+        },
+        {
+          "label": "FC 8-2",
+          "power": 918566
+        },
+        {
+          "label": "FC 8-3",
+          "power": 934494
+        },
+        {
+          "label": "FC 8-4",
+          "power": 950422
+        },
+        {
+          "label": "FC 9",
+          "power": 966350
+        },
+        {
+          "label": "FC 9-1",
+          "power": 982278
+        },
+        {
+          "label": "FC 9-2",
+          "power": 998206
+        },
+        {
+          "label": "FC 9-3",
+          "power": 1014134
+        },
+        {
+          "label": "FC 9-4",
+          "power": 1030062
+        },
+        {
+          "label": "FC 10",
+          "power": 1045990
+        }
+      ]
+    },
+    {
+      "id": "research-center",
+      "name": "Research Center",
+      "category": "Military",
+      "img": "/images/buildings/ResearchCenter.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 440
+        },
+        {
+          "label": "2",
+          "power": 836
+        },
+        {
+          "label": "3",
+          "power": 1430
+        },
+        {
+          "label": "4",
+          "power": 2222
+        },
+        {
+          "label": "5",
+          "power": 3410
+        },
+        {
+          "label": "6",
+          "power": 5192
+        },
+        {
+          "label": "7",
+          "power": 7766
+        },
+        {
+          "label": "8",
+          "power": 10340
+        },
+        {
+          "label": "9",
+          "power": 12914
+        },
+        {
+          "label": "10",
+          "power": 16654
+        },
+        {
+          "label": "11",
+          "power": 20394
+        },
+        {
+          "label": "12",
+          "power": 24134
+        },
+        {
+          "label": "13",
+          "power": 30448
+        },
+        {
+          "label": "14",
+          "power": 36762
+        },
+        {
+          "label": "15",
+          "power": 43076
+        },
+        {
+          "label": "16",
+          "power": 51964
+        },
+        {
+          "label": "17",
+          "power": 60852
+        },
+        {
+          "label": "18",
+          "power": 69740
+        },
+        {
+          "label": "19",
+          "power": 82368
+        },
+        {
+          "label": "20",
+          "power": 94996
+        },
+        {
+          "label": "21",
+          "power": 107624
+        },
+        {
+          "label": "22",
+          "power": 126566
+        },
+        {
+          "label": "23",
+          "power": 145508
+        },
+        {
+          "label": "24",
+          "power": 164450
+        },
+        {
+          "label": "25",
+          "power": 183392
+        },
+        {
+          "label": "26",
+          "power": 211222
+        },
+        {
+          "label": "27",
+          "power": 239052
+        },
+        {
+          "label": "28",
+          "power": 266882
+        },
+        {
+          "label": "29",
+          "power": 294712
+        },
+        {
+          "label": "30",
+          "power": 335170
+        }
+      ]
+    },
+    {
+      "id": "command-center",
+      "name": "Command Center",
+      "category": "Military",
+      "img": "/images/buildings/CommandCenter.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 280
+        },
+        {
+          "label": "2",
+          "power": 532
+        },
+        {
+          "label": "3",
+          "power": 910
+        },
+        {
+          "label": "4",
+          "power": 1414
+        },
+        {
+          "label": "5",
+          "power": 2170
+        },
+        {
+          "label": "6",
+          "power": 3304
+        },
+        {
+          "label": "7",
+          "power": 4942
+        },
+        {
+          "label": "8",
+          "power": 6580
+        },
+        {
+          "label": "9",
+          "power": 8218
+        },
+        {
+          "label": "10",
+          "power": 10598
+        },
+        {
+          "label": "11",
+          "power": 12978
+        },
+        {
+          "label": "12",
+          "power": 15358
+        },
+        {
+          "label": "13",
+          "power": 19376
+        },
+        {
+          "label": "14",
+          "power": 23394
+        },
+        {
+          "label": "15",
+          "power": 27412
+        },
+        {
+          "label": "16",
+          "power": 33068
+        },
+        {
+          "label": "17",
+          "power": 38724
+        },
+        {
+          "label": "18",
+          "power": 44380
+        },
+        {
+          "label": "19",
+          "power": 52416
+        },
+        {
+          "label": "20",
+          "power": 60452
+        },
+        {
+          "label": "21",
+          "power": 68488
+        },
+        {
+          "label": "22",
+          "power": 80542
+        },
+        {
+          "label": "23",
+          "power": 92596
+        },
+        {
+          "label": "24",
+          "power": 104650
+        },
+        {
+          "label": "25",
+          "power": 116704
+        },
+        {
+          "label": "26",
+          "power": 134414
+        },
+        {
+          "label": "27",
+          "power": 152124
+        },
+        {
+          "label": "28",
+          "power": 169834
+        },
+        {
+          "label": "29",
+          "power": 187544
+        },
+        {
+          "label": "30",
+          "power": 213290
+        },
+        {
+          "label": "30-1",
+          "power": 221326
+        },
+        {
+          "label": "30-2",
+          "power": 229362
+        },
+        {
+          "label": "30-3",
+          "power": 237398
+        },
+        {
+          "label": "30-4",
+          "power": 245434
+        },
+        {
+          "label": "FC 1",
+          "power": 253470
+        },
+        {
+          "label": "FC 1-1",
+          "power": 261506
+        },
+        {
+          "label": "FC 1-2",
+          "power": 269542
+        },
+        {
+          "label": "FC 1-3",
+          "power": 277578
+        },
+        {
+          "label": "FC 1-4",
+          "power": 285614
+        },
+        {
+          "label": "FC 2",
+          "power": 293650
+        },
+        {
+          "label": "FC 2-1",
+          "power": 301686
+        },
+        {
+          "label": "FC 2-2",
+          "power": 309722
+        },
+        {
+          "label": "FC 2-3",
+          "power": 317758
+        },
+        {
+          "label": "FC 2-4",
+          "power": 325794
+        },
+        {
+          "label": "FC 3",
+          "power": 333830
+        },
+        {
+          "label": "FC 3-1",
+          "power": 342678
+        },
+        {
+          "label": "FC 3-2",
+          "power": 351526
+        },
+        {
+          "label": "FC 3-3",
+          "power": 360374
+        },
+        {
+          "label": "FC 3-4",
+          "power": 369222
+        },
+        {
+          "label": "FC 4",
+          "power": 378070
+        },
+        {
+          "label": "FC 4-1",
+          "power": 386918
+        },
+        {
+          "label": "FC 4-2",
+          "power": 395766
+        },
+        {
+          "label": "FC 4-3",
+          "power": 404614
+        },
+        {
+          "label": "FC 4-4",
+          "power": 413462
+        },
+        {
+          "label": "FC 5",
+          "power": 422310
+        },
+        {
+          "label": "FC 5-1",
+          "power": 431774
+        },
+        {
+          "label": "FC 5-2",
+          "power": 441238
+        },
+        {
+          "label": "FC 5-3",
+          "power": 450702
+        },
+        {
+          "label": "FC 5-4",
+          "power": 460166
+        },
+        {
+          "label": "FC 6",
+          "power": 469630
+        },
+        {
+          "label": "FC 6-1",
+          "power": 479094
+        },
+        {
+          "label": "FC 6-2",
+          "power": 488558
+        },
+        {
+          "label": "FC 6-3",
+          "power": 498022
+        },
+        {
+          "label": "FC 6-4",
+          "power": 507486
+        },
+        {
+          "label": "FC 7",
+          "power": 516950
+        },
+        {
+          "label": "FC 7-1",
+          "power": 526414
+        },
+        {
+          "label": "FC 7-2",
+          "power": 535878
+        },
+        {
+          "label": "FC 7-3",
+          "power": 545342
+        },
+        {
+          "label": "FC 7-4",
+          "power": 554806
+        },
+        {
+          "label": "FC 8",
+          "power": 564270
+        },
+        {
+          "label": "FC 8-1",
+          "power": 574406
+        },
+        {
+          "label": "FC 8-2",
+          "power": 584542
+        },
+        {
+          "label": "FC 8-3",
+          "power": 594678
+        },
+        {
+          "label": "FC 8-4",
+          "power": 604814
+        },
+        {
+          "label": "FC 9",
+          "power": 614950
+        },
+        {
+          "label": "FC 9-1",
+          "power": 625086
+        },
+        {
+          "label": "FC 9-2",
+          "power": 635222
+        },
+        {
+          "label": "FC 9-3",
+          "power": 645358
+        },
+        {
+          "label": "FC 9-4",
+          "power": 655494
+        },
+        {
+          "label": "FC 10",
+          "power": 665630
+        }
+      ]
+    },
+    {
+      "id": "infantry-camp",
+      "name": "Infantry Camp",
+      "category": "Military",
+      "img": "/images/buildings/InfantryCamp.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 400
+        },
+        {
+          "label": "2",
+          "power": 760
+        },
+        {
+          "label": "3",
+          "power": 1300
+        },
+        {
+          "label": "4",
+          "power": 2020
+        },
+        {
+          "label": "5",
+          "power": 3100
+        },
+        {
+          "label": "6",
+          "power": 4720
+        },
+        {
+          "label": "7",
+          "power": 7060
+        },
+        {
+          "label": "8",
+          "power": 9400
+        },
+        {
+          "label": "9",
+          "power": 11740
+        },
+        {
+          "label": "10",
+          "power": 15140
+        },
+        {
+          "label": "11",
+          "power": 18540
+        },
+        {
+          "label": "12",
+          "power": 21940
+        },
+        {
+          "label": "13",
+          "power": 27680
+        },
+        {
+          "label": "14",
+          "power": 33420
+        },
+        {
+          "label": "15",
+          "power": 39160
+        },
+        {
+          "label": "16",
+          "power": 47240
+        },
+        {
+          "label": "17",
+          "power": 55320
+        },
+        {
+          "label": "18",
+          "power": 63400
+        },
+        {
+          "label": "19",
+          "power": 74880
+        },
+        {
+          "label": "20",
+          "power": 86360
+        },
+        {
+          "label": "21",
+          "power": 97840
+        },
+        {
+          "label": "22",
+          "power": 115060
+        },
+        {
+          "label": "23",
+          "power": 132280
+        },
+        {
+          "label": "24",
+          "power": 149500
+        },
+        {
+          "label": "25",
+          "power": 166720
+        },
+        {
+          "label": "26",
+          "power": 192020
+        },
+        {
+          "label": "27",
+          "power": 217320
+        },
+        {
+          "label": "28",
+          "power": 242620
+        },
+        {
+          "label": "29",
+          "power": 267920
+        },
+        {
+          "label": "30",
+          "power": 304700
+        },
+        {
+          "label": "30-1",
+          "power": 316180
+        },
+        {
+          "label": "30-2",
+          "power": 327660
+        },
+        {
+          "label": "30-3",
+          "power": 339140
+        },
+        {
+          "label": "30-4",
+          "power": 350620
+        },
+        {
+          "label": "FC 1",
+          "power": 362100
+        },
+        {
+          "label": "FC 1-1",
+          "power": 373580
+        },
+        {
+          "label": "FC 1-2",
+          "power": 385060
+        },
+        {
+          "label": "FC 1-3",
+          "power": 396540
+        },
+        {
+          "label": "FC 1-4",
+          "power": 408020
+        },
+        {
+          "label": "FC 2",
+          "power": 419500
+        },
+        {
+          "label": "FC 2-1",
+          "power": 430980
+        },
+        {
+          "label": "FC 2-2",
+          "power": 442460
+        },
+        {
+          "label": "FC 2-3",
+          "power": 453940
+        },
+        {
+          "label": "FC 2-4",
+          "power": 465420
+        },
+        {
+          "label": "FC 3",
+          "power": 476900
+        },
+        {
+          "label": "FC 3-1",
+          "power": 489540
+        },
+        {
+          "label": "FC 3-2",
+          "power": 502180
+        },
+        {
+          "label": "FC 3-3",
+          "power": 514820
+        },
+        {
+          "label": "FC 3-4",
+          "power": 527460
+        },
+        {
+          "label": "FC 4",
+          "power": 540100
+        },
+        {
+          "label": "FC 4-1",
+          "power": 552740
+        },
+        {
+          "label": "FC 4-2",
+          "power": 565380
+        },
+        {
+          "label": "FC 4-3",
+          "power": 578020
+        },
+        {
+          "label": "FC 4-4",
+          "power": 590660
+        },
+        {
+          "label": "FC 5",
+          "power": 603300
+        },
+        {
+          "label": "FC 5-1",
+          "power": 616820
+        },
+        {
+          "label": "FC 5-2",
+          "power": 630340
+        },
+        {
+          "label": "FC 5-3",
+          "power": 643860
+        },
+        {
+          "label": "FC 5-4",
+          "power": 657380
+        },
+        {
+          "label": "FC 6",
+          "power": 670900
+        },
+        {
+          "label": "FC 6-1",
+          "power": 684420
+        },
+        {
+          "label": "FC 6-2",
+          "power": 697940
+        },
+        {
+          "label": "FC 6-3",
+          "power": 711460
+        },
+        {
+          "label": "FC 6-4",
+          "power": 724980
+        },
+        {
+          "label": "FC 7",
+          "power": 738500
+        },
+        {
+          "label": "FC 7-1",
+          "power": 752020
+        },
+        {
+          "label": "FC 7-2",
+          "power": 765540
+        },
+        {
+          "label": "FC 7-3",
+          "power": 779060
+        },
+        {
+          "label": "FC 7-4",
+          "power": 792580
+        },
+        {
+          "label": "FC 8",
+          "power": 806100
+        },
+        {
+          "label": "FC 8-1",
+          "power": 820580
+        },
+        {
+          "label": "FC 8-2",
+          "power": 835060
+        },
+        {
+          "label": "FC 8-3",
+          "power": 849540
+        },
+        {
+          "label": "FC 8-4",
+          "power": 864020
+        },
+        {
+          "label": "FC 9",
+          "power": 878500
+        },
+        {
+          "label": "FC 9-1",
+          "power": 892980
+        },
+        {
+          "label": "FC 9-2",
+          "power": 907460
+        },
+        {
+          "label": "FC 9-3",
+          "power": 921940
+        },
+        {
+          "label": "FC 9-4",
+          "power": 936420
+        },
+        {
+          "label": "FC 10",
+          "power": 950900
+        }
+      ]
+    },
+    {
+      "id": "marksman-camp",
+      "name": "Marksman Camp",
+      "category": "Military",
+      "img": "/images/buildings/MarksmanCamp.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 400
+        },
+        {
+          "label": "2",
+          "power": 760
+        },
+        {
+          "label": "3",
+          "power": 1300
+        },
+        {
+          "label": "4",
+          "power": 2020
+        },
+        {
+          "label": "5",
+          "power": 3100
+        },
+        {
+          "label": "6",
+          "power": 4720
+        },
+        {
+          "label": "7",
+          "power": 7060
+        },
+        {
+          "label": "8",
+          "power": 9400
+        },
+        {
+          "label": "9",
+          "power": 11740
+        },
+        {
+          "label": "10",
+          "power": 15140
+        },
+        {
+          "label": "11",
+          "power": 18540
+        },
+        {
+          "label": "12",
+          "power": 21940
+        },
+        {
+          "label": "13",
+          "power": 27680
+        },
+        {
+          "label": "14",
+          "power": 33420
+        },
+        {
+          "label": "15",
+          "power": 39160
+        },
+        {
+          "label": "16",
+          "power": 47240
+        },
+        {
+          "label": "17",
+          "power": 55320
+        },
+        {
+          "label": "18",
+          "power": 63400
+        },
+        {
+          "label": "19",
+          "power": 74880
+        },
+        {
+          "label": "20",
+          "power": 86360
+        },
+        {
+          "label": "21",
+          "power": 97840
+        },
+        {
+          "label": "22",
+          "power": 115060
+        },
+        {
+          "label": "23",
+          "power": 132280
+        },
+        {
+          "label": "24",
+          "power": 149500
+        },
+        {
+          "label": "25",
+          "power": 166720
+        },
+        {
+          "label": "26",
+          "power": 192020
+        },
+        {
+          "label": "27",
+          "power": 217320
+        },
+        {
+          "label": "28",
+          "power": 242620
+        },
+        {
+          "label": "29",
+          "power": 267920
+        },
+        {
+          "label": "30",
+          "power": 304700
+        },
+        {
+          "label": "30-1",
+          "power": 316180
+        },
+        {
+          "label": "30-2",
+          "power": 327660
+        },
+        {
+          "label": "30-3",
+          "power": 339140
+        },
+        {
+          "label": "30-4",
+          "power": 350620
+        },
+        {
+          "label": "FC 1",
+          "power": 362100
+        },
+        {
+          "label": "FC 1-1",
+          "power": 373580
+        },
+        {
+          "label": "FC 1-2",
+          "power": 385060
+        },
+        {
+          "label": "FC 1-3",
+          "power": 396540
+        },
+        {
+          "label": "FC 1-4",
+          "power": 408020
+        },
+        {
+          "label": "FC 2",
+          "power": 419500
+        },
+        {
+          "label": "FC 2-1",
+          "power": 430980
+        },
+        {
+          "label": "FC 2-2",
+          "power": 442460
+        },
+        {
+          "label": "FC 2-3",
+          "power": 453940
+        },
+        {
+          "label": "FC 2-4",
+          "power": 465420
+        },
+        {
+          "label": "FC 3",
+          "power": 476900
+        },
+        {
+          "label": "FC 3-1",
+          "power": 489540
+        },
+        {
+          "label": "FC 3-2",
+          "power": 502180
+        },
+        {
+          "label": "FC 3-3",
+          "power": 514820
+        },
+        {
+          "label": "FC 3-4",
+          "power": 527460
+        },
+        {
+          "label": "FC 4",
+          "power": 540100
+        },
+        {
+          "label": "FC 4-1",
+          "power": 552740
+        },
+        {
+          "label": "FC 4-2",
+          "power": 565380
+        },
+        {
+          "label": "FC 4-3",
+          "power": 578020
+        },
+        {
+          "label": "FC 4-4",
+          "power": 590660
+        },
+        {
+          "label": "FC 5",
+          "power": 603300
+        },
+        {
+          "label": "FC 5-1",
+          "power": 616820
+        },
+        {
+          "label": "FC 5-2",
+          "power": 630340
+        },
+        {
+          "label": "FC 5-3",
+          "power": 643860
+        },
+        {
+          "label": "FC 5-4",
+          "power": 657380
+        },
+        {
+          "label": "FC 6",
+          "power": 670900
+        },
+        {
+          "label": "FC 6-1",
+          "power": 684420
+        },
+        {
+          "label": "FC 6-2",
+          "power": 697940
+        },
+        {
+          "label": "FC 6-3",
+          "power": 711460
+        },
+        {
+          "label": "FC 6-4",
+          "power": 724980
+        },
+        {
+          "label": "FC 7",
+          "power": 738500
+        },
+        {
+          "label": "FC 7-1",
+          "power": 752020
+        },
+        {
+          "label": "FC 7-2",
+          "power": 765540
+        },
+        {
+          "label": "FC 7-3",
+          "power": 779060
+        },
+        {
+          "label": "FC 7-4",
+          "power": 792580
+        },
+        {
+          "label": "FC 8",
+          "power": 806100
+        },
+        {
+          "label": "FC 8-1",
+          "power": 820580
+        },
+        {
+          "label": "FC 8-2",
+          "power": 835060
+        },
+        {
+          "label": "FC 8-3",
+          "power": 849540
+        },
+        {
+          "label": "FC 8-4",
+          "power": 864020
+        },
+        {
+          "label": "FC 9",
+          "power": 878500
+        },
+        {
+          "label": "FC 9-1",
+          "power": 892980
+        },
+        {
+          "label": "FC 9-2",
+          "power": 907460
+        },
+        {
+          "label": "FC 9-3",
+          "power": 921940
+        },
+        {
+          "label": "FC 9-4",
+          "power": 936420
+        },
+        {
+          "label": "FC 10",
+          "power": 950900
+        }
+      ]
+    },
+    {
+      "id": "lancer-camp",
+      "name": "Lancer Camp",
+      "category": "Military",
+      "img": "/images/buildings/LancerCamp.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 400
+        },
+        {
+          "label": "2",
+          "power": 760
+        },
+        {
+          "label": "3",
+          "power": 1300
+        },
+        {
+          "label": "4",
+          "power": 2020
+        },
+        {
+          "label": "5",
+          "power": 3100
+        },
+        {
+          "label": "6",
+          "power": 4720
+        },
+        {
+          "label": "7",
+          "power": 7060
+        },
+        {
+          "label": "8",
+          "power": 9400
+        },
+        {
+          "label": "9",
+          "power": 11740
+        },
+        {
+          "label": "10",
+          "power": 15140
+        },
+        {
+          "label": "11",
+          "power": 18540
+        },
+        {
+          "label": "12",
+          "power": 21940
+        },
+        {
+          "label": "13",
+          "power": 27680
+        },
+        {
+          "label": "14",
+          "power": 33420
+        },
+        {
+          "label": "15",
+          "power": 39160
+        },
+        {
+          "label": "16",
+          "power": 47240
+        },
+        {
+          "label": "17",
+          "power": 55320
+        },
+        {
+          "label": "18",
+          "power": 63400
+        },
+        {
+          "label": "19",
+          "power": 74880
+        },
+        {
+          "label": "20",
+          "power": 86360
+        },
+        {
+          "label": "21",
+          "power": 97840
+        },
+        {
+          "label": "22",
+          "power": 115060
+        },
+        {
+          "label": "23",
+          "power": 132280
+        },
+        {
+          "label": "24",
+          "power": 149500
+        },
+        {
+          "label": "25",
+          "power": 166720
+        },
+        {
+          "label": "26",
+          "power": 192020
+        },
+        {
+          "label": "27",
+          "power": 217320
+        },
+        {
+          "label": "28",
+          "power": 242620
+        },
+        {
+          "label": "29",
+          "power": 267920
+        },
+        {
+          "label": "30",
+          "power": 304700
+        },
+        {
+          "label": "30-1",
+          "power": 316180
+        },
+        {
+          "label": "30-2",
+          "power": 327660
+        },
+        {
+          "label": "30-3",
+          "power": 339140
+        },
+        {
+          "label": "30-4",
+          "power": 350620
+        },
+        {
+          "label": "FC 1",
+          "power": 362100
+        },
+        {
+          "label": "FC 1-1",
+          "power": 373580
+        },
+        {
+          "label": "FC 1-2",
+          "power": 385060
+        },
+        {
+          "label": "FC 1-3",
+          "power": 396540
+        },
+        {
+          "label": "FC 1-4",
+          "power": 408020
+        },
+        {
+          "label": "FC 2",
+          "power": 419500
+        },
+        {
+          "label": "FC 2-1",
+          "power": 430980
+        },
+        {
+          "label": "FC 2-2",
+          "power": 442460
+        },
+        {
+          "label": "FC 2-3",
+          "power": 453940
+        },
+        {
+          "label": "FC 2-4",
+          "power": 465420
+        },
+        {
+          "label": "FC 3",
+          "power": 476900
+        },
+        {
+          "label": "FC 3-1",
+          "power": 489540
+        },
+        {
+          "label": "FC 3-2",
+          "power": 502180
+        },
+        {
+          "label": "FC 3-3",
+          "power": 514820
+        },
+        {
+          "label": "FC 3-4",
+          "power": 527460
+        },
+        {
+          "label": "FC 4",
+          "power": 540100
+        },
+        {
+          "label": "FC 4-1",
+          "power": 552740
+        },
+        {
+          "label": "FC 4-2",
+          "power": 565380
+        },
+        {
+          "label": "FC 4-3",
+          "power": 578020
+        },
+        {
+          "label": "FC 4-4",
+          "power": 590660
+        },
+        {
+          "label": "FC 5",
+          "power": 603300
+        },
+        {
+          "label": "FC 5-1",
+          "power": 616820
+        },
+        {
+          "label": "FC 5-2",
+          "power": 630340
+        },
+        {
+          "label": "FC 5-3",
+          "power": 643860
+        },
+        {
+          "label": "FC 5-4",
+          "power": 657380
+        },
+        {
+          "label": "FC 6",
+          "power": 670900
+        },
+        {
+          "label": "FC 6-1",
+          "power": 684420
+        },
+        {
+          "label": "FC 6-2",
+          "power": 697940
+        },
+        {
+          "label": "FC 6-3",
+          "power": 711460
+        },
+        {
+          "label": "FC 6-4",
+          "power": 724980
+        },
+        {
+          "label": "FC 7",
+          "power": 738500
+        },
+        {
+          "label": "FC 7-1",
+          "power": 752020
+        },
+        {
+          "label": "FC 7-2",
+          "power": 765540
+        },
+        {
+          "label": "FC 7-3",
+          "power": 779060
+        },
+        {
+          "label": "FC 7-4",
+          "power": 792580
+        },
+        {
+          "label": "FC 8",
+          "power": 806100
+        },
+        {
+          "label": "FC 8-1",
+          "power": 820580
+        },
+        {
+          "label": "FC 8-2",
+          "power": 835060
+        },
+        {
+          "label": "FC 8-3",
+          "power": 849540
+        },
+        {
+          "label": "FC 8-4",
+          "power": 864020
+        },
+        {
+          "label": "FC 9",
+          "power": 878500
+        },
+        {
+          "label": "FC 9-1",
+          "power": 892980
+        },
+        {
+          "label": "FC 9-2",
+          "power": 907460
+        },
+        {
+          "label": "FC 9-3",
+          "power": 921940
+        },
+        {
+          "label": "FC 9-4",
+          "power": 936420
+        },
+        {
+          "label": "FC 10",
+          "power": 950900
+        }
+      ]
+    },
+    {
+      "id": "war-academy",
+      "name": "War Academy",
+      "category": "Military",
+      "img": "/images/buildings/WarAcademy.png",
+      "levels": [
+        {
+          "label": "FC 1",
+          "power": 217260
+        },
+        {
+          "label": "FC 1-1",
+          "power": 224148
+        },
+        {
+          "label": "FC 1-2",
+          "power": 231036
+        },
+        {
+          "label": "FC 1-3",
+          "power": 237924
+        },
+        {
+          "label": "FC 1-4",
+          "power": 244812
+        },
+        {
+          "label": "FC 2",
+          "power": 251700
+        },
+        {
+          "label": "FC 2-1",
+          "power": 258588
+        },
+        {
+          "label": "FC 2-2",
+          "power": 265476
+        },
+        {
+          "label": "FC 2-3",
+          "power": 272364
+        },
+        {
+          "label": "FC 2-4",
+          "power": 279252
+        },
+        {
+          "label": "FC 3",
+          "power": 286140
+        },
+        {
+          "label": "FC 3-1",
+          "power": 293724
+        },
+        {
+          "label": "FC 3-2",
+          "power": 301308
+        },
+        {
+          "label": "FC 3-3",
+          "power": 308892
+        },
+        {
+          "label": "FC 3-4",
+          "power": 316476
+        },
+        {
+          "label": "FC 4",
+          "power": 324060
+        },
+        {
+          "label": "FC 4-1",
+          "power": 331644
+        },
+        {
+          "label": "FC 4-2",
+          "power": 339228
+        },
+        {
+          "label": "FC 4-3",
+          "power": 346812
+        },
+        {
+          "label": "FC 4-4",
+          "power": 354396
+        },
+        {
+          "label": "FC 5",
+          "power": 361980
+        },
+        {
+          "label": "FC 5-1",
+          "power": 370092
+        },
+        {
+          "label": "FC 5-2",
+          "power": 378204
+        },
+        {
+          "label": "FC 5-3",
+          "power": 386316
+        },
+        {
+          "label": "FC 5-4",
+          "power": 394428
+        },
+        {
+          "label": "FC 6",
+          "power": 402540
+        },
+        {
+          "label": "FC 6-1",
+          "power": 410652
+        },
+        {
+          "label": "FC 6-2",
+          "power": 418764
+        },
+        {
+          "label": "FC 6-3",
+          "power": 426876
+        },
+        {
+          "label": "FC 6-4",
+          "power": 434988
+        },
+        {
+          "label": "FC 7",
+          "power": 443100
+        },
+        {
+          "label": "FC 7-1",
+          "power": 451212
+        },
+        {
+          "label": "FC 7-2",
+          "power": 459324
+        },
+        {
+          "label": "FC 7-3",
+          "power": 467436
+        },
+        {
+          "label": "FC 7-4",
+          "power": 475548
+        },
+        {
+          "label": "FC 8",
+          "power": 483660
+        },
+        {
+          "label": "FC 8-1",
+          "power": 492348
+        },
+        {
+          "label": "FC 8-2",
+          "power": 501036
+        },
+        {
+          "label": "FC 8-3",
+          "power": 509724
+        },
+        {
+          "label": "FC 8-4",
+          "power": 518412
+        },
+        {
+          "label": "FC 9",
+          "power": 527100
+        },
+        {
+          "label": "FC 9-1",
+          "power": 535788
+        },
+        {
+          "label": "FC 9-2",
+          "power": 544476
+        },
+        {
+          "label": "FC 9-3",
+          "power": 553164
+        },
+        {
+          "label": "FC 9-4",
+          "power": 561852
+        },
+        {
+          "label": "FC 10",
+          "power": 570540
+        }
+      ]
+    },
+    {
+      "id": "infirmary",
+      "name": "Infirmary",
+      "category": "Military",
+      "img": "/images/buildings/Infirmary.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 300
+        },
+        {
+          "label": "2",
+          "power": 570
+        },
+        {
+          "label": "3",
+          "power": 975
+        },
+        {
+          "label": "4",
+          "power": 1515
+        },
+        {
+          "label": "5",
+          "power": 2325
+        },
+        {
+          "label": "6",
+          "power": 3540
+        },
+        {
+          "label": "7",
+          "power": 5295
+        },
+        {
+          "label": "8",
+          "power": 7050
+        },
+        {
+          "label": "9",
+          "power": 8805
+        },
+        {
+          "label": "10",
+          "power": 11355
+        },
+        {
+          "label": "11",
+          "power": 13905
+        },
+        {
+          "label": "12",
+          "power": 16455
+        },
+        {
+          "label": "13",
+          "power": 20760
+        },
+        {
+          "label": "14",
+          "power": 25065
+        },
+        {
+          "label": "15",
+          "power": 29370
+        },
+        {
+          "label": "16",
+          "power": 35430
+        },
+        {
+          "label": "17",
+          "power": 41490
+        },
+        {
+          "label": "18",
+          "power": 47550
+        },
+        {
+          "label": "19",
+          "power": 56160
+        },
+        {
+          "label": "20",
+          "power": 64770
+        },
+        {
+          "label": "21",
+          "power": 73380
+        },
+        {
+          "label": "22",
+          "power": 86295
+        },
+        {
+          "label": "23",
+          "power": 99210
+        },
+        {
+          "label": "24",
+          "power": 112125
+        },
+        {
+          "label": "25",
+          "power": 125040
+        },
+        {
+          "label": "26",
+          "power": 144015
+        },
+        {
+          "label": "27",
+          "power": 162990
+        },
+        {
+          "label": "28",
+          "power": 181965
+        },
+        {
+          "label": "29",
+          "power": 200940
+        },
+        {
+          "label": "30",
+          "power": 228525
+        },
+        {
+          "label": "30-1",
+          "power": 237135
+        },
+        {
+          "label": "30-2",
+          "power": 245745
+        },
+        {
+          "label": "30-3",
+          "power": 254355
+        },
+        {
+          "label": "30-4",
+          "power": 262965
+        },
+        {
+          "label": "FC 1",
+          "power": 271575
+        },
+        {
+          "label": "FC 1-1",
+          "power": 280185
+        },
+        {
+          "label": "FC 1-2",
+          "power": 288795
+        },
+        {
+          "label": "FC 1-3",
+          "power": 297405
+        },
+        {
+          "label": "FC 1-4",
+          "power": 306015
+        },
+        {
+          "label": "FC 2",
+          "power": 314625
+        },
+        {
+          "label": "FC 2-1",
+          "power": 323235
+        },
+        {
+          "label": "FC 2-2",
+          "power": 331845
+        },
+        {
+          "label": "FC 2-3",
+          "power": 340455
+        },
+        {
+          "label": "FC 2-4",
+          "power": 349065
+        },
+        {
+          "label": "FC 3",
+          "power": 357675
+        },
+        {
+          "label": "FC 3-1",
+          "power": 367155
+        },
+        {
+          "label": "FC 3-2",
+          "power": 376635
+        },
+        {
+          "label": "FC 3-3",
+          "power": 386115
+        },
+        {
+          "label": "FC 3-4",
+          "power": 395595
+        },
+        {
+          "label": "FC 4",
+          "power": 405075
+        },
+        {
+          "label": "FC 4-1",
+          "power": 414555
+        },
+        {
+          "label": "FC 4-2",
+          "power": 424035
+        },
+        {
+          "label": "FC 4-3",
+          "power": 433515
+        },
+        {
+          "label": "FC 4-4",
+          "power": 442995
+        },
+        {
+          "label": "FC 5",
+          "power": 452475
+        },
+        {
+          "label": "FC 5-1",
+          "power": 462615
+        },
+        {
+          "label": "FC 5-2",
+          "power": 472755
+        },
+        {
+          "label": "FC 5-3",
+          "power": 482895
+        },
+        {
+          "label": "FC 5-4",
+          "power": 493035
+        },
+        {
+          "label": "FC 6",
+          "power": 503175
+        },
+        {
+          "label": "FC 6-1",
+          "power": 513315
+        },
+        {
+          "label": "FC 6-2",
+          "power": 523455
+        },
+        {
+          "label": "FC 6-3",
+          "power": 533595
+        },
+        {
+          "label": "FC 6-4",
+          "power": 543735
+        },
+        {
+          "label": "FC 7",
+          "power": 553875
+        },
+        {
+          "label": "FC 7-1",
+          "power": 564015
+        },
+        {
+          "label": "FC 7-2",
+          "power": 574155
+        },
+        {
+          "label": "FC 7-3",
+          "power": 584295
+        },
+        {
+          "label": "FC 7-4",
+          "power": 594435
+        },
+        {
+          "label": "FC 8",
+          "power": 604575
+        },
+        {
+          "label": "FC 8-1",
+          "power": 615435
+        },
+        {
+          "label": "FC 8-2",
+          "power": 626295
+        },
+        {
+          "label": "FC 8-3",
+          "power": 637155
+        },
+        {
+          "label": "FC 8-4",
+          "power": 648015
+        },
+        {
+          "label": "FC 9",
+          "power": 658875
+        },
+        {
+          "label": "FC 9-1",
+          "power": 669735
+        },
+        {
+          "label": "FC 9-2",
+          "power": 680595
+        },
+        {
+          "label": "FC 9-3",
+          "power": 691455
+        },
+        {
+          "label": "FC 9-4",
+          "power": 702315
+        },
+        {
+          "label": "FC 10",
+          "power": 713175
+        }
+      ]
+    },
+    {
+      "id": "storehouse",
+      "name": "Storehouse",
+      "category": "Military",
+      "img": "/images/buildings/Storehouse.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 440
+        },
+        {
+          "label": "2",
+          "power": 836
+        },
+        {
+          "label": "3",
+          "power": 1430
+        },
+        {
+          "label": "4",
+          "power": 2222
+        },
+        {
+          "label": "5",
+          "power": 3410
+        },
+        {
+          "label": "6",
+          "power": 5192
+        },
+        {
+          "label": "7",
+          "power": 7766
+        },
+        {
+          "label": "8",
+          "power": 10340
+        },
+        {
+          "label": "9",
+          "power": 12914
+        },
+        {
+          "label": "10",
+          "power": 16654
+        },
+        {
+          "label": "11",
+          "power": 20394
+        },
+        {
+          "label": "12",
+          "power": 24134
+        },
+        {
+          "label": "13",
+          "power": 30448
+        },
+        {
+          "label": "14",
+          "power": 36762
+        },
+        {
+          "label": "15",
+          "power": 43076
+        },
+        {
+          "label": "16",
+          "power": 51964
+        },
+        {
+          "label": "17",
+          "power": 60852
+        },
+        {
+          "label": "18",
+          "power": 69740
+        },
+        {
+          "label": "19",
+          "power": 82368
+        },
+        {
+          "label": "20",
+          "power": 94996
+        },
+        {
+          "label": "21",
+          "power": 107624
+        },
+        {
+          "label": "22",
+          "power": 126566
+        },
+        {
+          "label": "23",
+          "power": 145508
+        },
+        {
+          "label": "24",
+          "power": 164450
+        },
+        {
+          "label": "25",
+          "power": 183392
+        },
+        {
+          "label": "26",
+          "power": 211222
+        },
+        {
+          "label": "27",
+          "power": 239052
+        },
+        {
+          "label": "28",
+          "power": 266882
+        },
+        {
+          "label": "29",
+          "power": 294712
+        },
+        {
+          "label": "30",
+          "power": 335170
+        }
+      ]
+    },
+    {
+      "id": "barricade",
+      "name": "Barricade",
+      "category": "Military",
+      "img": "/images/buildings/Barricade.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 400
+        },
+        {
+          "label": "2",
+          "power": 3100
+        },
+        {
+          "label": "3",
+          "power": 9400
+        },
+        {
+          "label": "4",
+          "power": 21940
+        },
+        {
+          "label": "5",
+          "power": 47240
+        },
+        {
+          "label": "6",
+          "power": 86360
+        },
+        {
+          "label": "7",
+          "power": 149500
+        },
+        {
+          "label": "8",
+          "power": 217320
+        },
+        {
+          "label": "9",
+          "power": 267920
+        },
+        {
+          "label": "10",
+          "power": 304700
+        }
+      ]
+    },
+    {
+      "id": "hunters-hut",
+      "name": "Hunter's Hut",
+      "category": "Inner City",
+      "img": "/images/buildings/HuntersHut.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 40
+        },
+        {
+          "label": "2",
+          "power": 76
+        },
+        {
+          "label": "3",
+          "power": 130
+        },
+        {
+          "label": "4",
+          "power": 202
+        },
+        {
+          "label": "5",
+          "power": 310
+        },
+        {
+          "label": "6",
+          "power": 472
+        },
+        {
+          "label": "7",
+          "power": 706
+        },
+        {
+          "label": "8",
+          "power": 940
+        },
+        {
+          "label": "9",
+          "power": 1174
+        },
+        {
+          "label": "10",
+          "power": 1514
+        },
+        {
+          "label": "11",
+          "power": 1854
+        },
+        {
+          "label": "12",
+          "power": 2194
+        },
+        {
+          "label": "13",
+          "power": 2768
+        },
+        {
+          "label": "14",
+          "power": 3342
+        },
+        {
+          "label": "15",
+          "power": 3916
+        },
+        {
+          "label": "16",
+          "power": 4724
+        },
+        {
+          "label": "17",
+          "power": 5532
+        },
+        {
+          "label": "18",
+          "power": 6340
+        },
+        {
+          "label": "19",
+          "power": 7488
+        },
+        {
+          "label": "20",
+          "power": 8636
+        },
+        {
+          "label": "21",
+          "power": 9784
+        },
+        {
+          "label": "22",
+          "power": 11506
+        },
+        {
+          "label": "23",
+          "power": 13228
+        },
+        {
+          "label": "24",
+          "power": 14950
+        },
+        {
+          "label": "25",
+          "power": 16672
+        },
+        {
+          "label": "26",
+          "power": 19202
+        },
+        {
+          "label": "27",
+          "power": 21732
+        },
+        {
+          "label": "28",
+          "power": 24262
+        },
+        {
+          "label": "29",
+          "power": 26792
+        },
+        {
+          "label": "30",
+          "power": 30470
+        },
+        {
+          "label": "FC 1",
+          "power": 31618
+        }
+      ]
+    },
+    {
+      "id": "sawmill",
+      "name": "Sawmill",
+      "category": "Inner City",
+      "img": "/images/buildings/Sawmill.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 40
+        },
+        {
+          "label": "2",
+          "power": 76
+        },
+        {
+          "label": "3",
+          "power": 130
+        },
+        {
+          "label": "4",
+          "power": 202
+        },
+        {
+          "label": "5",
+          "power": 310
+        },
+        {
+          "label": "6",
+          "power": 472
+        },
+        {
+          "label": "7",
+          "power": 706
+        },
+        {
+          "label": "8",
+          "power": 940
+        },
+        {
+          "label": "9",
+          "power": 1174
+        },
+        {
+          "label": "10",
+          "power": 1514
+        },
+        {
+          "label": "11",
+          "power": 1854
+        },
+        {
+          "label": "12",
+          "power": 2194
+        },
+        {
+          "label": "13",
+          "power": 2768
+        },
+        {
+          "label": "14",
+          "power": 3342
+        },
+        {
+          "label": "15",
+          "power": 3916
+        },
+        {
+          "label": "16",
+          "power": 4724
+        },
+        {
+          "label": "17",
+          "power": 5532
+        },
+        {
+          "label": "18",
+          "power": 6340
+        },
+        {
+          "label": "19",
+          "power": 7488
+        },
+        {
+          "label": "20",
+          "power": 8636
+        },
+        {
+          "label": "21",
+          "power": 9784
+        },
+        {
+          "label": "22",
+          "power": 11506
+        },
+        {
+          "label": "23",
+          "power": 13228
+        },
+        {
+          "label": "24",
+          "power": 14950
+        },
+        {
+          "label": "25",
+          "power": 16672
+        },
+        {
+          "label": "26",
+          "power": 19202
+        },
+        {
+          "label": "27",
+          "power": 21732
+        },
+        {
+          "label": "28",
+          "power": 24262
+        },
+        {
+          "label": "29",
+          "power": 26792
+        },
+        {
+          "label": "30",
+          "power": 30470
+        },
+        {
+          "label": "FC 1",
+          "power": 31618
+        }
+      ]
+    },
+    {
+      "id": "coal-mine",
+      "name": "Coal Mine",
+      "category": "Inner City",
+      "img": "/images/buildings/CoalMine.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 40
+        },
+        {
+          "label": "2",
+          "power": 76
+        },
+        {
+          "label": "3",
+          "power": 130
+        },
+        {
+          "label": "4",
+          "power": 202
+        },
+        {
+          "label": "5",
+          "power": 310
+        },
+        {
+          "label": "6",
+          "power": 472
+        },
+        {
+          "label": "7",
+          "power": 706
+        },
+        {
+          "label": "8",
+          "power": 940
+        },
+        {
+          "label": "9",
+          "power": 1174
+        },
+        {
+          "label": "10",
+          "power": 1514
+        },
+        {
+          "label": "11",
+          "power": 1854
+        },
+        {
+          "label": "12",
+          "power": 2194
+        },
+        {
+          "label": "13",
+          "power": 2768
+        },
+        {
+          "label": "14",
+          "power": 3342
+        },
+        {
+          "label": "15",
+          "power": 3916
+        },
+        {
+          "label": "16",
+          "power": 4724
+        },
+        {
+          "label": "17",
+          "power": 5532
+        },
+        {
+          "label": "18",
+          "power": 6340
+        },
+        {
+          "label": "19",
+          "power": 7488
+        },
+        {
+          "label": "20",
+          "power": 8636
+        },
+        {
+          "label": "21",
+          "power": 9784
+        },
+        {
+          "label": "22",
+          "power": 11506
+        },
+        {
+          "label": "23",
+          "power": 13228
+        },
+        {
+          "label": "24",
+          "power": 14950
+        },
+        {
+          "label": "25",
+          "power": 16672
+        },
+        {
+          "label": "26",
+          "power": 19202
+        },
+        {
+          "label": "27",
+          "power": 21732
+        },
+        {
+          "label": "28",
+          "power": 24262
+        },
+        {
+          "label": "29",
+          "power": 26792
+        },
+        {
+          "label": "30",
+          "power": 30470
+        },
+        {
+          "label": "FC 1",
+          "power": 31618
+        }
+      ]
+    },
+    {
+      "id": "iron-mine",
+      "name": "Iron Mine",
+      "category": "Inner City",
+      "img": "/images/buildings/IronMine.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 40
+        },
+        {
+          "label": "2",
+          "power": 76
+        },
+        {
+          "label": "3",
+          "power": 130
+        },
+        {
+          "label": "4",
+          "power": 202
+        },
+        {
+          "label": "5",
+          "power": 310
+        },
+        {
+          "label": "6",
+          "power": 472
+        },
+        {
+          "label": "7",
+          "power": 706
+        },
+        {
+          "label": "8",
+          "power": 940
+        },
+        {
+          "label": "9",
+          "power": 1174
+        },
+        {
+          "label": "10",
+          "power": 1514
+        },
+        {
+          "label": "11",
+          "power": 1854
+        },
+        {
+          "label": "12",
+          "power": 2194
+        },
+        {
+          "label": "13",
+          "power": 2768
+        },
+        {
+          "label": "14",
+          "power": 3342
+        },
+        {
+          "label": "15",
+          "power": 3916
+        },
+        {
+          "label": "16",
+          "power": 4724
+        },
+        {
+          "label": "17",
+          "power": 5532
+        },
+        {
+          "label": "18",
+          "power": 6340
+        },
+        {
+          "label": "19",
+          "power": 7488
+        },
+        {
+          "label": "20",
+          "power": 8636
+        },
+        {
+          "label": "21",
+          "power": 9784
+        },
+        {
+          "label": "22",
+          "power": 11506
+        },
+        {
+          "label": "23",
+          "power": 13228
+        },
+        {
+          "label": "24",
+          "power": 14950
+        },
+        {
+          "label": "25",
+          "power": 16672
+        },
+        {
+          "label": "26",
+          "power": 19202
+        },
+        {
+          "label": "27",
+          "power": 21732
+        },
+        {
+          "label": "28",
+          "power": 24262
+        },
+        {
+          "label": "29",
+          "power": 26792
+        },
+        {
+          "label": "30",
+          "power": 30470
+        },
+        {
+          "label": "FC 1",
+          "power": 31618
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "category": "Inner City",
+      "img": "/images/buildings/Clinic.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 100
+        },
+        {
+          "label": "2",
+          "power": 190
+        },
+        {
+          "label": "3",
+          "power": 325
+        },
+        {
+          "label": "4",
+          "power": 505
+        },
+        {
+          "label": "5",
+          "power": 775
+        },
+        {
+          "label": "6",
+          "power": 1180
+        },
+        {
+          "label": "7",
+          "power": 1765
+        },
+        {
+          "label": "8",
+          "power": 2350
+        },
+        {
+          "label": "9",
+          "power": 2935
+        },
+        {
+          "label": "10",
+          "power": 3785
+        },
+        {
+          "label": "FC 1",
+          "power": 4635
+        }
+      ]
+    },
+    {
+      "id": "cookhouse",
+      "name": "Cookhouse",
+      "category": "Inner City",
+      "img": "/images/buildings/Cookhouse.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 100
+        },
+        {
+          "label": "2",
+          "power": 190
+        },
+        {
+          "label": "3",
+          "power": 325
+        },
+        {
+          "label": "4",
+          "power": 505
+        },
+        {
+          "label": "5",
+          "power": 775
+        },
+        {
+          "label": "6",
+          "power": 1180
+        },
+        {
+          "label": "7",
+          "power": 1765
+        },
+        {
+          "label": "8",
+          "power": 2350
+        },
+        {
+          "label": "9",
+          "power": 2935
+        },
+        {
+          "label": "10",
+          "power": 3785
+        },
+        {
+          "label": "FC 1",
+          "power": 4635
+        }
+      ]
+    },
+    {
+      "id": "shelter",
+      "name": "Shelter",
+      "category": "Inner City",
+      "img": "/images/buildings/Shelter.png",
+      "levels": [
+        {
+          "label": "1",
+          "power": 60
+        },
+        {
+          "label": "2",
+          "power": 114
+        },
+        {
+          "label": "3",
+          "power": 195
+        },
+        {
+          "label": "4",
+          "power": 303
+        },
+        {
+          "label": "5",
+          "power": 465
+        },
+        {
+          "label": "6",
+          "power": 708
+        },
+        {
+          "label": "7",
+          "power": 1059
+        },
+        {
+          "label": "8",
+          "power": 1410
+        },
+        {
+          "label": "9",
+          "power": 1761
+        },
+        {
+          "label": "10",
+          "power": 2271
+        },
+        {
+          "label": "FC 1",
+          "power": 2781
+        }
+      ]
+    },
+    {
+      "id": "the-bakery",
+      "name": "The Bakery",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "the-vinyl-shop",
+      "name": "The Vinyl Shop",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "tea-milk-shop",
+      "name": "Tea Milk Shop",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "cinema",
+      "name": "Cinema",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "gym",
+      "name": "Gym",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "farm",
+      "name": "Farm",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "yoga-studio",
+      "name": "Yoga Studio",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    },
+    {
+      "id": "climbing-gym",
+      "name": "Climbing Gym",
+      "category": "Entertainment",
+      "levels": [
+        {
+          "label": "1",
+          "power": 30000
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  const DATA = JSON.parse(document.getElementById('power-data').textContent);
+  const STORAGE_KEY = 'building-power-score';
+  const CATEGORIES = ['Military', 'Inner City', 'Entertainment'];
+
+  const INSTANCE_COUNTS = { shelter: 8 };
+  const buildingLevels = {};
+  const facilityBuilt = {};
+
+  function fmt(value) {
+    return value.toLocaleString();
+  }
+
+  function imgTag(img) {
+    return img
+      ? `<img src="../..${img}" alt="" onerror="this.style.visibility='hidden'">`
+      : '<span class="icon-fallback"></span>';
+  }
+
+  function instanceKeys(building) {
+    const count = INSTANCE_COUNTS[building.id] || 1;
+    return Array.from({ length: count }, (_, i) => (i === 0 ? building.id : building.id + '-' + (i + 1)));
+  }
+
+  function powerOfInstance(building, key) {
+    const index = buildingLevels[key];
+    return index === undefined ? 0 : building.levels[index].power;
+  }
+
+  function powerOfBuilding(building) {
+    return instanceKeys(building).reduce((total, key) => total + powerOfInstance(building, key), 0);
+  }
+
+  function powerOfFacility(facility) {
+    return facilityBuilt[facility.id] ? facility.power : 0;
+  }
+
+  function sum(items, powerOf) {
+    return items.reduce((total, item) => total + powerOf(item), 0);
+  }
+
+  function buildingsIn(category) {
+    return DATA.buildings.filter((b) => b.category === category);
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ buildingLevels, facilityBuilt }));
+  }
+
+  function load() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (!saved) return;
+    for (const building of DATA.buildings) {
+      for (const key of instanceKeys(building)) {
+        const index = saved.buildingLevels[key];
+        if (index !== undefined && index < building.levels.length) buildingLevels[key] = index;
+      }
+    }
+    for (const facility of DATA.facilities) {
+      if (saved.facilityBuilt[facility.id]) facilityBuilt[facility.id] = true;
+    }
+  }
+
+  function summaryCard(label, value, className) {
+    return `<div class="card${className ? ' ' + className : ''}"><div class="value">${fmt(value)}</div><div class="label">${label}</div></div>`;
+  }
+
+  function renderSummary() {
+    const facilityPower = sum(DATA.facilities, powerOfFacility);
+    const categoryPower = CATEGORIES.map((c) => [c, sum(buildingsIn(c), powerOfBuilding)]);
+    const total =
+      DATA.startingPower + facilityPower + categoryPower.reduce((t, entry) => t + entry[1], 0);
+    document.getElementById('summary').innerHTML =
+      summaryCard('Total building power', total, 'total') +
+      summaryCard('Starting', DATA.startingPower) +
+      summaryCard('Facilities', facilityPower) +
+      categoryPower.map((entry) => summaryCard(entry[0], entry[1])).join('');
+  }
+
+  function facilityRow(facility) {
+    const on = facilityBuilt[facility.id] === true;
+    return `<label class="row">
+      <input type="checkbox" data-facility="${facility.id}" ${on ? 'checked' : ''}>
+      ${imgTag(facility.img)}
+      <span class="name">${facility.name}</span>
+      <span class="power${on ? ' on' : ''}">+${fmt(facility.power)}</span>
+    </label>`;
+  }
+
+  function levelSelect(building, key, label) {
+    const index = buildingLevels[key];
+    const options = ['<option value="">Not built</option>']
+      .concat(
+        building.levels.map(
+          (l, i) => `<option value="${i}"${i === index ? ' selected' : ''}>${l.label}</option>`,
+        ),
+      )
+      .join('');
+    return `<select data-building="${key}" aria-label="${label} level">${options}</select>`;
+  }
+
+  function powerTag(power) {
+    return `<span class="power${power > 0 ? ' on' : ''}">${fmt(power)}</span>`;
+  }
+
+  function singleBuildingRow(building) {
+    const key = building.id;
+    return `<div class="row">
+      ${imgTag(building.img)}
+      <span class="name">${building.name}</span>
+      ${levelSelect(building, key, building.name)}
+      ${powerTag(powerOfInstance(building, key))}
+    </div>`;
+  }
+
+  function multiBuildingRow(building) {
+    const instances = instanceKeys(building)
+      .map((key, i) => {
+        const label = building.name + ' ' + (i + 1);
+        return `<div class="instance"><span class="instance-name">${i + 1}</span>${levelSelect(building, key, label)}${powerTag(powerOfInstance(building, key))}</div>`;
+      })
+      .join('');
+    return `<div class="row multi">
+      <div class="multi-head">
+        ${imgTag(building.img)}
+        <span class="name">${building.name} (up to ${instanceKeys(building).length})</span>
+        ${powerTag(powerOfBuilding(building))}
+      </div>
+      <div class="instances">${instances}</div>
+    </div>`;
+  }
+
+  function buildingRow(building) {
+    return INSTANCE_COUNTS[building.id] ? multiBuildingRow(building) : singleBuildingRow(building);
+  }
+
+  function renderSections() {
+    const facilitySection = `<div class="section">
+      <div class="section-head"><h2>Facilities</h2><span class="subtotal">${fmt(sum(DATA.facilities, powerOfFacility))}</span></div>
+      <div class="grid">${DATA.facilities.map(facilityRow).join('')}</div>
+      <p class="note">No power is recorded yet for ${DATA.facilitiesWithoutPower.join(', ')}.</p>
+    </div>`;
+    const buildingSections = CATEGORIES.map(
+      (category) => `<div class="section">
+        <div class="section-head"><h2>${category}</h2><span class="subtotal">${fmt(sum(buildingsIn(category), powerOfBuilding))}</span></div>
+        <div class="grid">${buildingsIn(category).map(buildingRow).join('')}</div>
+      </div>`,
+    ).join('');
+    document.getElementById('sections').innerHTML = facilitySection + buildingSections;
+  }
+
+  function render() {
+    renderSummary();
+    renderSections();
+    save();
+  }
+
+  document.getElementById('sections').addEventListener('change', (event) => {
+    const target = event.target;
+    if (target.dataset.building) {
+      if (target.value === '') delete buildingLevels[target.dataset.building];
+      else buildingLevels[target.dataset.building] = Number(target.value);
+    }
+    if (target.dataset.facility) facilityBuilt[target.dataset.facility] = target.checked;
+    render();
+  });
+
+  document.getElementById('max-all').addEventListener('click', () => {
+    for (const building of DATA.buildings) {
+      for (const key of instanceKeys(building)) buildingLevels[key] = building.levels.length - 1;
+    }
+    for (const facility of DATA.facilities) facilityBuilt[facility.id] = true;
+    render();
+  });
+
+  document.getElementById('clear-all').addEventListener('click', () => {
+    for (const key of Object.keys(buildingLevels)) delete buildingLevels[key];
+    for (const key of Object.keys(facilityBuilt)) delete facilityBuilt[key];
+    render();
+  });
+
+  load();
+  render();
+</script>
+</body>
+</html>
