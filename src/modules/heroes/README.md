@@ -54,20 +54,24 @@ covers level 80 only.
 
 The data is in `data/chief/heroes.json`. Each hero has these fields.
 
-| Field             | Meaning                                                                    |
-| ----------------- | -------------------------------------------------------------------------- |
-| `rarity`          | `Rare`, `Epic`, or `Legendary`                                             |
-| `class`           | `Infantry`, `Lancer`, or `Marksman`                                        |
-| `subClass`        | `Growth` or `Combat`, stored for each hero                                 |
-| `generation`      | 0 for the pre-Legendary heroes, 1 to 17 for Legendary heroes               |
-| `stats`           | Level 80, 5-star stats: `exploration` and `expedition`                     |
-| `skills`          | `exploration[]`, `expedition[]`, and an optional `talent`                  |
-| `exclusiveWeapon` | Legendary heroes only: bonus stats, `power`, `levels`, and two skills      |
-| `shardCosts`      | 5 stars of 6 tier costs, with `total`, `power`, and `tierPower`            |
-| `powerAtStarZero` | Star Power at star 0, set for 29 heroes                                    |
-| `shardSources`    | Where the shards come from                                                 |
-| `shardImg`        | Shard icon, set for 30 heroes                                              |
-| `levels`          | 80 entries of `furnaceLevelRequired`, `xpRequired`, and cumulative `power` |
+| Field             | Meaning                                                                      |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `rarity`          | `Rare`, `Epic`, or `Legendary`                                               |
+| `class`           | `Infantry`, `Lancer`, or `Marksman`                                          |
+| `subClass`        | `Growth` or `Combat`, stored for each hero                                   |
+| `generation`      | 0 for the pre-Legendary heroes, 1 to 17 for Legendary heroes                 |
+| `stats`           | Level 80, 5-star stats: `exploration` and `expedition`                       |
+| `skills`          | `exploration[]`, `expedition[]`, and an optional `talent`                    |
+| `exclusiveWeapon` | Legendary heroes only: bonus stats, `power`, `levels`, and two skills        |
+| `shardCosts`      | 5 stars of 6 tier costs, with `total`, `power`, and `tierPower`              |
+| `powerAtStarZero` | Star Power at star 0, set for 29 heroes                                      |
+| `shardSources`    | Where the shards come from                                                   |
+| `shardImg`        | Shard icon, set for 30 heroes                                                |
+| `levels`          | 80 entries of `furnaceLevelRequired`, `xpRequired`, `power`, `troopCapacity` |
+
+Each hero level has a cumulative `power` and a `troopCapacity`, the Troop Capacity that the hero
+gives at that level. `troopCapacity` is the same for every hero and goes from 65 at level 1 to
+13,470 at level 80.
 
 The data holds 65 heroes. Generation 0 has 13 pre-Legendary heroes (4 Rare, 9 Epic). Legendary
 Generations 1 to 17 have 52 heroes. Generation 1 has 4, because Jeronimo and Natalia are both
