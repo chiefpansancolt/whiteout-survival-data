@@ -7,6 +7,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+#### Game Data
+
+- `facilities()`: the building power of the facilities that have a known value, a constant for the
+  starting building power, and the new Monument facility.
+
 ### Changed
 
 #### Game Data
