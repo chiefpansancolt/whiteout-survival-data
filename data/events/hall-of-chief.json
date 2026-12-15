@@ -39,7 +39,7 @@
           "points": 45
         }
       ],
-      "note": "The stage name is not shown on the wiki. The rank 1 chiefs of each stage also get extra rewards such as 20K Gems."
+      "note": "The rank 1 chiefs of each stage also get extra rewards such as 20K Gems."
     },
     {
       "day": "s1-2",
@@ -195,7 +195,7 @@
           "points": 20
         }
       ],
-      "note": "Chief Gear score for each level up is on the wiki as a small table (Uncommon 1,125 up to Legendary 9,560)."
+      "note": "Chief Gear score for each level up runs from Uncommon 1,125 up to Legendary 9,560."
     },
     {
       "day": "s2-1",
@@ -213,8 +213,7 @@
           "action": "Raise 1 Power by training or promoting troops",
           "points": 20
         }
-      ],
-      "note": "The stage name is not shown on the wiki."
+      ]
     },
     {
       "day": "s2-2",
