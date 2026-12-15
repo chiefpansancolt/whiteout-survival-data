@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-15
+
+### Fixed
+
+#### Game Data
+
+- `events()`: removed the notes about missing wiki images and cut off rows from the King of Icefield and Hall of Chief days.
+
 ## [0.12.0] - 2026-12-08
 
 ### Added
