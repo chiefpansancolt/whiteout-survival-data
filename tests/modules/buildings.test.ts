@@ -135,7 +135,7 @@ describe('Furnace levels', () => {
     expect(fc51.cost.some((c) => c.name === 'Refined Fire Crystals')).toBe(true);
   });
 
-  it("uses the wiki's exact Fire Crystal Power values, not wostools's rounded ones", () => {
+  it('uses the exact Fire Crystal Power values, not rounded ones', () => {
     const exactPowerByLabel: Record<string, number> = {
       '30-1': 1580900,
       '30-2': 1638300,
@@ -435,10 +435,12 @@ describe.each([
 ])('%s (entertainment building)', (name, furnaceFcGate) => {
   const building = buildings().findByName(name)!;
 
-  it('has a single standard-tier level and no portrait yet', () => {
+  it('has a single standard-tier level and a portrait only for The Bakery', () => {
     expect(building.levels).toHaveLength(1);
     expect(building.maxLevelLabel).toBe('1');
-    expect(building.img).toBeUndefined();
+    expect(building.img).toBe(
+      name === 'The Bakery' ? '/images/buildings/TheBakery.png' : undefined,
+    );
     expect(building.levels[0].tier).toBe('standard');
   });
 

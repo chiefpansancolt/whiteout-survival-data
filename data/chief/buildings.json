@@ -35899,6 +35899,7 @@
     "id": "the-bakery",
     "name": "The Bakery",
     "category": "Entertainment",
+    "img": "/images/buildings/TheBakery.png",
     "description": "Offers survivors delicious freshly-baked bread products",
     "maxLevelLabel": "1",
     "levels": [
