@@ -120,7 +120,7 @@ describe('gear score', () => {
     ).toBe(true);
   });
 
-  it('has the score of each early level from the wiki and WoS Tools', () => {
+  it('has the score of each early level', () => {
     expect(
       chiefGear()
         .get()

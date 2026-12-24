@@ -7,8 +7,8 @@ export const HERO_STAT_ESTIMATE = {
 } as const;
 
 /*
- * This is the formula of the WoS Tools Hero Hub compare tab. The Exploration growth is 1.376 and
- * not 1.4 of WoS Tools. The value is fitted to Hector at 3.0 to 3.3 stars.
+ * This is the formula of the hero compare tab. The Exploration growth is 1.376. The value is fitted
+ * to Hector at 3.0 to 3.3 stars.
  *
  *   ratio * (zeroStar + firstStep * (growth^star - 1) / (growth - 1)
  *            + tier * tierShare * firstStep * growth^star + skillBonus)
