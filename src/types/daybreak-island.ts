@@ -28,7 +28,7 @@ export interface TreeOfLifeLevel {
 }
 
 export type DecorationCategory =
-  'Basic' | 'Vegetation' | 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Mythic' | 'Unique';
+  'Basic' | 'Vegetation' | 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Mythic' | 'Unique' | 'Other';
 
 export interface DecorationCost {
   itemId: string;
@@ -59,6 +59,7 @@ export interface Decoration {
   cost?: DecorationCost[];
   lifeEssenceCost?: number;
   limit?: number;
+  maxLevel?: number;
   prosperityAtMaxLevel?: number;
   levels?: DecorationLevel[];
   limited?: boolean;

@@ -2,6 +2,7 @@
   {
     "id": "city-walkway",
     "name": "City Walkway",
+    "img": "/images/daybreak-island/city-walkway.png",
     "category": "Basic",
     "cost": [
       {
@@ -14,6 +15,7 @@
   {
     "id": "enchanted-path",
     "name": "Enchanted Path",
+    "img": "/images/daybreak-island/enchanted-path.png",
     "category": "Basic",
     "cost": [
       {
@@ -26,6 +28,7 @@
   {
     "id": "heated-pool",
     "name": "Heated Pool",
+    "img": "/images/daybreak-island/heated-pool.png",
     "category": "Basic",
     "cost": [
       {
@@ -38,6 +41,7 @@
   {
     "id": "lush-elegy",
     "name": "Lush Elegy",
+    "img": "/images/daybreak-island/lush-elegy.png",
     "category": "Basic",
     "cost": [
       {
@@ -50,6 +54,7 @@
   {
     "id": "palisade",
     "name": "Palisade",
+    "img": "/images/daybreak-island/palisade.png",
     "category": "Basic",
     "cost": [
       {
@@ -62,6 +67,7 @@
   {
     "id": "song-of-the-sun",
     "name": "Song of the Sun",
+    "img": "/images/daybreak-island/song-of-the-sun.png",
     "category": "Basic",
     "cost": [
       {
@@ -74,6 +80,7 @@
   {
     "id": "streetlight",
     "name": "Streetlight",
+    "img": "/images/daybreak-island/streetlight.png",
     "category": "Basic",
     "cost": [
       {
@@ -86,6 +93,7 @@
   {
     "id": "town-path",
     "name": "Town Path",
+    "img": "/images/daybreak-island/town-path.png",
     "category": "Basic",
     "cost": [
       {
@@ -98,6 +106,150 @@
   {
     "id": "tranquil-path",
     "name": "Tranquil Path",
+    "img": "/images/daybreak-island/tranquil-path.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "azure-fence",
+    "name": "Azure Fence",
+    "img": "/images/daybreak-island/azure-fence.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "dance-of-spring",
+    "name": "Dance of Spring",
+    "img": "/images/daybreak-island/dance-of-spring.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "dawn-sighs",
+    "name": "Dawn Sighs",
+    "img": "/images/daybreak-island/dawn-sighs.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "festive-masonry",
+    "name": "Festive Masonry",
+    "img": "/images/daybreak-island/festive-masonry.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "light-of-the-night",
+    "name": "Light of the Night",
+    "img": "/images/daybreak-island/light-of-the-night.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "marble-fence",
+    "name": "Marble Fence",
+    "img": "/images/daybreak-island/marble-fence.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "purple-fantasy",
+    "name": "Purple Fantasy",
+    "img": "/images/daybreak-island/purple-fantasy.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "reedwind-soul",
+    "name": "Reedwind Soul",
+    "img": "/images/daybreak-island/reedwind-soul.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "rose-serenade",
+    "name": "Rose Serenade",
+    "img": "/images/daybreak-island/rose-serenade.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "way-of-the-flower",
+    "name": "Way of the Flower",
+    "img": "/images/daybreak-island/way-of-the-flower.png",
+    "category": "Basic",
+    "cost": [
+      {
+        "itemId": "meat",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "celebration-palisade",
+    "name": "Celebration Palisade",
+    "img": "/images/daybreak-island/celebration-palisade.png",
     "category": "Basic",
     "cost": [
       {
@@ -110,6 +262,7 @@
   {
     "id": "basic-stove",
     "name": "Basic Stove",
+    "img": "/images/daybreak-island/basic-stove.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
@@ -118,6 +271,7 @@
   {
     "id": "bonfire",
     "name": "Bonfire",
+    "img": "/images/daybreak-island/bonfire.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
@@ -126,6 +280,7 @@
   {
     "id": "camping-tent",
     "name": "Camping Tent",
+    "img": "/images/daybreak-island/camping-tent.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
@@ -134,6 +289,7 @@
   {
     "id": "cargo-pile",
     "name": "Cargo Pile",
+    "img": "/images/daybreak-island/cargo-pile.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
@@ -142,6 +298,7 @@
   {
     "id": "igloo",
     "name": "Igloo",
+    "img": "/images/daybreak-island/igloo.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
@@ -150,6 +307,7 @@
   {
     "id": "mr-snowman",
     "name": "Mr. Snowman",
+    "img": "/images/daybreak-island/mr-snowman.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
@@ -158,6 +316,7 @@
   {
     "id": "outdoor-bench",
     "name": "Outdoor Bench",
+    "img": "/images/daybreak-island/outdoor-bench.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 4,
@@ -166,6 +325,7 @@
   {
     "id": "swing",
     "name": "Swing",
+    "img": "/images/daybreak-island/swing.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 4,
@@ -174,6 +334,7 @@
   {
     "id": "table-chair",
     "name": "Table & Chair",
+    "img": "/images/daybreak-island/outdoor-table-and-chair.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 4,
@@ -182,14 +343,34 @@
   {
     "id": "urban-billboard",
     "name": "Urban Billboard",
+    "img": "/images/daybreak-island/urban-billboard.png",
     "category": "Common",
     "lifeEssenceCost": 1000,
     "limit": 2,
     "prosperityAtMaxLevel": 50
   },
   {
+    "id": "exquisite-hedge",
+    "name": "Exquisite Hedge",
+    "img": "/images/daybreak-island/exquisite-hedge.png",
+    "category": "Common",
+    "lifeEssenceCost": 1000,
+    "limit": 5,
+    "prosperityAtMaxLevel": 100
+  },
+  {
+    "id": "lush-shrubbery",
+    "name": "Lush Shrubbery",
+    "img": "/images/daybreak-island/lush-shrubbery.png",
+    "category": "Common",
+    "lifeEssenceCost": 1000,
+    "limit": 5,
+    "prosperityAtMaxLevel": 100
+  },
+  {
     "id": "clock-hut",
     "name": "Clock Hut",
+    "img": "/images/daybreak-island/clock-hut.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -254,6 +435,7 @@
   {
     "id": "crystal-garden",
     "name": "Crystal Garden",
+    "img": "/images/daybreak-island/crystal-garden.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -318,6 +500,7 @@
   {
     "id": "fisherman-s-chalet",
     "name": "Fisherman’s Chalet",
+    "img": "/images/daybreak-island/fishermans-chalet.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -447,6 +630,7 @@
   {
     "id": "oak-tavern",
     "name": "Oak Tavern",
+    "img": "/images/daybreak-island/oak-tavern.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -511,6 +695,7 @@
   {
     "id": "rural-mill",
     "name": "Rural Mill",
+    "img": "/images/daybreak-island/rural-mill.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -575,6 +760,7 @@
   {
     "id": "sailor-s-cottage",
     "name": "Sailor’s Cottage",
+    "img": "/images/daybreak-island/sailors-cottage.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -639,6 +825,7 @@
   {
     "id": "sea-shanty-inn",
     "name": "Sea Shanty Inn",
+    "img": "/images/daybreak-island/sea-shanty-inn.png",
     "category": "Epic",
     "levels": [
       {
@@ -703,6 +890,7 @@
   {
     "id": "skating-rink",
     "name": "Skating Rink",
+    "img": "/images/daybreak-island/skating-rink.png",
     "category": "Epic",
     "levels": [
       {
@@ -767,6 +955,7 @@
   {
     "id": "ski-resort",
     "name": "Ski Resort",
+    "img": "/images/daybreak-island/ski-resort.png",
     "category": "Epic",
     "levels": [
       {
@@ -831,6 +1020,7 @@
   {
     "id": "warm-greenhouse",
     "name": "Warm Greenhouse",
+    "img": "/images/daybreak-island/warm-greenhouse.png",
     "category": "Epic",
     "lifeEssenceCost": 5000,
     "levels": [
@@ -895,6 +1085,7 @@
   {
     "id": "abundant-feast",
     "name": "Abundant Feast",
+    "img": "/images/daybreak-island/abundant-feast.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -1014,6 +1205,7 @@
   {
     "id": "amphitheatre",
     "name": "Amphitheatre",
+    "img": "/images/daybreak-island/amphitheater.png",
     "category": "Mythic",
     "lifeEssenceCost": 10000,
     "levels": [
@@ -1133,6 +1325,7 @@
   {
     "id": "art-gallery",
     "name": "Art Gallery",
+    "img": "/images/daybreak-island/art-gallery.png",
     "category": "Mythic",
     "lifeEssenceCost": 10000,
     "levels": [
@@ -1252,6 +1445,7 @@
   {
     "id": "astral-lake",
     "name": "Astral Lake",
+    "img": "/images/daybreak-island/astral-lake.png",
     "category": "Mythic",
     "levels": [
       {
@@ -1371,6 +1565,7 @@
   {
     "id": "battlefield-tyrant",
     "name": "Battlefield Tyrant",
+    "img": "/images/daybreak-island/battlefield-tyrant.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -1490,6 +1685,7 @@
   {
     "id": "bear-polarium",
     "name": "Bear Polarium",
+    "img": "/images/daybreak-island/bear-polarium.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -1729,6 +1925,7 @@
   {
     "id": "carousel",
     "name": "Carousel",
+    "img": "/images/daybreak-island/carousel.png",
     "category": "Mythic",
     "levels": [
       {
@@ -1848,6 +2045,7 @@
   {
     "id": "christmas-carol",
     "name": "Christmas Carol",
+    "img": "/images/daybreak-island/christmas-carol.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -1967,6 +2165,7 @@
   {
     "id": "christmas-procession",
     "name": "Christmas Procession",
+    "img": "/images/daybreak-island/christmas-procession.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -2206,6 +2405,7 @@
   {
     "id": "crossroads-of-worlds",
     "name": "Crossroads of Worlds",
+    "img": "/images/daybreak-island/crossroads-of-worlds.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -2445,6 +2645,7 @@
   {
     "id": "dream-nest",
     "name": "Dream Nest",
+    "img": "/images/daybreak-island/dream-nest.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -2564,6 +2765,7 @@
   {
     "id": "echoes-of-time",
     "name": "Echoes of Time",
+    "img": "/images/daybreak-island/echoes-of-time.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -2683,6 +2885,7 @@
   {
     "id": "elegant-villa",
     "name": "Elegant Villa",
+    "img": "/images/daybreak-island/elegant-villa.png",
     "category": "Mythic",
     "lifeEssenceCost": 10000,
     "levels": [
@@ -2802,6 +3005,7 @@
   {
     "id": "enchanted-garden",
     "name": "Enchanted Garden",
+    "img": "/images/daybreak-island/enchanted-garden.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -2921,6 +3125,7 @@
   {
     "id": "fantasy-aquarium",
     "name": "Fantasy Aquarium",
+    "img": "/images/daybreak-island/fantasy-aquarium.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -3040,6 +3245,7 @@
   {
     "id": "ferris-wheel",
     "name": "Ferris Wheel",
+    "img": "/images/daybreak-island/ferris-wheel.png",
     "category": "Mythic",
     "levels": [
       {
@@ -3159,6 +3365,7 @@
   {
     "id": "floating-markert",
     "name": "Floating Market",
+    "img": "/images/daybreak-island/floating-market.png",
     "category": "Mythic",
     "lifeEssenceCost": 10000,
     "levels": [
@@ -3278,6 +3485,7 @@
   {
     "id": "forest-wonderland",
     "name": "Forest Wonderland",
+    "img": "/images/daybreak-island/forest-wonderland.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -3397,6 +3605,7 @@
   {
     "id": "fountain-of-inspiration",
     "name": "Fountain of Inspiration",
+    "img": "/images/daybreak-island/fountain-of-inspiration.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -3516,6 +3725,7 @@
   {
     "id": "frostflame-gloria",
     "name": "Frostflame Gloria",
+    "img": "/images/daybreak-island/frostflame-gloria.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -3635,6 +3845,7 @@
   {
     "id": "furious-sea-fortress",
     "name": "Furious Sea Fortress",
+    "img": "/images/daybreak-island/furious-sea-fortress.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -3754,6 +3965,7 @@
   {
     "id": "ghoul-tree",
     "name": "Ghoul Tree",
+    "img": "/images/daybreak-island/ghoul-tree.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -3993,6 +4205,7 @@
   {
     "id": "gloomy-castle",
     "name": "Gloomy Castle",
+    "img": "/images/daybreak-island/gloomy-castle.png",
     "category": "Mythic",
     "levels": [
       {
@@ -4112,6 +4325,7 @@
   {
     "id": "glory-arena",
     "name": "Glory Arena",
+    "img": "/images/daybreak-island/glory-arena.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -4231,6 +4445,7 @@
   {
     "id": "golden-koi",
     "name": "Golden Koi",
+    "img": "/images/daybreak-island/golden-koi.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -4350,6 +4565,7 @@
   {
     "id": "hope-s-villa",
     "name": "Hope’s Villa",
+    "img": "/images/daybreak-island/hopes-villa.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -4589,6 +4805,7 @@
   {
     "id": "jolly-melody",
     "name": "Jolly Melody",
+    "img": "/images/daybreak-island/jolly-melody.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -4708,6 +4925,7 @@
   {
     "id": "lamp-of-devotion",
     "name": "Lamp of Devotion",
+    "img": "/images/daybreak-island/lamp-of-devotion.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -4827,6 +5045,7 @@
   {
     "id": "lovestruck",
     "name": "Lovestruck",
+    "img": "/images/daybreak-island/lovestruck.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -5066,6 +5285,7 @@
   {
     "id": "moonlit-paradise",
     "name": "Moonlit Paradise",
+    "img": "/images/daybreak-island/moonlit-paradise.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -5185,6 +5405,7 @@
   {
     "id": "mushroom-domain",
     "name": "Mushroom Domain",
+    "img": "/images/daybreak-island/mushroom-domain.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -5304,6 +5525,7 @@
   {
     "id": "new-year-bell",
     "name": "New Year Bell",
+    "img": "/images/daybreak-island/new-year-bell.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -5423,6 +5645,7 @@
   {
     "id": "observation-deck",
     "name": "Observation Deck",
+    "img": "/images/daybreak-island/observation-deck.png",
     "category": "Mythic",
     "lifeEssenceCost": 10000,
     "levels": [
@@ -5542,6 +5765,7 @@
   {
     "id": "ocean-paradise",
     "name": "Ocean Paradise",
+    "img": "/images/daybreak-island/ocean-paradise.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -5659,8 +5883,129 @@
     "limited": true
   },
   {
+    "id": "polar-hothouse",
+    "name": "Polar Hothouse",
+    "img": "/images/daybreak-island/polar-hothouse.png",
+    "category": "Mythic",
+    "limit": 1,
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "prosperity": 1000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "prosperity": 2000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "prosperity": 3000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 4,
+        "cost": 4,
+        "prosperity": 4000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 5,
+        "cost": 5,
+        "prosperity": 5000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 6,
+        "cost": 6,
+        "prosperity": 6000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 7,
+        "cost": 7,
+        "prosperity": 7000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 8,
+        "cost": 8,
+        "prosperity": 8000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 9,
+        "cost": 10,
+        "prosperity": 9000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      },
+      {
+        "level": 10,
+        "cost": 12,
+        "prosperity": 10000,
+        "buff": {
+          "stat": "",
+          "value": "+0",
+          "amount": 0,
+          "unit": "flat"
+        }
+      }
+    ],
+    "limited": true
+  },
+  {
     "id": "pumpkin-rhapsody",
     "name": "Pumpkin Rhapsody",
+    "img": "/images/daybreak-island/pumpkin-rhapsody.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -5900,6 +6245,7 @@
   {
     "id": "snow-castle",
     "name": "Snow Castle",
+    "img": "/images/daybreak-island/snow-castle.png",
     "category": "Mythic",
     "lifeEssenceCost": 12000,
     "levels": [
@@ -6019,6 +6365,7 @@
   {
     "id": "snowbuster-arena",
     "name": "Snowbuster Arena",
+    "img": "/images/daybreak-island/snowbuster-arena.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -6138,6 +6485,7 @@
   {
     "id": "soaring-steed",
     "name": "Soaring Steed",
+    "img": "/images/daybreak-island/soaring-steed.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -6257,6 +6605,7 @@
   {
     "id": "sojourner-caravan",
     "name": "Sojourner Caravan",
+    "img": "/images/daybreak-island/sojourner-caravan.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -6376,6 +6725,7 @@
   {
     "id": "song-of-the-sky",
     "name": "Song of the Sky",
+    "img": "/images/daybreak-island/song-of-the-sky.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -6495,6 +6845,7 @@
   {
     "id": "sports-field-apex",
     "name": "Sports Field Apex",
+    "img": "/images/daybreak-island/sports-field-apex.png",
     "category": "Mythic",
     "limit": 1,
     "levels": [
@@ -6734,6 +7085,7 @@
   {
     "id": "turkey-crown",
     "name": "Turkey Crown",
+    "img": "/images/daybreak-island/turkey-crown.png",
     "category": "Mythic",
     "levels": [
       {
@@ -6971,8 +7323,129 @@
     "limited": true
   },
   {
+    "id": "winter-s-marvel",
+    "name": "Winter’s Marvel",
+    "img": "/images/daybreak-island/winters-marvel.png",
+    "category": "Mythic",
+    "limit": 1,
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "prosperity": 1000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+1%",
+          "amount": 1,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "prosperity": 2000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+2%",
+          "amount": 2,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "prosperity": 3000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+3%",
+          "amount": 3,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 4,
+        "cost": 4,
+        "prosperity": 4000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+4%",
+          "amount": 4,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 5,
+        "cost": 5,
+        "prosperity": 5000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+5%",
+          "amount": 5,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 6,
+        "cost": 6,
+        "prosperity": 6000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+6%",
+          "amount": 6,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 7,
+        "cost": 7,
+        "prosperity": 7000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+7%",
+          "amount": 7,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 8,
+        "cost": 8,
+        "prosperity": 8000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+8%",
+          "amount": 8,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 9,
+        "cost": 10,
+        "prosperity": 9000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+9%",
+          "amount": 9,
+          "unit": "percent"
+        }
+      },
+      {
+        "level": 10,
+        "cost": 12,
+        "prosperity": 10000,
+        "buff": {
+          "stat": "Troops’ Defense",
+          "value": "+10%",
+          "amount": 10,
+          "unit": "percent"
+        }
+      }
+    ],
+    "limited": true
+  },
+  {
     "id": "barbecue-stand",
     "name": "Barbecue Stand",
+    "img": "/images/daybreak-island/barbecue-stand.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7037,6 +7510,7 @@
   {
     "id": "basic-dock",
     "name": "Basic Dock",
+    "img": "/images/daybreak-island/basic-dock.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7101,6 +7575,7 @@
   {
     "id": "blacksmith",
     "name": "Blacksmith",
+    "img": "/images/daybreak-island/blacksmith.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7165,6 +7640,7 @@
   {
     "id": "brewery",
     "name": "Brewery",
+    "img": "/images/daybreak-island/brewery.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7229,6 +7705,7 @@
   {
     "id": "bustling-bazaar",
     "name": "Bustling Bazaar",
+    "img": "/images/daybreak-island/bustling-bazaar.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7293,6 +7770,7 @@
   {
     "id": "deluxe-restaurant",
     "name": "Deluxe Restaurant",
+    "img": "/images/daybreak-island/deluxe-restaurant.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7357,6 +7835,7 @@
   {
     "id": "flower-s-secret",
     "name": "Flower’s Secret",
+    "img": "/images/daybreak-island/flowers-secret.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7421,6 +7900,7 @@
   {
     "id": "fountain-of-joy",
     "name": "Fountain of Joy",
+    "img": "/images/daybreak-island/fountain-of-joy.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7485,6 +7965,7 @@
   {
     "id": "glistening-ice-sculpture",
     "name": "Glistening Ice Sculpture",
+    "img": "/images/daybreak-island/glistening-ice-sculpture.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7549,6 +8030,7 @@
   {
     "id": "mini-heater",
     "name": "Mini Heater",
+    "img": "/images/daybreak-island/mini-heater.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7613,6 +8095,7 @@
   {
     "id": "natural-hot-spring",
     "name": "Natural Hot Spring",
+    "img": "/images/daybreak-island/natural-hot-spring.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7677,6 +8160,7 @@
   {
     "id": "rock-outpost",
     "name": "Rock Outpost",
+    "img": "/images/daybreak-island/rock-outpost.png",
     "category": "Rare",
     "lifeEssenceCost": 3000,
     "levels": [
@@ -7741,6 +8225,7 @@
   {
     "id": "basic-farmhouse",
     "name": "Basic Farmhouse",
+    "img": "/images/daybreak-island/basic-farmhouse.png",
     "category": "Uncommon",
     "lifeEssenceCost": 2000,
     "limit": 4,
@@ -7749,6 +8234,7 @@
   {
     "id": "fine-wine",
     "name": "Fine Wine",
+    "img": "/images/daybreak-island/fine-wine.png",
     "category": "Uncommon",
     "lifeEssenceCost": 2000,
     "limit": 2,
@@ -7757,6 +8243,7 @@
   {
     "id": "merchant-caravan",
     "name": "Merchant Caravan",
+    "img": "/images/daybreak-island/merchant-caravan.png",
     "category": "Uncommon",
     "lifeEssenceCost": 2000,
     "limit": 2,
@@ -7765,6 +8252,7 @@
   {
     "id": "rustic-slide",
     "name": "Rustic Slide",
+    "img": "/images/daybreak-island/rustic-slide.png",
     "category": "Uncommon",
     "lifeEssenceCost": 2000,
     "limit": 2,
@@ -7773,6 +8261,7 @@
   {
     "id": "townhouse",
     "name": "Townhouse",
+    "img": "/images/daybreak-island/townhouse.png",
     "category": "Uncommon",
     "lifeEssenceCost": 2000,
     "limit": 4,
@@ -7781,6 +8270,7 @@
   {
     "id": "warrior-s-flag",
     "name": "Warrior’s Flag",
+    "img": "/images/daybreak-island/warriors-flag.png",
     "category": "Uncommon",
     "lifeEssenceCost": 2000,
     "limit": 5,
@@ -8143,6 +8633,7 @@
   {
     "id": "pine-tree-i",
     "name": "Pine Tree I",
+    "img": "/images/daybreak-island/pine-tree-i.png",
     "category": "Vegetation",
     "cost": [
       {
@@ -8155,6 +8646,7 @@
   {
     "id": "pine-tree-ii",
     "name": "Pine Tree II",
+    "img": "/images/daybreak-island/pine-tree-ii.png",
     "category": "Vegetation",
     "cost": [
       {
@@ -8167,6 +8659,7 @@
   {
     "id": "pine-tree-iii",
     "name": "Pine Tree III",
+    "img": "/images/daybreak-island/pine-tree-iii.png",
     "category": "Vegetation",
     "cost": [
       {
@@ -8179,6 +8672,7 @@
   {
     "id": "pine-tree-iv",
     "name": "Pine Tree IV",
+    "img": "/images/daybreak-island/pine-tree-iv.png",
     "category": "Vegetation",
     "cost": [
       {
@@ -8191,6 +8685,7 @@
   {
     "id": "pine-tree-v",
     "name": "Pine Tree V",
+    "img": "/images/daybreak-island/pine-tree-v.png",
     "category": "Vegetation",
     "cost": [
       {
@@ -8199,5 +8694,47 @@
       }
     ],
     "limit": 500
+  },
+  {
+    "id": "frostgrove",
+    "name": "Frostgrove",
+    "img": "/images/daybreak-island/frostgrove.png",
+    "category": "Vegetation",
+    "cost": [
+      {
+        "itemId": "wood",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "frostwood",
+    "name": "Frostwood",
+    "img": "/images/daybreak-island/frostwood.png",
+    "category": "Vegetation",
+    "cost": [
+      {
+        "itemId": "wood",
+        "amount": 1000
+      }
+    ],
+    "limit": 500
+  },
+  {
+    "id": "lumber-camp",
+    "name": "Lumber Camp",
+    "img": "/images/daybreak-island/lumber-camp.png",
+    "category": "Other",
+    "limit": 2,
+    "maxLevel": 10
+  },
+  {
+    "id": "timbermill",
+    "name": "Timbermill",
+    "img": "/images/daybreak-island/timbermill.png",
+    "category": "Other",
+    "limit": 1,
+    "maxLevel": 1
   }
 ]

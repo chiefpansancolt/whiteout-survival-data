@@ -107,17 +107,18 @@ describe('Tree of Life', () => {
 });
 
 describe('Decorations', () => {
-  it('covers all 107 decorations across 8 categories', () => {
-    expect(decoration().count()).toBe(107);
+  it('covers all 126 decorations across 9 categories', () => {
+    expect(decoration().count()).toBe(126);
     const counts: [string, number][] = [
-      ['Basic', 9],
-      ['Vegetation', 5],
-      ['Common', 10],
+      ['Basic', 20],
+      ['Vegetation', 7],
+      ['Common', 12],
       ['Uncommon', 6],
       ['Rare', 12],
       ['Epic', 11],
-      ['Mythic', 51],
+      ['Mythic', 53],
       ['Unique', 3],
+      ['Other', 2],
     ];
     counts.forEach(([category, count]) => {
       expect(
@@ -132,7 +133,7 @@ describe('Decorations', () => {
     const limited = decoration()
       .get()
       .filter((d) => d.limited);
-    expect(limited).toHaveLength(49);
+    expect(limited).toHaveLength(51);
     expect(limited.every((d) => d.category === 'Epic' || d.category === 'Mythic')).toBe(true);
 
     const epicLimited = limited.filter((d) => d.category === 'Epic');
@@ -140,7 +141,7 @@ describe('Decorations', () => {
     expect(epicLimited.every((d) => d.levels?.length === 5)).toBe(true);
 
     const mythicLimited = limited.filter((d) => d.category === 'Mythic');
-    expect(mythicLimited).toHaveLength(45);
+    expect(mythicLimited).toHaveLength(47);
     expect(mythicLimited.every((d) => d.levels?.length === 10)).toBe(true);
 
     const blacksmith = decoration().find('blacksmith')!;
@@ -280,19 +281,42 @@ describe('Decorations', () => {
     const withImg = decoration()
       .get()
       .filter((d) => d.img !== undefined);
-    expect(withImg.map((d) => d.id)).toEqual([
-      'hero-s-sanctun',
-      'cannon',
-      'conquering-sword',
-      'dragon-pagoda',
-      'giant-horn',
-      'icefire-way',
-      'luminari-citadel',
-      'serpent-sanctuary',
-      'tundra-truck',
-      'war-chariot',
-    ]);
+    expect(withImg).toHaveLength(123);
     withImg.forEach((d) => expect(existsSync(join(__dirname, '../..', d.img!))).toBe(true));
+  });
+
+  it('has no icon yet for the decorations the image source does not list', () => {
+    const withoutImg = decoration()
+      .get()
+      .filter((d) => d.img === undefined)
+      .map((d) => d.id);
+    expect(withoutImg).toEqual(['harbor-of-hope', 'starry-lighthouse', 'celestial-journey']);
+  });
+});
+
+describe('Other decorations', () => {
+  it('stores the Lumber Camp and the Timbermill with a max level and no cost, levels or prosperity', () => {
+    const camp = decoration().find('lumber-camp')!;
+    expect(camp.category).toBe('Other');
+    expect(camp.limit).toBe(2);
+    expect(camp.maxLevel).toBe(10);
+    const mill = decoration().find('timbermill')!;
+    expect(mill.category).toBe('Other');
+    expect(mill.limit).toBe(1);
+    expect(mill.maxLevel).toBe(1);
+    decoration()
+      .byCategory('Other')
+      .get()
+      .forEach((d) => {
+        expect(d.cost).toBeUndefined();
+        expect(d.levels).toBeUndefined();
+        expect(d.prosperityAtMaxLevel).toBeUndefined();
+        expect(d.lifeEssenceCost).toBeUndefined();
+      });
+  });
+
+  it('matches the Lumber Camp max level to the lumberCamp() data', () => {
+    expect(decoration().find('lumber-camp')!.maxLevel).toBe(lumberCamp().count());
   });
 });
 
