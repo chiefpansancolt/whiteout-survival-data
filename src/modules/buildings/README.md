@@ -155,8 +155,8 @@ plain strings that are not linked to this entry.
 The nine entertainment buildings have no upgrade path. Each has a single `levels` entry
 (`maxLevelLabel: "1"`). A Furnace Fire Crystal level gates each one (FC 3, FC 4, or FC 5, depending
 on the building) instead of a standard-level floor. The data comes from the package maintainer's
-in-game data. None has a published portrait, so `img` is omitted for these nine instead of using a
-placeholder. This is why `Building.img` is optional.
+in-game data. Only The Bakery has a published portrait. `img` is omitted for the other eight instead
+of using a placeholder. This is why `Building.img` is optional.
 
 Their `cost` entries are furniture pieces, not raw materials. Each has a `pricePerItem`, which other
 buildings' costs do not have, because the pieces are bought one by one. Every level also has

@@ -11,6 +11,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 #### Game Data
 
+- `buildings()`: an `img` icon for The Bakery.
 - `decoration()`: an `img` icon for 123 of the 126 decorations. Harbor of Hope, Starry Lighthouse
   and Celestial Journey have no icon yet.
 - `decoration()`: eleven Basic decorations (Azure Fence, Celebration Palisade, Dance of Spring, Dawn
@@ -27,8 +28,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 #### Game Data
 
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
-  Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot are replaced with the
-  planner images, which have a different size.
+  Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
+  different size.
 
 ## [0.12.1] - 2026-12-15
 

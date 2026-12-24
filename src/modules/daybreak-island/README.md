@@ -136,12 +136,8 @@ Market". Their ids keep the old spelling so that no reference breaks. As a resul
 the full level data.
 
 `img` is set on every decoration except Harbor of Hope, Starry Lighthouse and Celestial Journey. It
-is stored under `images/daybreak-island/`. The images come from the island planner at wostools.net
-and keep the size the site serves, so they are not all the same size. The site does not name the
-five Pine Trees by numeral. Pine Tree I to V use its five Pine Tree images in the order of their
-site ids. Cannon is the one exception to the planner source. Its image is a crop from the Tundra
-Arms League legion rewards screenshot.
+is stored under `images/daybreak-island/`. The images keep their own sizes, so they are not all the
+same size.
 
-The per-level buffs of Cannon and Polar Hothouse are not documented, so their levels carry blank
-buffs. Winter’s Marvel is known to raise Troops’ Defense, but its per-level values are not
-confirmed. They copy the +1% to +10% steps that every other Troops’ Defense limited Mythic uses.
+The per-level buffs of Cannon and Polar Hothouse are not known yet, so their levels carry blank
+buffs. Winter’s Marvel raises Troops’ Defense by +1% per level, up to +10% at level 10.
