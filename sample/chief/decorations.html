@@ -12,8 +12,10 @@
         --text: #e6edf5;
         --text-dim: #8fa1b3;
         --accent: #4fc3f7;
-        --row-alt: #131d27;
         --row-hover: #1c2e42;
+        --limited: #ffb84f;
+        --prosperity: #6ee7a0;
+        --warn: #ff8a80;
       }
       * {
         box-sizing: border-box;
@@ -26,14 +28,22 @@
           -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         padding: 20px 16px 60px;
       }
+      a {
+        color: var(--accent);
+      }
       h1 {
         font-size: 1.3rem;
         margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.05rem;
+        margin: 36px 0 4px;
       }
       p.sub {
         color: var(--text-dim);
         margin: 0 0 18px;
         font-size: 0.85rem;
+        max-width: 760px;
       }
 
       .summary {
@@ -65,6 +75,24 @@
       .card.total .value {
         color: var(--accent);
       }
+      .card.limited {
+        border-color: var(--limited);
+      }
+      .card.limited .value {
+        color: var(--limited);
+      }
+      .card.prosperity {
+        border-color: var(--prosperity);
+      }
+      .card.prosperity .value {
+        color: var(--prosperity);
+      }
+      .card.missing {
+        border-color: var(--warn);
+      }
+      .card.missing .value {
+        color: var(--warn);
+      }
 
       .controls {
         display: flex;
@@ -93,90 +121,6 @@
         border-color: var(--accent);
         font-weight: 600;
       }
-      #search {
-        background: var(--panel);
-        border: 1px solid var(--panel-border);
-        color: var(--text);
-        padding: 7px 12px;
-        border-radius: 8px;
-        font-size: 0.85rem;
-        margin-left: auto;
-        min-width: 200px;
-      }
-      #search:focus {
-        outline: 1px solid var(--accent);
-      }
-
-      .table-wrap {
-        overflow-x: auto;
-        border: 1px solid var(--panel-border);
-        border-radius: 10px;
-        background: var(--panel);
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 0.85rem;
-        min-width: 720px;
-      }
-      thead th {
-        text-align: left;
-        padding: 10px 12px;
-        color: var(--text-dim);
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        border-bottom: 1px solid var(--panel-border);
-        cursor: pointer;
-        white-space: nowrap;
-      }
-      thead th:hover {
-        color: var(--accent);
-      }
-      thead th.sorted::after {
-        content: " \25BE";
-        color: var(--accent);
-      }
-      thead th.sorted.desc::after {
-        content: " \25B4";
-      }
-      tbody td {
-        padding: 8px 12px;
-        border-bottom: 1px solid var(--panel-border);
-        white-space: nowrap;
-      }
-      tbody tr:nth-child(even) {
-        background: var(--row-alt);
-      }
-      tbody tr:hover {
-        background: var(--row-hover);
-      }
-      td.name {
-        font-weight: 600;
-        white-space: normal;
-      }
-      td.buff {
-        color: var(--accent);
-        white-space: normal;
-      }
-      td.empty {
-        color: var(--text-dim);
-      }
-      .badge {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 600;
-        background: var(--row-hover);
-        border: 1px solid var(--panel-border);
-      }
-      .badge.limited {
-        background: rgba(255, 184, 79, 0.15);
-        border-color: #ffb84f;
-        color: #ffb84f;
-        margin-left: 6px;
-      }
       .filter-toggle {
         display: inline-flex;
         align-items: center;
@@ -190,17 +134,106 @@
         accent-color: var(--accent);
         cursor: pointer;
       }
-      .card.limited {
-        border-color: #ffb84f;
+      select,
+      #search {
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        color: var(--text);
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
       }
-      .card.limited .value {
-        color: #ffb84f;
+      #search {
+        margin-left: auto;
+        min-width: 200px;
       }
-      .card.prosperity {
-        border-color: #6ee7a0;
+      #search:focus,
+      select:focus {
+        outline: 1px solid var(--accent);
       }
-      .card.prosperity .value {
-        color: #6ee7a0;
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 12px;
+      }
+      .tile {
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .tile:hover {
+        background: var(--row-hover);
+      }
+      .tile.is-limited {
+        border-color: var(--limited);
+      }
+      .art {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0c131b;
+        border-radius: 8px;
+      }
+      .art img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .art.none {
+        color: var(--warn);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border: 1px dashed var(--warn);
+      }
+      .tile h3 {
+        margin: 4px 0 0;
+        font-size: 0.95rem;
+      }
+      .badges {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        background: var(--row-hover);
+        border: 1px solid var(--panel-border);
+      }
+      .badge.limited {
+        background: rgba(255, 184, 79, 0.15);
+        border-color: var(--limited);
+        color: var(--limited);
+      }
+      dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 10px;
+        font-size: 0.8rem;
+      }
+      dt {
+        color: var(--text-dim);
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+      }
+      dd.buff {
+        color: var(--accent);
+      }
+      .empty {
+        color: var(--text-dim);
       }
       #empty-state {
         padding: 20px;
@@ -211,27 +244,18 @@
       .meta {
         color: var(--text-dim);
         font-size: 0.78rem;
-        margin-top: 10px;
+        margin-top: 12px;
       }
-      .thumb {
-        width: 28px;
-        height: 28px;
-        border-radius: 6px;
-        vertical-align: middle;
-        margin-right: 8px;
-        object-fit: cover;
-      }
-      a { color: var(--accent); }
     </style>
   </head>
   <body>
     <p><a href="../index.html">&larr; All sample pages</a></p>
     <h1>Daybreak Island Decorations</h1>
     <p class="sub">
-      Every decoration from <code>decoration()</code>, with placeable count, max
-      level, and the buff/Prosperity reached at that max level. "Limited" isn't
-      its own category &mdash; it's a flag on a decoration's real Epic/Mythic
-      tier.
+      Every decoration from <code>decoration()</code> with its icon, placeable
+      count, max level, and the buff and Prosperity reached at that level.
+      "Limited" is a flag on a decoration's real Epic or Mythic tier, not its
+      own category.
     </p>
 
     <div class="summary" id="summary"></div>
@@ -242,28 +266,21 @@
         <input type="checkbox" id="limited-only" />
         Limited only
       </label>
+      <label class="filter-toggle">
+        <input type="checkbox" id="missing-only" />
+        No icon only
+      </label>
+      <select id="sort" aria-label="Sort decorations">
+        <option value="category">Sort: Category</option>
+        <option value="name">Sort: Name</option>
+        <option value="prosperity">Sort: Prosperity (high first)</option>
+        <option value="limit">Sort: Limit (high first)</option>
+      </select>
       <input type="text" id="search" placeholder="Search decorations..." />
     </div>
 
-    <div class="table-wrap">
-      <table id="table">
-        <thead>
-          <tr>
-            <th data-key="name">Name</th>
-            <th data-key="category">Category</th>
-            <th data-key="limited">Limited</th>
-            <th data-key="limit">Limit</th>
-            <th data-key="maxLevel">Max Level</th>
-            <th data-key="prosperity">Prosperity (max)</th>
-            <th data-key="buff">Buff (max)</th>
-            <th data-key="cost">Cost</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div id="empty-state">No decorations match your search.</div>
-    </div>
-
+    <div class="grid" id="grid"></div>
+    <div id="empty-state">No decorations match your search.</div>
     <p class="meta" id="footer-meta"></p>
 
     <script id="decoration-data" type="application/json">
@@ -271,6 +288,7 @@
         {
           "id": "city-walkway",
           "name": "City Walkway",
+          "img": "/images/daybreak-island/city-walkway.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -283,6 +301,7 @@
         {
           "id": "enchanted-path",
           "name": "Enchanted Path",
+          "img": "/images/daybreak-island/enchanted-path.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -295,6 +314,7 @@
         {
           "id": "heated-pool",
           "name": "Heated Pool",
+          "img": "/images/daybreak-island/heated-pool.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -307,6 +327,7 @@
         {
           "id": "lush-elegy",
           "name": "Lush Elegy",
+          "img": "/images/daybreak-island/lush-elegy.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -319,6 +340,7 @@
         {
           "id": "palisade",
           "name": "Palisade",
+          "img": "/images/daybreak-island/palisade.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -331,6 +353,7 @@
         {
           "id": "song-of-the-sun",
           "name": "Song of the Sun",
+          "img": "/images/daybreak-island/song-of-the-sun.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -343,6 +366,7 @@
         {
           "id": "streetlight",
           "name": "Streetlight",
+          "img": "/images/daybreak-island/streetlight.png",
           "category": "Basic",
           "limited": false,
           "limit": 200,
@@ -355,6 +379,7 @@
         {
           "id": "town-path",
           "name": "Town Path",
+          "img": "/images/daybreak-island/town-path.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -367,6 +392,150 @@
         {
           "id": "tranquil-path",
           "name": "Tranquil Path",
+          "img": "/images/daybreak-island/tranquil-path.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "azure-fence",
+          "name": "Azure Fence",
+          "img": "/images/daybreak-island/azure-fence.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "dance-of-spring",
+          "name": "Dance of Spring",
+          "img": "/images/daybreak-island/dance-of-spring.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "dawn-sighs",
+          "name": "Dawn Sighs",
+          "img": "/images/daybreak-island/dawn-sighs.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "festive-masonry",
+          "name": "Festive Masonry",
+          "img": "/images/daybreak-island/festive-masonry.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "light-of-the-night",
+          "name": "Light of the Night",
+          "img": "/images/daybreak-island/light-of-the-night.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "marble-fence",
+          "name": "Marble Fence",
+          "img": "/images/daybreak-island/marble-fence.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "purple-fantasy",
+          "name": "Purple Fantasy",
+          "img": "/images/daybreak-island/purple-fantasy.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "reedwind-soul",
+          "name": "Reedwind Soul",
+          "img": "/images/daybreak-island/reedwind-soul.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "rose-serenade",
+          "name": "Rose Serenade",
+          "img": "/images/daybreak-island/rose-serenade.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "way-of-the-flower",
+          "name": "Way of the Flower",
+          "img": "/images/daybreak-island/way-of-the-flower.png",
+          "category": "Basic",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 meat"
+        },
+        {
+          "id": "celebration-palisade",
+          "name": "Celebration Palisade",
+          "img": "/images/daybreak-island/celebration-palisade.png",
           "category": "Basic",
           "limited": false,
           "limit": 500,
@@ -379,6 +548,7 @@
         {
           "id": "basic-stove",
           "name": "Basic Stove",
+          "img": "/images/daybreak-island/basic-stove.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -391,6 +561,7 @@
         {
           "id": "bonfire",
           "name": "Bonfire",
+          "img": "/images/daybreak-island/bonfire.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -403,6 +574,7 @@
         {
           "id": "camping-tent",
           "name": "Camping Tent",
+          "img": "/images/daybreak-island/camping-tent.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -415,6 +587,7 @@
         {
           "id": "cargo-pile",
           "name": "Cargo Pile",
+          "img": "/images/daybreak-island/cargo-pile.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -427,6 +600,7 @@
         {
           "id": "igloo",
           "name": "Igloo",
+          "img": "/images/daybreak-island/igloo.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -439,6 +613,7 @@
         {
           "id": "mr-snowman",
           "name": "Mr. Snowman",
+          "img": "/images/daybreak-island/mr-snowman.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -451,6 +626,7 @@
         {
           "id": "outdoor-bench",
           "name": "Outdoor Bench",
+          "img": "/images/daybreak-island/outdoor-bench.png",
           "category": "Common",
           "limited": false,
           "limit": 4,
@@ -463,6 +639,7 @@
         {
           "id": "swing",
           "name": "Swing",
+          "img": "/images/daybreak-island/swing.png",
           "category": "Common",
           "limited": false,
           "limit": 4,
@@ -475,6 +652,7 @@
         {
           "id": "table-chair",
           "name": "Table & Chair",
+          "img": "/images/daybreak-island/outdoor-table-and-chair.png",
           "category": "Common",
           "limited": false,
           "limit": 4,
@@ -487,6 +665,7 @@
         {
           "id": "urban-billboard",
           "name": "Urban Billboard",
+          "img": "/images/daybreak-island/urban-billboard.png",
           "category": "Common",
           "limited": false,
           "limit": 2,
@@ -497,8 +676,35 @@
           "cost": "1,000 Life Essence"
         },
         {
+          "id": "exquisite-hedge",
+          "name": "Exquisite Hedge",
+          "img": "/images/daybreak-island/exquisite-hedge.png",
+          "category": "Common",
+          "limited": false,
+          "limit": 5,
+          "maxLevel": 1,
+          "prosperity": 100,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 Life Essence"
+        },
+        {
+          "id": "lush-shrubbery",
+          "name": "Lush Shrubbery",
+          "img": "/images/daybreak-island/lush-shrubbery.png",
+          "category": "Common",
+          "limited": false,
+          "limit": 5,
+          "maxLevel": 1,
+          "prosperity": 100,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 Life Essence"
+        },
+        {
           "id": "clock-hut",
           "name": "Clock Hut",
+          "img": "/images/daybreak-island/clock-hut.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -511,6 +717,7 @@
         {
           "id": "crystal-garden",
           "name": "Crystal Garden",
+          "img": "/images/daybreak-island/crystal-garden.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -522,7 +729,8 @@
         },
         {
           "id": "fisherman-s-chalet",
-          "name": "Fisherman\u2019s Chalet",
+          "name": "Fisherman’s Chalet",
+          "img": "/images/daybreak-island/fishermans-chalet.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -534,20 +742,21 @@
         },
         {
           "id": "hero-s-sanctun",
-          "name": "Hero\u2019s Sanctun",
+          "name": "Hero’s Sanctum",
           "img": "/images/daybreak-island/heros-sanctum.png",
           "category": "Epic",
           "limited": true,
           "limit": 1,
           "maxLevel": 5,
           "prosperity": 2500,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+2.5%",
           "cost": null
         },
         {
           "id": "oak-tavern",
           "name": "Oak Tavern",
+          "img": "/images/daybreak-island/oak-tavern.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -560,6 +769,7 @@
         {
           "id": "rural-mill",
           "name": "Rural Mill",
+          "img": "/images/daybreak-island/rural-mill.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -571,7 +781,8 @@
         },
         {
           "id": "sailor-s-cottage",
-          "name": "Sailor\u2019s Cottage",
+          "name": "Sailor’s Cottage",
+          "img": "/images/daybreak-island/sailors-cottage.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -584,18 +795,20 @@
         {
           "id": "sea-shanty-inn",
           "name": "Sea Shanty Inn",
+          "img": "/images/daybreak-island/sea-shanty-inn.png",
           "category": "Epic",
           "limited": true,
           "limit": 1,
           "maxLevel": 5,
           "prosperity": 2500,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+2.5%",
           "cost": null
         },
         {
           "id": "skating-rink",
           "name": "Skating Rink",
+          "img": "/images/daybreak-island/skating-rink.png",
           "category": "Epic",
           "limited": true,
           "limit": 1,
@@ -608,6 +821,7 @@
         {
           "id": "ski-resort",
           "name": "Ski Resort",
+          "img": "/images/daybreak-island/ski-resort.png",
           "category": "Epic",
           "limited": true,
           "limit": 1,
@@ -620,6 +834,7 @@
         {
           "id": "warm-greenhouse",
           "name": "Warm Greenhouse",
+          "img": "/images/daybreak-island/warm-greenhouse.png",
           "category": "Epic",
           "limited": false,
           "limit": 1,
@@ -632,6 +847,7 @@
         {
           "id": "abundant-feast",
           "name": "Abundant Feast",
+          "img": "/images/daybreak-island/abundant-feast.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -644,6 +860,7 @@
         {
           "id": "amphitheatre",
           "name": "Amphitheatre",
+          "img": "/images/daybreak-island/amphitheater.png",
           "category": "Mythic",
           "limited": false,
           "limit": 1,
@@ -656,6 +873,7 @@
         {
           "id": "art-gallery",
           "name": "Art Gallery",
+          "img": "/images/daybreak-island/art-gallery.png",
           "category": "Mythic",
           "limited": false,
           "limit": 1,
@@ -668,18 +886,20 @@
         {
           "id": "astral-lake",
           "name": "Astral Lake",
+          "img": "/images/daybreak-island/astral-lake.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "battlefield-tyrant",
           "name": "Battlefield Tyrant",
+          "img": "/images/daybreak-island/battlefield-tyrant.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -692,6 +912,7 @@
         {
           "id": "bear-polarium",
           "name": "Bear Polarium",
+          "img": "/images/daybreak-island/bear-polarium.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -717,18 +938,20 @@
         {
           "id": "carousel",
           "name": "Carousel",
+          "img": "/images/daybreak-island/carousel.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "christmas-carol",
           "name": "Christmas Carol",
+          "img": "/images/daybreak-island/christmas-carol.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -741,6 +964,7 @@
         {
           "id": "christmas-procession",
           "name": "Christmas Procession",
+          "img": "/images/daybreak-island/christmas-procession.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -759,13 +983,14 @@
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "crossroads-of-worlds",
           "name": "Crossroads of Worlds",
+          "img": "/images/daybreak-island/crossroads-of-worlds.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -784,25 +1009,27 @@
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "dream-nest",
           "name": "Dream Nest",
+          "img": "/images/daybreak-island/dream-nest.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "echoes-of-time",
           "name": "Echoes of Time",
+          "img": "/images/daybreak-island/echoes-of-time.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -815,6 +1042,7 @@
         {
           "id": "elegant-villa",
           "name": "Elegant Villa",
+          "img": "/images/daybreak-island/elegant-villa.png",
           "category": "Mythic",
           "limited": false,
           "limit": 1,
@@ -827,42 +1055,46 @@
         {
           "id": "enchanted-garden",
           "name": "Enchanted Garden",
+          "img": "/images/daybreak-island/enchanted-garden.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "fantasy-aquarium",
           "name": "Fantasy Aquarium",
+          "img": "/images/daybreak-island/fantasy-aquarium.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "ferris-wheel",
           "name": "Ferris Wheel",
+          "img": "/images/daybreak-island/ferris-wheel.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "floating-markert",
-          "name": "Floating Markert",
+          "name": "Floating Market",
+          "img": "/images/daybreak-island/floating-market.png",
           "category": "Mythic",
           "limited": false,
           "limit": 1,
@@ -875,6 +1107,7 @@
         {
           "id": "forest-wonderland",
           "name": "Forest Wonderland",
+          "img": "/images/daybreak-island/forest-wonderland.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -887,6 +1120,7 @@
         {
           "id": "fountain-of-inspiration",
           "name": "Fountain of Inspiration",
+          "img": "/images/daybreak-island/fountain-of-inspiration.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -899,6 +1133,7 @@
         {
           "id": "frostflame-gloria",
           "name": "Frostflame Gloria",
+          "img": "/images/daybreak-island/frostflame-gloria.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -911,18 +1146,20 @@
         {
           "id": "furious-sea-fortress",
           "name": "Furious Sea Fortress",
+          "img": "/images/daybreak-island/furious-sea-fortress.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "ghoul-tree",
           "name": "Ghoul Tree",
+          "img": "/images/daybreak-island/ghoul-tree.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -941,55 +1178,59 @@
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "gloomy-castle",
           "name": "Gloomy Castle",
+          "img": "/images/daybreak-island/gloomy-castle.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "glory-arena",
           "name": "Glory Arena",
+          "img": "/images/daybreak-island/glory-arena.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "golden-koi",
           "name": "Golden Koi",
+          "img": "/images/daybreak-island/golden-koi.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "hope-s-villa",
-          "name": "Hope\u2019s Villa",
+          "name": "Hope’s Villa",
+          "img": "/images/daybreak-island/hopes-villa.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
@@ -1009,18 +1250,20 @@
         {
           "id": "jolly-melody",
           "name": "Jolly Melody",
+          "img": "/images/daybreak-island/jolly-melody.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "lamp-of-devotion",
           "name": "Lamp of Devotion",
+          "img": "/images/daybreak-island/lamp-of-devotion.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -1033,6 +1276,7 @@
         {
           "id": "lovestruck",
           "name": "Lovestruck",
+          "img": "/images/daybreak-island/lovestruck.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -1051,49 +1295,53 @@
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "moonlit-paradise",
           "name": "Moonlit Paradise",
+          "img": "/images/daybreak-island/moonlit-paradise.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "mushroom-domain",
           "name": "Mushroom Domain",
+          "img": "/images/daybreak-island/mushroom-domain.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "new-year-bell",
           "name": "New Year Bell",
+          "img": "/images/daybreak-island/new-year-bell.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "observation-deck",
           "name": "Observation Deck",
+          "img": "/images/daybreak-island/observation-deck.png",
           "category": "Mythic",
           "limited": false,
           "limit": 1,
@@ -1106,24 +1354,39 @@
         {
           "id": "ocean-paradise",
           "name": "Ocean Paradise",
+          "img": "/images/daybreak-island/ocean-paradise.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
+          "cost": null
+        },
+        {
+          "id": "polar-hothouse",
+          "name": "Polar Hothouse",
+          "img": "/images/daybreak-island/polar-hothouse.png",
+          "category": "Mythic",
+          "limited": true,
+          "limit": 1,
+          "maxLevel": 10,
+          "prosperity": 10000,
+          "buffStat": "",
+          "buffValue": "+0",
           "cost": null
         },
         {
           "id": "pumpkin-rhapsody",
           "name": "Pumpkin Rhapsody",
+          "img": "/images/daybreak-island/pumpkin-rhapsody.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
@@ -1136,13 +1399,14 @@
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack, Defense, Health, Lethality",
+          "buffStat": "Troops’ Attack, Defense, Health, Lethality",
           "buffValue": "+20%",
           "cost": null
         },
         {
           "id": "snow-castle",
           "name": "Snow Castle",
+          "img": "/images/daybreak-island/snow-castle.png",
           "category": "Mythic",
           "limited": false,
           "limit": 1,
@@ -1155,18 +1419,20 @@
         {
           "id": "snowbuster-arena",
           "name": "Snowbuster Arena",
+          "img": "/images/daybreak-island/snowbuster-arena.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "soaring-steed",
           "name": "Soaring Steed",
+          "img": "/images/daybreak-island/soaring-steed.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
@@ -1179,36 +1445,39 @@
         {
           "id": "sojourner-caravan",
           "name": "Sojourner Caravan",
+          "img": "/images/daybreak-island/sojourner-caravan.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "song-of-the-sky",
           "name": "Song of the Sky",
+          "img": "/images/daybreak-island/song-of-the-sky.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Attack",
+          "buffStat": "Troops’ Attack",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "sports-field-apex",
           "name": "Sports Field Apex",
+          "img": "/images/daybreak-island/sports-field-apex.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
@@ -1221,19 +1490,20 @@
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "turkey-crown",
           "name": "Turkey Crown",
+          "img": "/images/daybreak-island/turkey-crown.png",
           "category": "Mythic",
           "limited": true,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 10000,
-          "buffStat": "Troops\u2019 Defense",
+          "buffStat": "Troops’ Defense",
           "buffValue": "+10%",
           "cost": null
         },
@@ -1251,8 +1521,22 @@
           "cost": null
         },
         {
+          "id": "winter-s-marvel",
+          "name": "Winter’s Marvel",
+          "img": "/images/daybreak-island/winters-marvel.png",
+          "category": "Mythic",
+          "limited": true,
+          "limit": 1,
+          "maxLevel": 10,
+          "prosperity": 10000,
+          "buffStat": "Troops’ Defense",
+          "buffValue": "+10%",
+          "cost": null
+        },
+        {
           "id": "barbecue-stand",
           "name": "Barbecue Stand",
+          "img": "/images/daybreak-island/barbecue-stand.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1265,6 +1549,7 @@
         {
           "id": "basic-dock",
           "name": "Basic Dock",
+          "img": "/images/daybreak-island/basic-dock.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1277,6 +1562,7 @@
         {
           "id": "blacksmith",
           "name": "Blacksmith",
+          "img": "/images/daybreak-island/blacksmith.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1289,6 +1575,7 @@
         {
           "id": "brewery",
           "name": "Brewery",
+          "img": "/images/daybreak-island/brewery.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1301,6 +1588,7 @@
         {
           "id": "bustling-bazaar",
           "name": "Bustling Bazaar",
+          "img": "/images/daybreak-island/bustling-bazaar.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1313,6 +1601,7 @@
         {
           "id": "deluxe-restaurant",
           "name": "Deluxe Restaurant",
+          "img": "/images/daybreak-island/deluxe-restaurant.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1324,7 +1613,8 @@
         },
         {
           "id": "flower-s-secret",
-          "name": "Flower\u2019s Secret",
+          "name": "Flower’s Secret",
+          "img": "/images/daybreak-island/flowers-secret.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1337,6 +1627,7 @@
         {
           "id": "fountain-of-joy",
           "name": "Fountain of Joy",
+          "img": "/images/daybreak-island/fountain-of-joy.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1349,6 +1640,7 @@
         {
           "id": "glistening-ice-sculpture",
           "name": "Glistening Ice Sculpture",
+          "img": "/images/daybreak-island/glistening-ice-sculpture.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1361,6 +1653,7 @@
         {
           "id": "mini-heater",
           "name": "Mini Heater",
+          "img": "/images/daybreak-island/mini-heater.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1373,6 +1666,7 @@
         {
           "id": "natural-hot-spring",
           "name": "Natural Hot Spring",
+          "img": "/images/daybreak-island/natural-hot-spring.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1385,6 +1679,7 @@
         {
           "id": "rock-outpost",
           "name": "Rock Outpost",
+          "img": "/images/daybreak-island/rock-outpost.png",
           "category": "Rare",
           "limited": false,
           "limit": 1,
@@ -1397,6 +1692,7 @@
         {
           "id": "basic-farmhouse",
           "name": "Basic Farmhouse",
+          "img": "/images/daybreak-island/basic-farmhouse.png",
           "category": "Uncommon",
           "limited": false,
           "limit": 4,
@@ -1409,6 +1705,7 @@
         {
           "id": "fine-wine",
           "name": "Fine Wine",
+          "img": "/images/daybreak-island/fine-wine.png",
           "category": "Uncommon",
           "limited": false,
           "limit": 2,
@@ -1421,6 +1718,7 @@
         {
           "id": "merchant-caravan",
           "name": "Merchant Caravan",
+          "img": "/images/daybreak-island/merchant-caravan.png",
           "category": "Uncommon",
           "limited": false,
           "limit": 2,
@@ -1433,6 +1731,7 @@
         {
           "id": "rustic-slide",
           "name": "Rustic Slide",
+          "img": "/images/daybreak-island/rustic-slide.png",
           "category": "Uncommon",
           "limited": false,
           "limit": 2,
@@ -1445,6 +1744,7 @@
         {
           "id": "townhouse",
           "name": "Townhouse",
+          "img": "/images/daybreak-island/townhouse.png",
           "category": "Uncommon",
           "limited": false,
           "limit": 4,
@@ -1456,7 +1756,8 @@
         },
         {
           "id": "warrior-s-flag",
-          "name": "Warrior\u2019s Flag",
+          "name": "Warrior’s Flag",
+          "img": "/images/daybreak-island/warriors-flag.png",
           "category": "Uncommon",
           "limited": false,
           "limit": 5,
@@ -1469,18 +1770,20 @@
         {
           "id": "harbor-of-hope",
           "name": "Harbor of Hope",
+          "img": null,
           "category": "Unique",
           "limited": false,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 20000,
-          "buffStat": "Troops\u2019 Lethality & Health",
+          "buffStat": "Troops’ Lethality & Health",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "starry-lighthouse",
           "name": "Starry Lighthouse",
+          "img": null,
           "category": "Unique",
           "limited": false,
           "limit": 1,
@@ -1493,18 +1796,20 @@
         {
           "id": "celestial-journey",
           "name": "Celestial Journey",
+          "img": null,
           "category": "Unique",
           "limited": false,
           "limit": 1,
           "maxLevel": 10,
           "prosperity": 20000,
-          "buffStat": "Troops' Lethality, Troops' Health",
+          "buffStat": "Troops’ Lethality & Health",
           "buffValue": "+10%",
           "cost": null
         },
         {
           "id": "pine-tree-i",
           "name": "Pine Tree I",
+          "img": "/images/daybreak-island/pine-tree-i.png",
           "category": "Vegetation",
           "limited": false,
           "limit": 500,
@@ -1517,6 +1822,7 @@
         {
           "id": "pine-tree-ii",
           "name": "Pine Tree II",
+          "img": "/images/daybreak-island/pine-tree-ii.png",
           "category": "Vegetation",
           "limited": false,
           "limit": 500,
@@ -1529,6 +1835,7 @@
         {
           "id": "pine-tree-iii",
           "name": "Pine Tree III",
+          "img": "/images/daybreak-island/pine-tree-iii.png",
           "category": "Vegetation",
           "limited": false,
           "limit": 500,
@@ -1541,6 +1848,7 @@
         {
           "id": "pine-tree-iv",
           "name": "Pine Tree IV",
+          "img": "/images/daybreak-island/pine-tree-iv.png",
           "category": "Vegetation",
           "limited": false,
           "limit": 500,
@@ -1553,6 +1861,7 @@
         {
           "id": "pine-tree-v",
           "name": "Pine Tree V",
+          "img": "/images/daybreak-island/pine-tree-v.png",
           "category": "Vegetation",
           "limited": false,
           "limit": 500,
@@ -1561,6 +1870,58 @@
           "buffStat": null,
           "buffValue": null,
           "cost": "1,000 wood"
+        },
+        {
+          "id": "frostgrove",
+          "name": "Frostgrove",
+          "img": "/images/daybreak-island/frostgrove.png",
+          "category": "Vegetation",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 wood"
+        },
+        {
+          "id": "frostwood",
+          "name": "Frostwood",
+          "img": "/images/daybreak-island/frostwood.png",
+          "category": "Vegetation",
+          "limited": false,
+          "limit": 500,
+          "maxLevel": null,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": "1,000 wood"
+        },
+        {
+          "id": "lumber-camp",
+          "name": "Lumber Camp",
+          "img": "/images/daybreak-island/lumber-camp.png",
+          "category": "Other",
+          "limited": false,
+          "limit": 2,
+          "maxLevel": 10,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": null
+        },
+        {
+          "id": "timbermill",
+          "name": "Timbermill",
+          "img": "/images/daybreak-island/timbermill.png",
+          "category": "Other",
+          "limited": false,
+          "limit": 1,
+          "maxLevel": 1,
+          "prosperity": null,
+          "buffStat": null,
+          "buffValue": null,
+          "cost": null
         }
       ]
     </script>
@@ -1569,7 +1930,6 @@
       const DATA = JSON.parse(
         document.getElementById("decoration-data").textContent,
       );
-
       const CATEGORY_ORDER = [
         "Basic",
         "Vegetation",
@@ -1579,164 +1939,164 @@
         "Epic",
         "Mythic",
         "Unique",
+        "Other",
       ];
+      const IMG_ROOT = "../..";
 
-      let activeCategory = "All";
-      let limitedOnly = false;
-      let searchTerm = "";
-      let sortKey = "category";
-      let sortDir = "asc";
+      const state = {
+        category: "All",
+        limitedOnly: false,
+        missingOnly: false,
+        search: "",
+        sort: "category",
+      };
+
+      function escapeHtml(text) {
+        return String(text).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      }
 
       function buildSummary() {
-        const el = document.getElementById("summary");
-        const counts = {};
-        CATEGORY_ORDER.forEach((c) => (counts[c] = 0));
-        DATA.forEach(
-          (d) => (counts[d.category] = (counts[d.category] || 0) + 1),
-        );
-        const limitedCount = DATA.filter((d) => d.limited).length;
         const prosperitySum = DATA.reduce(
           (sum, d) => sum + (d.prosperity || 0),
           0,
         );
-
         const cards = [
-          `<div class="card total"><div class="value">${DATA.length}</div><div class="label">Total Decorations</div></div>`,
-          `<div class="card prosperity"><div class="value">${prosperitySum.toLocaleString()}</div><div class="label">Prosperity Sum</div></div>`,
+          ["total", DATA.length, "Total Decorations"],
+          ["prosperity", prosperitySum.toLocaleString(), "Prosperity Sum"],
+          ...CATEGORY_ORDER.map((c) => [
+            "",
+            DATA.filter((d) => d.category === c).length,
+            c,
+          ]),
+          ["limited", DATA.filter((d) => d.limited).length, "Limited"],
+          ["", DATA.filter((d) => d.img).length, "With Icon"],
+          ["missing", DATA.filter((d) => !d.img).length, "No Icon"],
         ];
-        CATEGORY_ORDER.forEach((c) => {
-          cards.push(
-            `<div class="card"><div class="value">${counts[c]}</div><div class="label">${c}</div></div>`,
-          );
-        });
-        cards.push(
-          `<div class="card limited"><div class="value">${limitedCount}</div><div class="label">Limited</div></div>`,
-        );
-        el.innerHTML = cards.join("");
+        document.getElementById("summary").innerHTML = cards
+          .map(
+            ([kind, value, label]) =>
+              `<div class="card ${kind}"><div class="value">${value}</div><div class="label">${label}</div></div>`,
+          )
+          .join("");
       }
 
       function buildTabs() {
         const el = document.getElementById("tabs");
-        const cats = ["All", ...CATEGORY_ORDER];
-        el.innerHTML = cats
+        el.innerHTML = ["All", ...CATEGORY_ORDER]
           .map(
             (c) =>
-              `<div class="tab${c === activeCategory ? " active" : ""}" data-cat="${c}">${c}</div>`,
+              `<div class="tab${c === state.category ? " active" : ""}" data-cat="${c}">${c}</div>`,
           )
           .join("");
         el.querySelectorAll(".tab").forEach((tab) => {
           tab.addEventListener("click", () => {
-            activeCategory = tab.dataset.cat;
+            state.category = tab.dataset.cat;
             buildTabs();
             render();
           });
         });
       }
 
-      function sortValue(row, key) {
-        if (key === "buff") return row.buffStat || "";
-        if (key === "limited") return row.limited ? 1 : 0;
-        const v = row[key];
-        return v === null || v === undefined ? -Infinity : v;
+      function compare(a, b) {
+        if (state.sort === "name") return a.name.localeCompare(b.name);
+        if (state.sort === "prosperity" || state.sort === "limit") {
+          const av = a[state.sort] ?? -1;
+          const bv = b[state.sort] ?? -1;
+          return bv - av || a.name.localeCompare(b.name);
+        }
+        return (
+          CATEGORY_ORDER.indexOf(a.category) -
+            CATEGORY_ORDER.indexOf(b.category) || a.name.localeCompare(b.name)
+        );
       }
 
       function getFiltered() {
-        let rows = DATA;
-        if (activeCategory !== "All")
-          rows = rows.filter((d) => d.category === activeCategory);
-        if (limitedOnly) rows = rows.filter((d) => d.limited);
-        if (searchTerm) {
-          const term = searchTerm.toLowerCase();
-          rows = rows.filter(
-            (d) =>
-              d.name.toLowerCase().includes(term) ||
-              (d.buffStat || "").toLowerCase().includes(term) ||
-              d.category.toLowerCase().includes(term),
+        const term = state.search.toLowerCase();
+        return DATA.filter((d) => {
+          if (state.category !== "All" && d.category !== state.category)
+            return false;
+          if (state.limitedOnly && !d.limited) return false;
+          if (state.missingOnly && d.img) return false;
+          if (!term) return true;
+          return (
+            d.name.toLowerCase().includes(term) ||
+            (d.buffStat || "").toLowerCase().includes(term) ||
+            d.category.toLowerCase().includes(term)
           );
-        }
-        rows = rows.slice().sort((a, b) => {
-          const av = sortValue(a, sortKey);
-          const bv = sortValue(b, sortKey);
-          let cmp;
-          if (typeof av === "number" && typeof bv === "number") cmp = av - bv;
-          else cmp = String(av).localeCompare(String(bv));
-          return sortDir === "asc" ? cmp : -cmp;
-        });
-        return rows;
+        }).sort(compare);
       }
 
-      function cell(value, unit) {
-        if (value === null || value === undefined)
-          return '<span class="empty">&mdash;</span>';
-        return unit ? `${value} ${unit}` : value;
+      function field(label, value, className = "") {
+        const shown =
+          value === null || value === undefined
+            ? '<span class="empty">&mdash;</span>'
+            : escapeHtml(value);
+        return `<dt>${label}</dt><dd class="${className}">${shown}</dd>`;
+      }
+
+      function buffText(d) {
+        if (d.buffStat === null) return null;
+        if (d.buffStat === "") return "not yet documented";
+        return `${d.buffStat} ${d.buffValue}`;
+      }
+
+      function art(img, name) {
+        return img
+          ? `<div class="art"><img loading="lazy" src="${IMG_ROOT}${img}" alt="${escapeHtml(name)}" /></div>`
+          : '<div class="art none">No icon</div>';
+      }
+
+      function tile(d) {
+        return `<article class="tile${d.limited ? " is-limited" : ""}">
+          ${art(d.img, d.name)}
+          <h3>${escapeHtml(d.name)}</h3>
+          <div class="badges">
+            <span class="badge">${d.category}</span>
+            ${d.limited ? '<span class="badge limited">Limited</span>' : ""}
+          </div>
+          <dl>
+            ${field("Limit", d.limit)}
+            ${field("Max level", d.maxLevel)}
+            ${field("Prosperity", d.prosperity?.toLocaleString())}
+            ${field("Buff", buffText(d), "buff")}
+            ${field("Cost", d.cost)}
+          </dl>
+        </article>`;
       }
 
       function render() {
         const rows = getFiltered();
-        const tbody = document.getElementById("tbody");
-        const emptyState = document.getElementById("empty-state");
-
-        document.querySelectorAll("thead th").forEach((th) => {
-          th.classList.toggle("sorted", th.dataset.key === sortKey);
-          th.classList.toggle(
-            "desc",
-            th.dataset.key === sortKey && sortDir === "desc",
-          );
-        });
-
-        if (rows.length === 0) {
-          tbody.innerHTML = "";
-          emptyState.style.display = "block";
-        } else {
-          emptyState.style.display = "none";
-          tbody.innerHTML = rows
-            .map((d) => {
-              const buff = d.buffStat
-                ? `${d.buffStat} <strong>${d.buffValue}</strong>`
-                : d.buffStat === ""
-                  ? '<span class="empty">not yet documented</span>'
-                  : '<span class="empty">&mdash;</span>';
-              return `<tr>
-            <td class="name">${d.img ? `<img class="thumb" src="../..${d.img}" alt="">` : ""}${d.name}</td>
-            <td><span class="badge">${d.category}</span>${d.limited ? '<span class="badge limited">Limited</span>' : ""}</td>
-            <td>${d.limited ? "Yes" : '<span class="empty">&mdash;</span>'}</td>
-            <td>${cell(d.limit)}</td>
-            <td>${cell(d.maxLevel)}</td>
-            <td>${cell(d.prosperity)}</td>
-            <td class="buff">${buff}</td>
-            <td>${cell(d.cost)}</td>
-          </tr>`;
-            })
-            .join("");
-        }
-
+        document.getElementById("grid").innerHTML = rows.map(tile).join("");
+        document.getElementById("empty-state").style.display = rows.length
+          ? "none"
+          : "block";
         document.getElementById("footer-meta").textContent =
           `Showing ${rows.length} of ${DATA.length} decorations.`;
       }
 
-      document.querySelectorAll("thead th").forEach((th) => {
-        th.addEventListener("click", () => {
-          const key = th.dataset.key;
-          if (sortKey === key) sortDir = sortDir === "asc" ? "desc" : "asc";
-          else {
-            sortKey = key;
-            sortDir = "asc";
-          }
-          render();
-        });
-      });
-
-      document.getElementById("search").addEventListener("input", (e) => {
-        searchTerm = e.target.value;
-        render();
-      });
-
       document
         .getElementById("limited-only")
         .addEventListener("change", (e) => {
-          limitedOnly = e.target.checked;
+          state.limitedOnly = e.target.checked;
           render();
         });
+      document
+        .getElementById("missing-only")
+        .addEventListener("change", (e) => {
+          state.missingOnly = e.target.checked;
+          render();
+        });
+      document.getElementById("sort").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        render();
+      });
+      document.getElementById("search").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        render();
+      });
 
       buildSummary();
       buildTabs();
