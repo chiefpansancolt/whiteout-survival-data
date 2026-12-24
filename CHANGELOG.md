@@ -7,13 +7,37 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+#### Game Data
+
+- `decoration()`: an `img` icon for 123 of the 126 decorations. Harbor of Hope, Starry Lighthouse
+  and Celestial Journey have no icon yet.
+- `decoration()`: eleven Basic decorations (Azure Fence, Celebration Palisade, Dance of Spring, Dawn
+  Sighs, Festive Masonry, Light of the Night, Marble Fence, Purple Fantasy, Reedwind Soul, Rose
+  Serenade and Way of the Flower) and the Vegetation decorations Frostgrove and Frostwood.
+- `decoration()`: a new `Other` category with the Lumber Camp and the Timbermill, and a `maxLevel`
+  field for decorations that have no level data.
+- `decoration()`: the Common decorations Exquisite Hedge and Lush Shrubbery.
+- `decoration()`: the limited Mythic decorations Polar Hothouse and Winter’s Marvel. Polar Hothouse
+  has no buff yet, and Winter’s Marvel raises Troops’ Defense.
+
+### Changed
+
+#### Game Data
+
+- `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
+  Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot are replaced with the
+  planner images, which have a different size.
+
 ## [0.12.1] - 2026-12-15
 
 ### Fixed
 
 #### Game Data
 
-- `events()`: removed the notes about missing wiki images and cut off rows from the King of Icefield and Hall of Chief days.
+- `events()`: removed the notes about missing wiki images and cut off rows from the King of Icefield
+  and Hall of Chief days.
 
 ## [0.12.0] - 2026-12-08
 

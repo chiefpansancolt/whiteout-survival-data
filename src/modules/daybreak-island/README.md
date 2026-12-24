@@ -45,8 +45,8 @@ console.log(DAYBREAK_ISLAND_TIMBERMILL); // { lifeEssencePerHourPerWorker: 40, c
 | `byCategory(category)` | decoration query | Decorations of one `DecorationCategory` |
 
 Only `decoration()` has a filter. `lumberCamp()` and `treeOfLife()` have the terminal methods only.
-The categories are `Basic`, `Vegetation`, `Common`, `Uncommon`, `Rare`, `Epic`, `Mythic`, and
-`Unique`. The terminal methods `get`, `first`, `find`, `findByName`, `search`, and `count` are
+The categories are `Basic`, `Vegetation`, `Common`, `Uncommon`, `Rare`, `Epic`, `Mythic`, `Unique`,
+and `Other`. The terminal methods `get`, `first`, `find`, `findByName`, `search`, and `count` are
 described in [How It Works](../../../README.md#how-it-works).
 
 ## Data
@@ -57,7 +57,7 @@ The data is in `data/daybreak-island/`. The three factories are exported from th
 | -------------- | ------- | ------------------- | --------------------------------------------------------- |
 | `lumberCamp()` | 10      | `lumber-camp.json`  | Lumber Camp levels: workers, rate, and requirements       |
 | `treeOfLife()` | 10      | `tree-of-life.json` | Tree of Life levels: requirements, essence rate, and buff |
-| `decoration()` | 107     | `decoration.json`   | Every decoration, in 8 categories                         |
+| `decoration()` | 126     | `decoration.json`   | Every decoration, in 9 categories                         |
 
 A Tree of Life `buff` has `stat` and `value` for display, for example `"Troops Deployment Capacity"`
 and `"+1K"`. It also has a parsed `amount` and `unit`, for example `1000` and `'flat'`, so that a
@@ -67,14 +67,15 @@ A `Decoration` has `category`, and then only the fields that fit its category.
 
 | Category   | Count | Fields                                                          |
 | ---------- | ----- | --------------------------------------------------------------- |
-| Basic      | 9     | `cost` (Gems, Wood, or Meat as an `items()` id) and `limit`     |
-| Vegetation | 5     | Same as Basic                                                   |
-| Common     | 10    | `prosperityAtMaxLevel`, `limit`, `lifeEssenceCost` (1,000)      |
+| Basic      | 20    | `cost` (Gems, Wood, or Meat as an `items()` id) and `limit`     |
+| Vegetation | 7     | Same as Basic                                                   |
+| Common     | 12    | `prosperityAtMaxLevel`, `limit`, `lifeEssenceCost` (1,000)      |
 | Uncommon   | 6     | `prosperityAtMaxLevel`, `limit`, `lifeEssenceCost` (2,000)      |
 | Rare       | 12    | `levels`, `limit`, `lifeEssenceCost` (3,000)                    |
 | Epic       | 11    | `levels`, `limit`, `lifeEssenceCost` (5,000), 4 are `limited`   |
-| Mythic     | 51    | `levels`, `limit`, `lifeEssenceCost` (10,000), 45 are `limited` |
+| Mythic     | 53    | `levels`, `limit`, `lifeEssenceCost` (10,000), 47 are `limited` |
 | Unique     | 3     | `levels` and `limit`. No standard rarity progression            |
+| Other      | 2     | `limit` and `maxLevel`. No cost, buff or prosperity             |
 
 `levels` is a list of `{ level, cost, prosperity, buff }`. `cost` is the number needed to reach that
 level. For Starry Lighthouse it counts contracts, as the Notes explain.
@@ -112,6 +113,12 @@ not `false`, on all other decorations. Limited decorations have no `lifeEssenceC
 have confirmed `cost` and `prosperity` for each level but no buff data yet. Those levels carry a
 blank buff (`stat: ''`, `value: '+0'`, `amount: 0`, `unit: 'flat'`) and are not left out.
 
+Other holds the Lumber Camp and the Timbermill. Neither gives a buff, costs anything, or counts
+toward prosperity, so they have no `levels`. The `maxLevel` field gives their top level: 10 for the
+Lumber Camp (the same as `lumberCamp().count()`) and 1 for the Timbermill. The `limit` is 2 for the
+Lumber Camp and 1 for the Timbermill. The Lumber Camp level data, and the Life Essence the
+Timbermill gives, stay in `lumberCamp()` and `DAYBREAK_ISLAND_TIMBERMILL`.
+
 The three Unique decorations do not follow a standard rarity progression, so `limited` does not
 apply to them. Starry Lighthouse is a single decoration that unlocks at Tree of Life level 10 with a
 50,000 Life Essence blueprint, and it upgrades to level 10. Its `cost` is General Accessory
@@ -128,15 +135,13 @@ Market". Their ids keep the old spelling so that no reference breaks. As a resul
 `decoration().find('heros-sanctum')` returns nothing, and `decoration().find('hero-s-sanctun')` has
 the full level data.
 
-`img` is set only on decorations that have a picture so far. It is stored under
-`images/daybreak-island/`. The images are crops from these screenshots.
+`img` is set on every decoration except Harbor of Hope, Starry Lighthouse and Celestial Journey. It
+is stored under `images/daybreak-island/`. The images come from the island planner at wostools.net
+and keep the size the site serves, so they are not all the same size. The site does not name the
+five Pine Trees by numeral. Pine Tree I to V use its five Pine Tree images in the order of their
+site ids. Cannon is the one exception to the planner source. Its image is a crop from the Tundra
+Arms League legion rewards screenshot.
 
-| Decoration                       | Image source                                 |
-| -------------------------------- | -------------------------------------------- |
-| War Chariot, Cannon              | Tundra Arms League legion rewards screenshot |
-| Tundra Truck, Giant Horn         | Alliance Showdown reward screenshots         |
-| Conquering Sword                 | In-game SvS reward screenshot                |
-| Icefire Way                      | In-game League Shop screenshot               |
-| Luminari Citadel, Hero's Sanctum | In-game Labyrinth reward screenshots         |
-
-The per-level buffs of Cannon are not documented, so its levels carry blank buffs.
+The per-level buffs of Cannon and Polar Hothouse are not documented, so their levels carry blank
+buffs. Winter’s Marvel is known to raise Troops’ Defense, but its per-level values are not
+confirmed. They copy the +1% to +10% steps that every other Troops’ Defense limited Mythic uses.
