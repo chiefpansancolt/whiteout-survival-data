@@ -729,7 +729,7 @@
   {
     "id": "lv-1-custom-resource-chest",
     "name": "Lv.1 Custom Resource Chest",
-    "img": "/images/items/ressource-chest.png",
+    "img": "/images/items/lv-1-custom-resource-chest.png",
     "category": "Resources",
     "description": "Grants your choice of 10K Meat, 10K Wood, 2K Coal or 500 Iron",
     "sources": []
@@ -737,7 +737,7 @@
   {
     "id": "lv-2-custom-resource-chest",
     "name": "Lv.2 Custom Resource Chest",
-    "img": "/images/items/lv-1-custom-ressource-chest.png",
+    "img": "/images/items/lv-2-custom-resource-chest.png",
     "category": "Resources",
     "description": "Grants your choice of 10K Meat, 100K Wood, 20K Coal or 5K Iron.",
     "sources": []
@@ -745,7 +745,7 @@
   {
     "id": "lv-3-custom-resource-chest",
     "name": "Lv.3 Custom Resource Chest",
-    "img": "/images/items/lv-3-custom-ressource-chest.png",
+    "img": "/images/items/lv-3-custom-resource-chest.png",
     "category": "Resources",
     "description": "Grant your choice of 1M Meat, 1M Wood, 200K Coal or 50K Iron.",
     "sources": []
@@ -753,22 +753,38 @@
   {
     "id": "lv-1-custom-secured-resource-chest",
     "name": "Lv.1 Custom Secured Resource Chest",
-    "img": "/images/items/ressource-chest.png",
+    "img": "/images/items/lv-1-custom-secured-resource-chest.png",
     "category": "Resources",
     "sources": []
   },
   {
     "id": "lv-2-custom-secured-resource-chest",
     "name": "Lv.2 Custom Secured Resource Chest",
-    "img": "/images/items/lv-1-custom-ressource-chest.png",
+    "img": "/images/items/lv-2-custom-secured-resource-chest.png",
     "category": "Resources",
     "sources": []
   },
   {
     "id": "lv-3-custom-secured-resource-chest",
     "name": "Lv.3 Custom Secured Resource Chest",
-    "img": "/images/items/lv-3-custom-ressource-chest.png",
+    "img": "/images/items/lv-3-custom-secured-resource-chest.png",
     "category": "Resources",
+    "sources": []
+  },
+  {
+    "id": "meat-100",
+    "name": "100 Meat",
+    "img": "/images/items/resources/meat-100.png",
+    "category": "Resources",
+    "description": "A pack of 100 Meat.",
+    "sources": []
+  },
+  {
+    "id": "meat-100-secured",
+    "name": "100 Meat (Secured)",
+    "img": "/images/items/resources/meat-100-secured.png",
+    "category": "Resources",
+    "description": "A secured pack of 100 Meat.",
     "sources": []
   },
   {
@@ -833,6 +849,22 @@
     "img": "/images/items/resources/meat-1m-secured.png",
     "category": "Resources",
     "description": "A secured pack of 1,000,000 Meat.",
+    "sources": []
+  },
+  {
+    "id": "wood-100",
+    "name": "100 Wood",
+    "img": "/images/items/resources/wood-100.png",
+    "category": "Resources",
+    "description": "A pack of 100 Wood.",
+    "sources": []
+  },
+  {
+    "id": "wood-100-secured",
+    "name": "100 Wood (Secured)",
+    "img": "/images/items/resources/wood-100-secured.png",
+    "category": "Resources",
+    "description": "A secured pack of 100 Wood.",
     "sources": []
   },
   {
@@ -908,6 +940,14 @@
     "sources": []
   },
   {
+    "id": "coal-100-secured",
+    "name": "100 Coal (Secured)",
+    "img": "/images/items/resources/coal-100-secured.png",
+    "category": "Resources",
+    "description": "A secured pack of 100 Coal.",
+    "sources": []
+  },
+  {
     "id": "coal-1k",
     "name": "1k Coal",
     "img": "/images/items/resources/coal-1k.png",
@@ -977,6 +1017,14 @@
     "img": "/images/items/resources/iron-100.png",
     "category": "Resources",
     "description": "A pack of 100 Iron.",
+    "sources": []
+  },
+  {
+    "id": "iron-100-secured",
+    "name": "100 Iron (Secured)",
+    "img": "/images/items/resources/iron-100-secured.png",
+    "category": "Resources",
+    "description": "A secured pack of 100 Iron.",
     "sources": []
   },
   {

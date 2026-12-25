@@ -25,14 +25,14 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 520 items across 14 categories', () => {
-    expect(items().count()).toBe(520);
+  it('tracks 526 items across 14 categories', () => {
+    expect(items().count()).toBe(526);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(10);
     expect(items().byCategory('Chest').count()).toBe(84);
-    expect(items().byCategory('Resources').count()).toBe(45);
+    expect(items().byCategory('Resources').count()).toBe(51);
     expect(items().byCategory('Buff').count()).toBe(31);
     expect(items().byCategory('Fire Crystal').count()).toBe(4);
     expect(items().byCategory('Experts').count()).toBe(17);
@@ -51,15 +51,14 @@ describe('Item catalog', () => {
       expect(secured.name).toBe(`Lv.${level} Custom Secured Resource Chest`);
       expect(chest.category).toBe('Resources');
       expect(secured.category).toBe('Resources');
-      expect(secured.img).toBe(chest.img);
-      expect(existsSync(join(__dirname, '../..', secured.img))).toBe(true);
+      expect(secured.img).not.toBe(chest.img);
     }
   });
 
   it('has a pack of each size and a Secured version for Meat, Wood, Coal, and Iron', () => {
     const sizes = {
-      meat: ['1k', '10k', '100k', '1m'],
-      wood: ['1k', '10k', '100k', '1m'],
+      meat: ['100', '1k', '10k', '100k', '1m'],
+      wood: ['100', '1k', '10k', '100k', '1m'],
       coal: ['100', '1k', '10k', '100k', '1m'],
       iron: ['100', '1k', '10k', '100k', '1m'],
     };
@@ -70,15 +69,12 @@ describe('Item catalog', () => {
         expect(pack.category).toBe('Resources');
         expect(pack.img).toBe(`/images/items/resources/${id}.png`);
         expect(existsSync(join(__dirname, '../..', pack.img))).toBe(true);
-        if (size !== '100') {
-          const secured = items().find(`${id}-secured`)!;
-          expect(secured.name).toBe(`${pack.name} (Secured)`);
-          expect(secured.category).toBe('Resources');
-          expect(existsSync(join(__dirname, '../..', secured.img))).toBe(true);
-        }
+        const secured = items().find(`${id}-secured`)!;
+        expect(secured.name).toBe(`${pack.name} (Secured)`);
+        expect(secured.category).toBe('Resources');
+        expect(existsSync(join(__dirname, '../..', secured.img))).toBe(true);
       }
     }
-    expect(items().find('coal-100-secured')).toBeUndefined();
     expect(items().find('1k-meat-secured')).toBeUndefined();
     expect(items().find('meat-1k-secured')!.name).toBe('1k Meat (Secured)');
     expect(items().find('meat-1m')!.name).toBe('1M Meat');
@@ -427,5 +423,17 @@ describe('Activeness', () => {
       sources: ['Daily Missions'],
     });
     expect(existsSync(join(__dirname, '../../images/items/activeness.png'))).toBe(true);
+  });
+});
+
+describe('Custom Resource Chest icons', () => {
+  it('gives each Lv.1 to Lv.3 chest, secured or not, an icon of its own', () => {
+    for (const level of [1, 2, 3]) {
+      for (const prefix of ['custom', 'custom-secured']) {
+        const item = items().find(`lv-${level}-${prefix}-resource-chest`)!;
+        expect(item.img).toBe(`/images/items/${item.id}.png`);
+        expect(existsSync(join(__dirname, '../..', item.img))).toBe(true);
+      }
+    }
   });
 });
