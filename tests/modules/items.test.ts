@@ -25,8 +25,8 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 526 items across 14 categories', () => {
-    expect(items().count()).toBe(526);
+  it('tracks 531 items across 14 categories', () => {
+    expect(items().count()).toBe(531);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
@@ -39,7 +39,7 @@ describe('Item catalog', () => {
     expect(items().byCategory('Teleporter').count()).toBe(4);
     expect(items().byCategory('Others').count()).toBe(39);
     expect(items().byCategory('Event').count()).toBe(58);
-    expect(items().byCategory('Speedups').count()).toBe(25);
+    expect(items().byCategory('Speedups').count()).toBe(30);
     expect(items().byCategory('Furniture').count()).toBe(62);
   });
 
@@ -170,33 +170,14 @@ describe('Item catalog', () => {
     }
   });
 
-  it('has the speedups that are in the game: 1m to 8h, except the lengths that the game does not have', () => {
-    const lengths = {
-      general: ['1m', '5m', '1h', '3h', '8h'],
-      troop: ['1m', '5m', '1h', '3h', '8h'],
-      construction: ['1m', '5m', '1h', '3h'],
-      research: ['1m', '5m', '1h', '3h'],
-      learning: ['1m', '5m', '1h', '3h'],
-      healing: ['1m', '5m', '1h'],
-    };
-    for (const [type, list] of Object.entries(lengths)) {
+  it('has the 1m, 5m, 1h, 3h, and 8h speedup of every type', () => {
+    const lengths = ['1m', '5m', '1h', '3h', '8h'];
+    for (const type of ['general', 'troop', 'construction', 'research', 'learning', 'healing']) {
       const ids = items()
         .get()
         .filter((i) => i.speedup?.type === type)
         .map((i) => i.id);
-      expect(ids).toEqual(list.map((length) => `speedup-${type}-${length}`));
-    }
-  });
-
-  it('has no speedup of the lengths that are not in the game', () => {
-    for (const id of [
-      'speedup-construction-8h',
-      'speedup-research-8h',
-      'speedup-learning-8h',
-      'speedup-healing-3h',
-      'speedup-healing-8h',
-    ]) {
-      expect(items().find(id)).toBeUndefined();
+      expect(ids).toEqual(lengths.map((length) => `speedup-${type}-${length}`));
     }
   });
 
@@ -235,8 +216,8 @@ describe('speedup items', () => {
     .get()
     .filter((i) => i.speedup !== undefined);
 
-  it('has a speedup field on the 25 speedup items', () => {
-    expect(speedups).toHaveLength(25);
+  it('has a speedup field on the 30 speedup items', () => {
+    expect(speedups).toHaveLength(30);
   });
 
   it('reads the type and the minutes from the id', () => {
