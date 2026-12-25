@@ -1,6 +1,7 @@
 export * from './types';
 export * from './modules/buildings';
 export * from './modules/facilities';
+export * from './modules/wish-shop';
 export * from './modules/heroes';
 export * from './modules/hero-widgets';
 export * from './modules/experts';

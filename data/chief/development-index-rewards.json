@@ -1,0 +1,170 @@
+[
+  {
+    "id": "tier-1",
+    "name": "1 to 2,000,000",
+    "from": 1,
+    "to": 2000000,
+    "rewards": [
+      {
+        "itemId": "wish-sigil",
+        "amount": 1600
+      },
+      {
+        "itemId": "gold-key",
+        "amount": 1
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "amount": 1
+      },
+      {
+        "itemId": "treasure-box",
+        "amount": 5
+      },
+      {
+        "itemId": "lv-2-custom-secured-resource-chest",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "id": "tier-2",
+    "name": "2,000,001 to 2,500,000",
+    "from": 2000001,
+    "to": 2500000,
+    "rewards": [
+      {
+        "itemId": "wish-sigil",
+        "amount": 1800
+      },
+      {
+        "itemId": "gold-key",
+        "amount": 1
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "amount": 2
+      },
+      {
+        "itemId": "treasure-box",
+        "amount": 6
+      },
+      {
+        "itemId": "lv-2-custom-secured-resource-chest",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "tier-3",
+    "name": "2,500,001 to 3,000,000",
+    "from": 2500001,
+    "to": 3000000,
+    "rewards": [
+      {
+        "itemId": "wish-sigil",
+        "amount": 2000
+      },
+      {
+        "itemId": "gold-key",
+        "amount": 1
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "amount": 3
+      },
+      {
+        "itemId": "treasure-box",
+        "amount": 7
+      },
+      {
+        "itemId": "lv-2-custom-secured-resource-chest",
+        "amount": 14
+      }
+    ]
+  },
+  {
+    "id": "tier-4",
+    "name": "3,000,001 to 3,500,000",
+    "from": 3000001,
+    "to": 3500000,
+    "rewards": [
+      {
+        "itemId": "wish-sigil",
+        "amount": 2200
+      },
+      {
+        "itemId": "gold-key",
+        "amount": 1
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "amount": 4
+      },
+      {
+        "itemId": "treasure-box",
+        "amount": 8
+      },
+      {
+        "itemId": "lv-2-custom-secured-resource-chest",
+        "amount": 16
+      }
+    ]
+  },
+  {
+    "id": "tier-5",
+    "name": "3,500,001 to 4,000,000",
+    "from": 3500001,
+    "to": 4000000,
+    "rewards": [
+      {
+        "itemId": "wish-sigil",
+        "amount": 2400
+      },
+      {
+        "itemId": "gold-key",
+        "amount": 1
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "amount": 5
+      },
+      {
+        "itemId": "treasure-box",
+        "amount": 9
+      },
+      {
+        "itemId": "lv-2-custom-secured-resource-chest",
+        "amount": 18
+      }
+    ]
+  },
+  {
+    "id": "tier-6",
+    "name": "4,000,001 to 9,999,999",
+    "from": 4000001,
+    "to": 9999999,
+    "rewards": [
+      {
+        "itemId": "wish-sigil",
+        "amount": 2600
+      },
+      {
+        "itemId": "gold-key",
+        "amount": 1
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "amount": 5
+      },
+      {
+        "itemId": "treasure-box",
+        "amount": 10
+      },
+      {
+        "itemId": "lv-2-custom-secured-resource-chest",
+        "amount": 20
+      }
+    ]
+  }
+]

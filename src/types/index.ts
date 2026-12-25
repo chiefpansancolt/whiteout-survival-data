@@ -33,3 +33,4 @@ export * from './daily-mission';
 export * from './chief-order';
 export * from './castle-appointment';
 export * from './president-skill';
+export * from './wish-shop';

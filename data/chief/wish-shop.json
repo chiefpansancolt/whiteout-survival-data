@@ -1,0 +1,376 @@
+[
+  {
+    "id": "the-bakery",
+    "name": "The Bakery",
+    "buildingId": "the-bakery",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "the-bakery-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "counter",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "oven",
+        "sigilCost": 2000,
+        "limit": 1
+      },
+      {
+        "itemId": "dough-maker",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "proofing-cabinet",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "table-and-chair-set",
+        "sigilCost": 1000,
+        "limit": 2
+      }
+    ]
+  },
+  {
+    "id": "the-vinyl-shop",
+    "name": "The Vinyl Shop",
+    "buildingId": "the-vinyl-shop",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "the-vinyl-shop-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "vinyl-record-player",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "speaker",
+        "sigilCost": 200,
+        "limit": 8
+      },
+      {
+        "itemId": "vinyl-shelf",
+        "sigilCost": 200,
+        "limit": 2
+      },
+      {
+        "itemId": "piano",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "shop-chair",
+        "sigilCost": 500,
+        "limit": 6
+      }
+    ]
+  },
+  {
+    "id": "tea-milk-shop",
+    "name": "Tea Milk Shop",
+    "buildingId": "tea-milk-shop",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "tea-milk-shop-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "counter",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "beverage-tank",
+        "sigilCost": 1000,
+        "limit": 2
+      },
+      {
+        "itemId": "ice-maker",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "teapot",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "table-and-chairs",
+        "sigilCost": 1000,
+        "limit": 2
+      }
+    ]
+  },
+  {
+    "id": "cinema",
+    "name": "Cinema",
+    "buildingId": "cinema",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "cinema-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "screen",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "projector",
+        "sigilCost": 2400,
+        "limit": 1
+      },
+      {
+        "itemId": "amplifier",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "sound-system",
+        "sigilCost": 1500,
+        "limit": 2
+      },
+      {
+        "itemId": "reclining-chairs",
+        "sigilCost": 600,
+        "limit": 6
+      }
+    ]
+  },
+  {
+    "id": "cafe",
+    "name": "Cafe",
+    "buildingId": "cafe",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "cafe-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "counter",
+        "sigilCost": 1800,
+        "limit": 1
+      },
+      {
+        "itemId": "coffee-machine",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "coffee-grinder",
+        "sigilCost": 2400,
+        "limit": 1
+      },
+      {
+        "itemId": "cup-cabinet",
+        "sigilCost": 1800,
+        "limit": 1
+      },
+      {
+        "itemId": "table-and-chair-set",
+        "sigilCost": 1500,
+        "limit": 2
+      }
+    ]
+  },
+  {
+    "id": "gym",
+    "name": "Gym",
+    "buildingId": "gym",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "gym-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "bench-press-rack",
+        "sigilCost": 2400,
+        "limit": 1
+      },
+      {
+        "itemId": "treadmill",
+        "sigilCost": 2400,
+        "limit": 2
+      },
+      {
+        "itemId": "lat-pull-machine",
+        "sigilCost": 1800,
+        "limit": 1
+      },
+      {
+        "itemId": "pull-up-trainer",
+        "sigilCost": 1500,
+        "limit": 1
+      },
+      {
+        "itemId": "dumbbell-set",
+        "sigilCost": 1500,
+        "limit": 1
+      }
+    ]
+  },
+  {
+    "id": "farm",
+    "name": "Farm",
+    "buildingId": "farm",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "farm-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "fertile-soil",
+        "sigilCost": 1000,
+        "limit": 6
+      },
+      {
+        "itemId": "seed-pack",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "fertigation-unit",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "underfloor-heating",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "storage-box",
+        "sigilCost": 2500,
+        "limit": 1
+      }
+    ]
+  },
+  {
+    "id": "yoga-studio",
+    "name": "Yoga Studio",
+    "buildingId": "yoga-studio",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "yoga-studio-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "yoga-mat",
+        "sigilCost": 1500,
+        "limit": 4
+      },
+      {
+        "itemId": "yoga-wall-rope",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "yoga-equipment",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "meditation-equipment",
+        "sigilCost": 3000,
+        "limit": 1
+      }
+    ]
+  },
+  {
+    "id": "climbing-gym",
+    "name": "Climbing Gym",
+    "buildingId": "climbing-gym",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "climbing-gym-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "indoor-training-wall",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "protective-mat",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "outdoor-climbing-wall",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "indoor-climbing-wall",
+        "sigilCost": 2500,
+        "limit": 1
+      },
+      {
+        "itemId": "rope-and-belay-set",
+        "sigilCost": 1500,
+        "limit": 3
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "name": "General Shop",
+    "refresh": "weekly",
+    "entries": [
+      {
+        "itemId": "fire-crystal",
+        "sigilCost": 500,
+        "limit": 10
+      },
+      {
+        "itemId": "enhancement-xp-component-100",
+        "sigilCost": 1000,
+        "limit": 10
+      },
+      {
+        "itemId": "design-plans",
+        "sigilCost": 1000,
+        "limit": 5
+      },
+      {
+        "itemId": "polishing-solution",
+        "sigilCost": 200,
+        "limit": 10
+      },
+      {
+        "itemId": "speedup-general-1h",
+        "sigilCost": 800,
+        "limit": 10
+      },
+      {
+        "itemId": "lv-3-custom-secured-resource-chest",
+        "sigilCost": 500,
+        "limit": 50
+      }
+    ]
+  }
+]
