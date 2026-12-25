@@ -13,3 +13,4 @@ export * from './pets';
 export * from './research';
 export * from './svs';
 export * from './troops';
+export * from './wish-sigils';

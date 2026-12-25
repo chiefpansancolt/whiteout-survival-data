@@ -698,3 +698,21 @@ export interface BuffCalculation {
   groups: BuffGroup[];
   bySource: BuffSourceGroup[];
 }
+
+export interface WishSigilCalculatorInput {
+  developmentIndex: number;
+  farmUnlocked?: boolean;
+}
+
+export interface WishSigilRange {
+  min: number;
+  max: number;
+}
+
+export interface WishSigilCalculation {
+  tierId: string;
+  developmentIndexPerDay: number;
+  farmPerDay: WishSigilRange;
+  perDay: WishSigilRange;
+  perWeek: WishSigilRange;
+}
