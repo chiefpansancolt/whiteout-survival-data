@@ -1,6 +1,6 @@
 # Items
 
-The 422 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 489 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -43,12 +43,12 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 
 | Category           | Items |
 | ------------------ | ----- |
-| Chest              | 55    |
+| Chest              | 70    |
 | Resources          | 45    |
 | Event              | 58    |
 | Others             | 39    |
 | Buff               | 31    |
-| Hero Items         | 75    |
+| Hero Items         | 127   |
 | Speedups           | 25    |
 | Experts            | 17    |
 | Chief Material     | 7     |
@@ -62,10 +62,10 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 The Skins module has the same rule.
 
 `sources` is a plain list of where an item drops from, such as shops, events, and activities. It is
-empty for 184 items.
+empty for 255 items.
 
 `rewardRates` is a loot table, a list of `{ reward, amount, probabilityPercent }`. Only chests carry
-it, and only 12 of the 55 chests do.
+it, and only 12 of the 70 chests do.
 
 ## Notes
 
@@ -109,11 +109,19 @@ empowerment spends it as a material, with Mithril.
 
 ### Hero Shards
 
-Every hero has a Shard item in `Hero Items`, named `<Hero> Shard`. 30 of them have an icon, which is
-also the `shardImg` of the hero. The shards of the other 35 heroes, Jeronimo to Eleanor, have no
-icon yet, so their `img` is an empty string. The id of these 35 is the id of the hero plus `-shard`,
-such as `jeronimo-shard`. The shards of the first 30 keep their older ids, such as
-`hero-shard-gen-1a`. The package has no sources for the 35 new shards.
+Every hero has a Shard item in `Hero Items`, named `<Hero> Shard`. Its icon is also the `shardImg`
+of the hero. The id of the 35 shards from Jeronimo to Eleanor is the id of the hero plus `-shard`,
+such as `jeronimo-shard`. The shards of the first 30 heroes keep their older ids, such as
+`hero-shard-gen-1a`. The package has no sources for the 35 newer shards.
+
+Each of the 52 heroes with an exclusive weapon also has a `<Hero> Widget Puzzle Piece` item in
+`Hero Items`, with the id `<hero-id>-widget-puzzle-piece`. The icon is `<Name>-WidgetPuzzle.png` in
+the image folder of the hero.
+
+### Hero Shard Chests
+
+There is a `Hero Shard Chest S1` to `Hero Shard Chest S19` in `Chest`, one for the heroes of each
+season.
 
 ### Gift Strength in Unity
 

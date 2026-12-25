@@ -66,7 +66,8 @@ The data is in `data/chief/heroes.json`. Each hero has these fields.
 | `shardCosts`      | 5 stars of 6 tier costs, with `total`, `power`, and `tierPower`              |
 | `powerAtStarZero` | Star Power at star 0, set for 29 heroes                                      |
 | `shardSources`    | Where the shards come from                                                   |
-| `shardImg`        | Shard icon, set for 30 heroes                                                |
+| `bust`            | Bust portrait, set for every hero                                            |
+| `shardImg`        | Shard icon                                                                   |
 | `levels`          | 80 entries of `furnaceLevelRequired`, `xpRequired`, `power`, `troopCapacity` |
 
 Each hero level has a cumulative `power` and a `troopCapacity`, the Troop Capacity that the hero
@@ -234,10 +235,11 @@ you have a reading.
 `["Hall of Heroes", "Daily Deals"]`. It is empty for Ling Xue, the one Generation 0 hero with no
 listed sources.
 
-`shardImg` is set for Smith, Eugene, Charlie, Cloris, Sergey, Jessie, Patrick, Lumak Bokan, Ling
-Xue, Gina, Bahiti, Jasser, Seo-yoon, Natalia, Molly, Zinman, Flint, Philly, Alonso, Logan, Mia,
-Greg, Reina, Lynn, Norah, Gwen, Wu Ming, Gordon, Hendrik, and Magnus. The file is `<Name>-Shard.png`
-in the image folder of the hero. The matching hero shard item in `items()` points to the same file.
+`bust` is a tall portrait of 137 by 241 pixels. The file is `<Name>-Bust.png` in the image folder of
+the hero.
+
+`shardImg` is set for every hero. The file is `<Name>-Shard.png` in the image folder of the hero.
+The matching hero shard item in `items()` points to the same file.
 
 ### Level power
 
