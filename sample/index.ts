@@ -8,6 +8,7 @@ import {
   chiefOrderReadyAt,
   chiefOrders,
   dailies,
+  developmentIndexRewards,
   experts,
   facilities,
   fireCrystalShardTable,
@@ -27,6 +28,8 @@ import {
   skins,
   troopPower,
   troops,
+  wishes,
+  wishShop,
 } from '../src';
 
 console.log('--- Buildings ---');
@@ -101,6 +104,12 @@ console.log('\n--- Facilities ---');
 console.log('total facilities:', facilities().count());
 console.log('Arena description:', facilities().findByName('Arena')?.description);
 console.log('Arena power:', facilities().findByName('Arena')?.power);
+
+console.log('\n--- Wish Shop ---');
+console.log('sections:', wishShop().count());
+console.log('General Shop entries:', wishShop().find('general')?.entries.length);
+console.log('wishes:', wishes().count());
+console.log('tier at 2,750,000:', developmentIndexRewards().atIndex(2_750_000).first()?.name);
 
 console.log('\n--- Heroes ---');
 console.log('total heroes:', heroes().count());

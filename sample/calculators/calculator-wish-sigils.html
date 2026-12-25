@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wish Sigils Calculator</title>
+<style>
+  :root { --bg:#0f1720; --panel:#16202c; --border:#26374a; --text:#e6edf5; --dim:#8fa1b3; --accent:#4fc3f7; --good:#52d17a; }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:20px 16px 60px; max-width:760px; }
+  a { color:var(--accent); }
+  h1 { font-size:1.3rem; margin:0 0 4px; }
+  h2 { font-size:0.85rem; margin:22px 0 8px; color:var(--dim); text-transform:uppercase; letter-spacing:0.05em; }
+  p.sub { color:var(--dim); margin:0 0 16px; font-size:0.85rem; line-height:1.45; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  label { display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; }
+  input[type="number"] { background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:7px 9px; font-size:0.95rem; width:170px; }
+  .error { color:#ff7a7a; font-size:0.85rem; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th { text-align:right; color:var(--dim); font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; padding:6px; border-bottom:1px solid var(--border); }
+  td { text-align:right; padding:8px 6px; border-bottom:1px solid #1d2b3a; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:last-child td { border-bottom:0; }
+  tr.total td { font-weight:700; font-size:1rem; }
+  .sigil { width:18px; height:18px; vertical-align:middle; margin-left:4px; }
+  .tier { color:var(--dim); font-size:0.82rem; margin-top:10px; }
+</style>
+</head>
+<body>
+  <p><a href="../index.html">&larr; All sample pages</a></p>
+<h1>Wish Sigils Calculator</h1>
+<p class="sub">The Wish Sigils that you earn each day and each week. The Development Index Daily Reward gives a fixed amount for your tier. When the Farm is unlocked it adds 4 collections each day of 200 to 400 Wish Sigils. Nothing is saved, and reloading the page clears your numbers.</p>
+<div class="card">
+  <div class="controls">
+    <label>Development Index <input id="index" type="number" min="1" max="9999999" step="1" value="2750000"></label>
+    <label><input id="farm" type="checkbox"> Farm unlocked</label>
+  </div>
+  <div id="error" class="error" hidden></div>
+</div>
+<div id="result">
+  <h2>Wish Sigils</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Source</th><th>Min per day</th><th>Max per day</th></tr></thead>
+      <tbody id="breakdown"></tbody>
+    </table>
+    <div class="tier" id="tier"></div>
+  </div>
+  <h2>Totals</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th></th><th>Min</th><th>Max</th></tr></thead>
+      <tbody id="totals"></tbody>
+    </table>
+  </div>
+</div>
+<script id="tier-data" type="application/json">[{"id":"tier-1","from":1,"to":2000000,"sigils":1600},{"id":"tier-2","from":2000001,"to":2500000,"sigils":1800},{"id":"tier-3","from":2500001,"to":3000000,"sigils":2000},{"id":"tier-4","from":3000001,"to":3500000,"sigils":2200},{"id":"tier-5","from":3500001,"to":4000000,"sigils":2400},{"id":"tier-6","from":4000001,"to":9999999,"sigils":2600}]</script>
+<script>
+  const tiers = JSON.parse(document.getElementById('tier-data').textContent);
+  const CONFIG = { farmCollectionsPerDay: 4, farmMin: 200, farmMax: 400, daysPerWeek: 7 };
+  const fmt = (n) => n.toLocaleString('en-US');
+  const icon = '<img class="sigil" src="../../images/items/wish-sigil.png" alt="Wish Sigil">';
+
+  function calculate(index, farm) {
+    const tier = tiers.find((t) => index >= t.from && index <= t.to);
+    if (!Number.isInteger(index) || !tier) return null;
+    const farmDay = farm
+      ? { min: CONFIG.farmCollectionsPerDay * CONFIG.farmMin, max: CONFIG.farmCollectionsPerDay * CONFIG.farmMax }
+      : { min: 0, max: 0 };
+    const day = { min: tier.sigils + farmDay.min, max: tier.sigils + farmDay.max };
+    return { tier, indexDay: tier.sigils, farmDay, day, week: { min: day.min * CONFIG.daysPerWeek, max: day.max * CONFIG.daysPerWeek } };
+  }
+
+  function render() {
+    const index = Number(document.getElementById('index').value);
+    const farm = document.getElementById('farm').checked;
+    const r = document.getElementById('index').value === '' ? null : calculate(index, farm);
+    document.getElementById('error').hidden = r !== null || document.getElementById('index').value === '';
+    document.getElementById('error').textContent = 'The Development Index must be a whole number from 1 to 9,999,999.';
+    document.getElementById('result').hidden = r === null;
+    if (!r) return;
+    const row = (label, a, b, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' + fmt(a) + icon + '</td><td>' + fmt(b) + icon + '</td></tr>';
+    document.getElementById('breakdown').innerHTML =
+      row('Development Index Daily Reward', r.indexDay, r.indexDay)
+      + row('Farm (' + CONFIG.farmCollectionsPerDay + ' collections)', r.farmDay.min, r.farmDay.max)
+      + row('Total per day', r.day.min, r.day.max, 'total');
+    document.getElementById('totals').innerHTML = row('Per day', r.day.min, r.day.max) + row('Per week', r.week.min, r.week.max, 'total');
+    document.getElementById('tier').textContent = 'Tier ' + r.tier.id.replace('tier-', '') + ': ' + fmt(r.tier.from) + ' to ' + fmt(r.tier.to);
+  }
+
+  document.getElementById('index').addEventListener('input', render);
+  document.getElementById('farm').addEventListener('change', render);
+  render();
+</script>
+</body>
+</html>
