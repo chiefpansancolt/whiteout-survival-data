@@ -1327,14 +1327,6 @@
     "sources": ["Fortress Battle"]
   },
   {
-    "id": "ahmose-lucky-chest",
-    "name": "[Hero] Lucky Box",
-    "img": "/images/items/ahmose-lucky-chest.png",
-    "category": "Chest",
-    "description": "Contains 1-10 [Hero] Shards for the specific daily deal hero or 1 General Mythic Shard Contains: 1x [Hero] Shard 70% 2x [Hero] Shard 10% 3x [Hero] Shard 5% 4x [Hero] Shard 3% 5x [Hero] Shard 1.6% 6x [Hero] Shard 1% 7x [Hero] Shard 0.6% 8x [Hero] Shard 0.5% 9x [Hero] Shard 0.2% 10x [Hero] Shard 0.1% 1x General Mythic Shard 8%",
-    "sources": ["Daily Deal Packs"]
-  },
-  {
     "id": "adventure-coin",
     "name": "Adventure Coin",
     "img": "/images/items/adventure-coin.png",

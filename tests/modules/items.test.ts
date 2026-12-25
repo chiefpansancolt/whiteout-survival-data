@@ -19,19 +19,19 @@ describe('ItemQuery', () => {
 
   it('byCategory() filters to the given category', () => {
     const chests = items().byCategory('Chest');
-    expect(chests.count()).toBe(85);
+    expect(chests.count()).toBe(84);
     expect(chests.get().every((i) => i.category === 'Chest')).toBe(true);
   });
 });
 
 describe('Item catalog', () => {
-  it('tracks 504 items across 14 categories', () => {
-    expect(items().count()).toBe(504);
+  it('tracks 503 items across 14 categories', () => {
+    expect(items().count()).toBe(503);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(10);
-    expect(items().byCategory('Chest').count()).toBe(85);
+    expect(items().byCategory('Chest').count()).toBe(84);
     expect(items().byCategory('Resources').count()).toBe(45);
     expect(items().byCategory('Buff').count()).toBe(31);
     expect(items().byCategory('Fire Crystal').count()).toBe(4);

@@ -1,6 +1,6 @@
 # Items
 
-The 504 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 503 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -43,7 +43,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 
 | Category           | Items |
 | ------------------ | ----- |
-| Chest              | 85    |
+| Chest              | 84    |
 | Resources          | 45    |
 | Event              | 58    |
 | Others             | 39    |
@@ -65,7 +65,7 @@ The Skins module has the same rule.
 empty for 270 items.
 
 `rewardRates` is a loot table, a list of `{ reward, amount, probabilityPercent }`. Only chests carry
-it, and only 12 of the 85 chests do.
+it, and only 12 of the 84 chests do.
 
 ## Notes
 

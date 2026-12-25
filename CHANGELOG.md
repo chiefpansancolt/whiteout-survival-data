@@ -39,6 +39,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.
 
+### Removed
+
+#### Game Data
+
+- `items()`: the `[Hero] Lucky Box` chest (`ahmose-lucky-chest`).
+
 ## [0.12.1] - 2026-12-15
 
 ### Fixed
