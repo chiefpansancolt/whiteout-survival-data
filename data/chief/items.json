@@ -3218,11 +3218,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s5",
+    "name": "Hero Widget Chest S5",
+    "img": "/images/items/hero-widget-chest-s5.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 5.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s6",
     "name": "Hero Shard Chest S6",
     "img": "/images/items/hero-shard-chest-s6.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 6.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s6",
+    "name": "Hero Widget Chest S6",
+    "img": "/images/items/hero-widget-chest-s6.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 6.",
     "sources": []
   },
   {
@@ -3234,11 +3250,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s7",
+    "name": "Hero Widget Chest S7",
+    "img": "/images/items/hero-widget-chest-s7.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 7.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s8",
     "name": "Hero Shard Chest S8",
     "img": "/images/items/hero-shard-chest-s8.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 8.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s8",
+    "name": "Hero Widget Chest S8",
+    "img": "/images/items/hero-widget-chest-s8.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 8.",
     "sources": []
   },
   {
@@ -3250,11 +3282,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s9",
+    "name": "Hero Widget Chest S9",
+    "img": "/images/items/hero-widget-chest-s9.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 9.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s10",
     "name": "Hero Shard Chest S10",
     "img": "/images/items/hero-shard-chest-s10.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 10.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s10",
+    "name": "Hero Widget Chest S10",
+    "img": "/images/items/hero-widget-chest-s10.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 10.",
     "sources": []
   },
   {
@@ -3266,11 +3314,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s11",
+    "name": "Hero Widget Chest S11",
+    "img": "/images/items/hero-widget-chest-s11.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 11.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s12",
     "name": "Hero Shard Chest S12",
     "img": "/images/items/hero-shard-chest-s12.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 12.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s12",
+    "name": "Hero Widget Chest S12",
+    "img": "/images/items/hero-widget-chest-s12.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 12.",
     "sources": []
   },
   {
@@ -3282,11 +3346,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s13",
+    "name": "Hero Widget Chest S13",
+    "img": "/images/items/hero-widget-chest-s13.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 13.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s14",
     "name": "Hero Shard Chest S14",
     "img": "/images/items/hero-shard-chest-s14.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 14.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s14",
+    "name": "Hero Widget Chest S14",
+    "img": "/images/items/hero-widget-chest-s14.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 14.",
     "sources": []
   },
   {
@@ -3298,11 +3378,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s15",
+    "name": "Hero Widget Chest S15",
+    "img": "/images/items/hero-widget-chest-s15.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 15.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s16",
     "name": "Hero Shard Chest S16",
     "img": "/images/items/hero-shard-chest-s16.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 16.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s16",
+    "name": "Hero Widget Chest S16",
+    "img": "/images/items/hero-widget-chest-s16.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 16.",
     "sources": []
   },
   {
@@ -3314,6 +3410,14 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s17",
+    "name": "Hero Widget Chest S17",
+    "img": "/images/items/hero-widget-chest-s17.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 17.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s18",
     "name": "Hero Shard Chest S18",
     "img": "/images/items/hero-shard-chest-s18.png",
@@ -3322,11 +3426,27 @@
     "sources": []
   },
   {
+    "id": "hero-widget-chest-s18",
+    "name": "Hero Widget Chest S18",
+    "img": "/images/items/hero-widget-chest-s18.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 18.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-chest-s19",
     "name": "Hero Shard Chest S19",
     "img": "/images/items/hero-shard-chest-s19.png",
     "category": "Chest",
     "description": "Contains hero shards. For the heroes of season 19.",
+    "sources": []
+  },
+  {
+    "id": "hero-widget-chest-s19",
+    "name": "Hero Widget Chest S19",
+    "img": "/images/items/hero-widget-chest-s19.png",
+    "category": "Chest",
+    "description": "Contains hero widgets. For the heroes of season 19.",
     "sources": []
   },
   {

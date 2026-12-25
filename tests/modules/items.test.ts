@@ -19,19 +19,19 @@ describe('ItemQuery', () => {
 
   it('byCategory() filters to the given category', () => {
     const chests = items().byCategory('Chest');
-    expect(chests.count()).toBe(70);
+    expect(chests.count()).toBe(85);
     expect(chests.get().every((i) => i.category === 'Chest')).toBe(true);
   });
 });
 
 describe('Item catalog', () => {
-  it('tracks 489 items across 14 categories', () => {
-    expect(items().count()).toBe(489);
+  it('tracks 504 items across 14 categories', () => {
+    expect(items().count()).toBe(504);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(10);
-    expect(items().byCategory('Chest').count()).toBe(70);
+    expect(items().byCategory('Chest').count()).toBe(85);
     expect(items().byCategory('Resources').count()).toBe(45);
     expect(items().byCategory('Buff').count()).toBe(31);
     expect(items().byCategory('Fire Crystal').count()).toBe(4);
@@ -374,12 +374,14 @@ describe('items of the activity bar of the Daily Missions', () => {
     }
   });
 
-  it('has a Hero Shard Chest for each of the 19 seasons, with an icon', () => {
+  it('has a Hero Shard Chest and a Hero Widget Chest for each of the 19 seasons, with an icon', () => {
     for (let season = 1; season <= 19; season++) {
-      const chest = items().find(`hero-shard-chest-s${season}`);
-      expect(chest!.name).toBe(`Hero Shard Chest S${season}`);
-      expect(chest!.category).toBe('Chest');
-      expect(existsSync(join(__dirname, '../..', chest!.img))).toBe(true);
+      for (const kind of ['Shard', 'Widget']) {
+        const chest = items().find(`hero-${kind.toLowerCase()}-chest-s${season}`);
+        expect(chest!.name).toBe(`Hero ${kind} Chest S${season}`);
+        expect(chest!.category).toBe('Chest');
+        expect(existsSync(join(__dirname, '../..', chest!.img))).toBe(true);
+      }
     }
   });
 
