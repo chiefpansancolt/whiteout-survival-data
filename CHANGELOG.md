@@ -27,6 +27,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `buildings()`: the Ski Resort, Parking Lot, and Gaming Parlor entertainment buildings, with their
   furniture in `items()` and a section for each in `wishShop()`.
 - `items()`: the Justus Sigil, so every expert has a sigil item.
+- `troops()`: an `img` icon for each of the 12 tiers of Infantry, Lancer, and Marksman.
 - `items()`: a Battle Commendation Custom Chest for each generation from 2 to 19, each with its own
   icon. They replace the single Gen Hero chest, and the State of Power rewards list all of them.
 - `items()`: the new `Gift` category with 12 gifts, each with an icon, where it comes from, and what
@@ -64,6 +65,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Speedups and the 3h and 8h Troop Healing Speedups are added, so every type has five lengths.
 - `items()`: the icons of the Meat, Wood, Coal, and Iron packs get a colored tile with the count on
   top.
+- `items()`: the icons of Common, Uncommon, Rare, Epic, and Mythic Hero Gear get new images on a
+  colored tile.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.

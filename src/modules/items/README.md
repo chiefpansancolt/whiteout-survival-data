@@ -153,8 +153,9 @@ event uses. The ids are `gift-` and the name, such as `gift-flowers`.
 ### Hero Gear
 
 Common, Uncommon, Rare, Epic, and Mythic Hero Gear are in `Hero Gear Material`, with the ids
-`common-hero-gear` to `mythic-hero-gear`. Each has one icon, the goggles tile of its rarity colour
-from the backpack, which stands for the whole rarity. The package has no sources for them.
+`common-hero-gear` to `mythic-hero-gear`. Each has one icon, the goggles of its rarity on a tile in
+the rarity colour: grey, green, blue, purple, and orange. The icon stands for the whole rarity. The
+package has no sources for them.
 
 ### Resources
 

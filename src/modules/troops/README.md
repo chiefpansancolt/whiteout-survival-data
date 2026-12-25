@@ -51,10 +51,11 @@ because those tiers do not depend on the camp level.
 ## Data
 
 The data is in `data/chief/troops.json`. It has 3 entries (`infantry`, `lancer`, `marksman`), each
-with `tiers` 1 to 12. A tier has `cost`, the meat, wood, coal, and iron for one troop, as
-`{ itemId, amount }` entries. It also has `trainingTimeSeconds`, the seconds to train one troop with
-no training speed bonus. Tier 12 also has `promotionCost`, the resources to promote one troop from
-tier 11 to tier 12. No other tier has this field.
+with `tiers` 1 to 12. A tier has `img`, the icon of the troop in `images/troops/<type>/`, such as
+`/images/troops/infantry/infantry-t1.png`. It also has `cost`, the meat, wood, coal, and iron for
+one troop, as `{ itemId, amount }` entries. It also has `trainingTimeSeconds`, the seconds to train
+one troop with no training speed bonus. Tier 12 also has `promotionCost`, the resources to promote
+one troop from tier 11 to tier 12. No other tier has this field.
 
 A tier has `power`, the power of one troop at Fire Crystal level 0. The three types have the same
 power at each tier:
