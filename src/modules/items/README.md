@@ -1,6 +1,6 @@
 # Items
 
-The 520 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 526 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -44,7 +44,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 | Category           | Items |
 | ------------------ | ----- |
 | Chest              | 84    |
-| Resources          | 45    |
+| Resources          | 51    |
 | Event              | 58    |
 | Others             | 39    |
 | Buff               | 31    |
@@ -136,21 +136,18 @@ from the backpack, which stands for the whole rarity. The package has no sources
 
 ### Resources
 
-The 45 items of `Resources` are the three Custom Resource Chests, the three Custom Secured Resource
+The 51 items of `Resources` are the three Custom Resource Chests, the three Custom Secured Resource
 Chests, the plain `meat`, `wood`, `coal`, `iron`, and `steel` items, and the resource packs of Meat,
-Wood, Coal, and Iron. They match the Resources tab of the in-game Backpack. Meat and Wood have packs
-of 1k, 10k, 100k, and 1M. Coal and Iron have packs of 100, 1k, 10k, 100k, and 1M. Every pack from 1k
-up also has a Secured version, which the game marks with a shield.
+Wood, Coal, and Iron. They match the Resources tab of the in-game Backpack. Meat, Wood, Coal, and
+Iron each have packs of 100, 1k, 10k, 100k, and 1M. Every pack also has a Secured version, which the
+game marks with a shield.
 
 An id is the resource and the size, such as `meat-10k`, with `-secured` added for the Secured
-version, such as `meat-10k-secured`. A Custom Secured Resource Chest uses the icon of the Custom
-Resource Chest of the same level.
+version, such as `meat-10k-secured`.
 
-The pack icons are cropped from Backpack screenshots in `images/items/resources/`, with their frame,
-and the amount on each is painted out. The screenshots had no 1M Secured Coal and no 1M Secured
-Iron. Their icons are the 1M icon with the shield of the 1M Secured Wood added. The package has no
-loot, source, or content data for the Secured chests and packs, so they only have a name, an icon,
-and for the packs a description.
+The pack icons are item images of the game, in `images/items/resources/`. The package has no loot,
+source, or content data for the Secured chests and packs, so they only have a name, an icon, and for
+the packs a description.
 
 ### Furniture
 

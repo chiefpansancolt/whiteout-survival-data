@@ -51,6 +51,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   different size.
 - `items()`: the icons of the 17 Furniture items that had one get new images with a different size.
 - `items()`: the icon of the Wish Sigil gets a new image with a different size.
+- `items()`: the Lv.1 to Lv.3 Custom Resource Chests and Custom Secured Resource Chests each get an
+  icon of their own.
+- `items()`: the Meat, Wood, Coal, and Iron packs get new icons. A 100 Meat pack, a 100 Wood pack,
+  and the 100 Secured packs of Meat, Wood, Coal, and Iron are added.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.
