@@ -67,6 +67,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   top.
 - `items()`: the icons of Common, Uncommon, Rare, Epic, and Mythic Hero Gear get new images on a
   colored tile.
+- `items()`: the Custom Epic Hero Gear Chest moves from `Chest` to `Hero Gear Material`.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.

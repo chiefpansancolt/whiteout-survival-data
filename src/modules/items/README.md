@@ -43,7 +43,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 
 | Category           | Items |
 | ------------------ | ----- |
-| Chest              | 101   |
+| Chest              | 100   |
 | Resources          | 51    |
 | Event              | 58    |
 | Others             | 38    |
@@ -52,7 +52,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 | Speedups           | 30    |
 | Experts            | 18    |
 | Chief Material     | 7     |
-| Hero Gear Material | 10    |
+| Hero Gear Material | 11    |
 | Pet                | 7     |
 | Fire Crystal       | 4     |
 | Teleporter         | 4     |
@@ -66,7 +66,7 @@ The Skins module has the same rule.
 empty for 270 items.
 
 `rewardRates` is a loot table, a list of `{ reward, amount, probabilityPercent }`. Only chests carry
-it, and only 12 of the 101 chests do.
+it, and only 12 of the 100 chests do.
 
 ## Notes
 
@@ -98,10 +98,11 @@ Hero gear upgrades use the Enhancement XP Component in two sizes, so `Hero Gear 
 no size in its source links to the 100 item. The upgrade costs of hero gear are plain XP and do not
 link to an item. Their id is `enhancement-xp`, which is not in `items()`.
 
-### Custom Mythic Hero Gear Chest
+### Custom Epic and Mythic Hero Gear Chests
 
-The Custom Mythic Hero Gear Chest is in `Hero Gear Material` and not in `Chest`, because hero gear
-empowerment spends it as a material, with Mithril.
+The Custom Epic Hero Gear Chest and the Custom Mythic Hero Gear Chest are in `Hero Gear Material`
+and not in `Chest`. Hero gear empowerment spends the Mythic chest as a material, with Mithril. The
+Lucky Hero Gear Chest stays in `Chest`.
 
 ### Hero Shards
 
