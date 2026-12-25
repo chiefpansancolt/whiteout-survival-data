@@ -134,7 +134,7 @@ notes on where the data came from. The counts below are the number of entries ea
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `events()`                  | 65      | Game events with scoring, rewards, and tips                                                                | [README](src/modules/events/README.md)                   |
 | `eventBuff()`               | 14      | Buff sources that apply in each game mode                                                                  | [README](src/modules/event-buff/README.md)               |
-| `items()`                   | 526     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
+| `items()`                   | 531     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
 | `wishShop()`                | 10      | Wish Shop sections: one for each entertainment building and the General Shop, with sigil prices and limits | [README](src/modules/wish-shop/README.md)                |
 | `developmentIndexRewards()` | 6       | Development Index reward tiers, with `atIndex()` to find the tier of an index                              | [README](src/modules/wish-shop/README.md)                |
 | `wishes()`                  | 16      | The 16 wishes, with the task, the unlock, and the rewards of each                                          | [README](src/modules/wish-shop/README.md)                |

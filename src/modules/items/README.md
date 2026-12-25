@@ -1,6 +1,6 @@
 # Items
 
-The 526 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 531 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -35,7 +35,7 @@ described in [How It Works](../../../README.md#how-it-works).
 ## Data
 
 Items are in `data/chief/items.json`. Each entry has `id`, `name`, `img`, `category`, an optional
-`description`, a list of `sources`, and an optional `rewardRates`. The 25 speedup items also have a
+`description`, a list of `sources`, and an optional `rewardRates`. The 30 speedup items also have a
 `speedup` with its `type` (`general`, `construction`, `troop`, `research`, `learning`, or `healing`)
 and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minutes).
 
@@ -49,7 +49,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 | Others             | 39    |
 | Buff               | 31    |
 | Hero Items         | 127   |
-| Speedups           | 25    |
+| Speedups           | 30    |
 | Experts            | 17    |
 | Chief Material     | 7     |
 | Hero Gear Material | 10    |
@@ -72,15 +72,10 @@ it, and only 12 of the 84 chests do.
 Birthday Card entries are skipped, because they are a yearly login gift with no gameplay data.
 Functional items are in this module, and cosmetic skins are in `skins()`.
 
-`Speedups` holds the 25 general and type-specific speedup items that are in the game. Their icons
-are cropped from in-game Backpack screenshots. General and troop have 1m, 5m, 1h, 3h, and 8h items.
-Construction, research, and learning have 1m, 5m, 1h, and 3h items. Healing has 1m, 5m, and 1h
-items. The game has no other lengths, so the package has no items for them.
-
-The icon of the 8h Troop Training Speedup is cropped from an album screen, the reward of the puzzle
-Canyon Clash, and the amount on it is painted out. The icons of the 3h Research, 3h Troop Training,
-and 3h Construction Speedups are cropped from the tooltips of piece count rewards of the Tundra
-Album.
+`Speedups` holds the 30 general and type-specific speedup items. There are six types: general, troop
+training, construction, research, learning, and troop healing. Each type has 1m, 5m, 1h, 3h, and 8h
+items. The icons are built from the item image of the game, with a tile color and a time label for
+each length.
 
 The icons of Alliance XP and Activity Triumph Points, two items of the activity bar of the Daily
 Missions, are cropped from the tooltip of a reward level of the bar, and the frame is removed. The
