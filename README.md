@@ -91,7 +91,7 @@ notes on where the data came from. The counts below are the number of entries ea
 
 | Factory                    | Entries | Description                                                                     | Details                                                   |
 | -------------------------- | ------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `heroes()`                 | 65      | Heroes with stats, skills, shard costs, levels, and exclusive weapons           | [README](src/modules/heroes/README.md)                    |
+| `heroes()`                 | 68      | Heroes with stats, skills, shard costs, levels, and exclusive weapons           | [README](src/modules/heroes/README.md)                    |
 | `heroWidgets()`            | 10      | Widgets that each exclusive weapon level costs                                  | [README](src/modules/hero-widgets/README.md)              |
 | `heroGearEnhancement()`    | 100     | Hero gear enhancement levels 1 to 100                                           | [README](src/modules/hero-gear-enhancement/README.md)     |
 | `heroGearEmpowerment()`    | 100     | Hero gear empowerment levels 1 to 100                                           | [README](src/modules/hero-gear-empowerment/README.md)     |
@@ -134,7 +134,7 @@ notes on where the data came from. The counts below are the number of entries ea
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `events()`                  | 65      | Game events with scoring, rewards, and tips                                                                | [README](src/modules/events/README.md)                   |
 | `eventBuff()`               | 14      | Buff sources that apply in each game mode                                                                  | [README](src/modules/event-buff/README.md)               |
-| `items()`                   | 564     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
+| `items()`                   | 570     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
 | `wishShop()`                | 10      | Wish Shop sections: one for each entertainment building and the General Shop, with sigil prices and limits | [README](src/modules/wish-shop/README.md)                |
 | `developmentIndexRewards()` | 6       | Development Index reward tiers, with `atIndex()` to find the tier of an index                              | [README](src/modules/wish-shop/README.md)                |
 | `wishes()`                  | 16      | The 16 wishes, with the task, the unlock, and the rewards of each                                          | [README](src/modules/wish-shop/README.md)                |

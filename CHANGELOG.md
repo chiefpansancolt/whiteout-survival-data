@@ -11,10 +11,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 #### Game Data
 
-- `heroes()`: a `bust` portrait for all 65 heroes.
-- `heroes()`: a `shardImg` for all 65 heroes. The 35 heroes from Jeronimo to Eleanor get a shard
-  icon, and the 30 existing icons are replaced.
-- `items()`: a Widget Puzzle Piece for each of the 52 exclusive weapons, and Hero Shard Chests S5 to
+- `heroes()`: the Generation 18 heroes Jordan, Nikola, and Aisha with stats, skills, exclusive
+  weapons, and shard sources. Each also has a Shard and a Widget Puzzle Piece in `items()`.
+- `heroes()`: a `bust` portrait for all 68 heroes.
+- `heroes()`: a `shardImg` for all 68 heroes. The 38 heroes from Jeronimo to Aisha get a shard icon,
+  and the 30 existing icons are replaced.
+- `items()`: a Widget Puzzle Piece for each of the 55 exclusive weapons, and Hero Shard Chests S5 to
   S19.
 - `items()`: Hero Widget Chests S5 to S19.
 - `buildings()`: an `img` icon for The Bakery.

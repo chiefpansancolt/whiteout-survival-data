@@ -1,6 +1,6 @@
 # Items
 
-The 564 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 570 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -48,7 +48,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 | Event              | 58    |
 | Others             | 38    |
 | Buff               | 31    |
-| Hero Items         | 131   |
+| Hero Items         | 137   |
 | Speedups           | 30    |
 | Experts            | 18    |
 | Chief Material     | 7     |
@@ -113,11 +113,11 @@ green for 1k, blue for 5k, purple for 10k, and orange for 50k.
 ### Hero Shards
 
 Every hero has a Shard item in `Hero Items`, named `<Hero> Shard`. Its icon is also the `shardImg`
-of the hero. The id of the 35 shards from Jeronimo to Eleanor is the id of the hero plus `-shard`,
+of the hero. The id of the 38 shards from Jeronimo to Aisha is the id of the hero plus `-shard`,
 such as `jeronimo-shard`. The shards of the first 30 heroes keep their older ids, such as
-`hero-shard-gen-1a`. The package has no sources for the 35 newer shards.
+`hero-shard-gen-1a`. The package has no sources for the 38 newer shards.
 
-Each of the 52 heroes with an exclusive weapon also has a `<Hero> Widget Puzzle Piece` item in
+Each of the 55 heroes with an exclusive weapon also has a `<Hero> Widget Puzzle Piece` item in
 `Hero Items`, with the id `<hero-id>-widget-puzzle-piece`. The icon is `<Name>-WidgetPuzzle.png` in
 the image folder of the hero.
 

@@ -1,6 +1,6 @@
 # Heroes
 
-All 65 heroes released so far, with stats, skills, shard costs, and level power. Use it to look up a
+All 68 heroes released so far, with stats, skills, shard costs, and level power. Use it to look up a
 hero, list heroes by rarity or class, or estimate a hero's stats at a lower star.
 
 ## Usage
@@ -74,8 +74,8 @@ Each hero level has a cumulative `power` and a `troopCapacity`, the Troop Capaci
 gives at that level. `troopCapacity` is the same for every hero and goes from 65 at level 1 to
 13,470 at level 80.
 
-The data holds 65 heroes. Generation 0 has 13 pre-Legendary heroes (4 Rare, 9 Epic). Legendary
-Generations 1 to 17 have 52 heroes. Generation 1 has 4, because Jeronimo and Natalia are both
+The data holds 68 heroes. Generation 0 has 13 pre-Legendary heroes (4 Rare, 9 Epic). Legendary
+Generations 1 to 18 have 55 heroes. Generation 1 has 4, because Jeronimo and Natalia are both
 Infantry. Every later generation has 1 Infantry, 1 Lancer, and 1 Marksman hero. New generations are
 added as they are released.
 
