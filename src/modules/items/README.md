@@ -1,6 +1,6 @@
 # Items
 
-The 531 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 543 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -39,24 +39,25 @@ Items are in `data/chief/items.json`. Each entry has `id`, `name`, `img`, `categ
 `speedup` with its `type` (`general`, `construction`, `troop`, `research`, `learning`, or `healing`)
 and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minutes).
 
-`category` is one of 14 values.
+`category` is one of 15 values.
 
 | Category           | Items |
 | ------------------ | ----- |
 | Chest              | 84    |
 | Resources          | 51    |
 | Event              | 58    |
-| Others             | 39    |
+| Others             | 38    |
 | Buff               | 31    |
 | Hero Items         | 127   |
 | Speedups           | 30    |
-| Experts            | 17    |
+| Experts            | 18    |
 | Chief Material     | 7     |
 | Hero Gear Material | 10    |
 | Pet                | 7     |
 | Fire Crystal       | 4     |
 | Teleporter         | 4     |
 | Furniture          | 62    |
+| Gift               | 12    |
 
 `id` is a unique slug, not a slug made from the name alone. Several names repeat across categories.
 The Skins module has the same rule.
@@ -118,10 +119,27 @@ the image folder of the hero.
 There is a `Hero Shard Chest S1` to `Hero Shard Chest S19` and a `Hero Widget Chest S1` to
 `Hero Widget Chest S19` in `Chest`, one of each for the heroes of every season.
 
-### Gift Strength in Unity
+### Gifts
 
-The Gift Strength in Unity is a reward of Alliance Mobilization. It is in `Others` and has no icon
-yet, so its `img` is an empty string.
+`Gift` holds the 12 gifts. Each has an icon in `images/items/gifts/`, named `<id>.png`, and a
+description that says where it comes from. `sources` lists the places:
+
+| Gift                   | Sources                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| Epic Showdown          | Arena                                                                                      |
+| Gift Strength in Unity | Special Events, King of Icefield, Alliance Showdown, Alliance Mobilization, State of Power |
+| Flowers                | Daily Missions                                                                             |
+| Cake                   | Special Events                                                                             |
+| Luxury Coupe, Rocket   | VIP, unlocks at VIP level 9, requires purchase                                             |
+| Fantasy Wheel          | Gift Level Perks, unlocks at Gift Lv. 15, requires purchase                                |
+| Sunken Palace          | Gift Level Perks, unlocks at Gift Lv. 20, requires purchase                                |
+| Cloud Voyager          | Gift Level Perks, unlocks at Gift Lv. 25, requires purchase                                |
+| Polar Express          | Prestige Merit, unlocks at Frost Sphere Tier 1, requires purchase                          |
+| Starlight Castle       | Prestige Merit, unlocks at Frost Sphere Tier 6, requires purchase                          |
+| Arena of Stars         | Arena of Glory, season reward for 1st to 3rd place                                         |
+
+The Gift Strength in Unity is also a reward of Alliance Mobilization. Its name is the one that the
+event uses. The ids are `gift-` and the name, such as `gift-flowers`.
 
 ### Hero Gear
 
@@ -173,9 +191,9 @@ cut from its orange tile on a transparent background.
 
 ### Gareth Sigil
 
-Gareth has a named sigil, in the same group as the sigils of the other nine experts. Named sigils
+Gareth has a named sigil, in the same group as the sigils of the other ten experts. Named sigils
 come from Expert progression such as Tundra Trek and Frontier Trek, from packs, and from the
-conversion of Common Expert Sigils. The `description` and the `sources` are the ones that all nine
+conversion of Common Expert Sigils. The `description` and the `sources` are the ones that all ten
 other named sigils have, written for Gareth. The game wording of this item was not found.
 
 The icon is cropped from a screenshot of a rewards screen that the package owner supplied. It shows
@@ -183,3 +201,8 @@ the sigil as a reward with a count of 200, on its orange tile. The crystal is li
 to a transparent background, with the digits of the count rebuilt from the pixels around them, and
 is fitted to the same 128 by 128 frame as the other sigils. The source was small, so the face is
 softer than on the other icons.
+
+### Justus Sigil
+
+The Justus Sigil has the same description and sources as the other named sigils. Its icon is the
+item image of the game, in the same 128 by 128 frame as the other sigils.

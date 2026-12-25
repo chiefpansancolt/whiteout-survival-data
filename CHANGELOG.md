@@ -26,6 +26,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `wishes()`: the 16 Wishes, with the task, the unlock, and the rewards of each.
 - `buildings()`: the Ski Resort, Parking Lot, and Gaming Parlor entertainment buildings, with their
   furniture in `items()` and a section for each in `wishShop()`.
+- `items()`: the Justus Sigil, so every expert has a sigil item.
+- `items()`: the new `Gift` category with 12 gifts, each with an icon, where it comes from, and what
+  unlocks it. The Gift Strength in Unity moves to it from `Others` and gets its icon.
 
 #### Calculators
 
