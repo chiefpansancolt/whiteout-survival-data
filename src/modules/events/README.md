@@ -101,6 +101,10 @@ game:
 An action has an `itemId` or `itemIds`, never both. The 13 "Use 1 Widget of any Hero Exclusive Gear"
 rows have no link, because `items()` has no widget items.
 
+A reward has an `itemId` when it is one item. When the game names a group of items, the reward has
+`itemIds`, a list of the items of the group. The Battle Commendation Custom Chest of State of Power
+uses it, with the 18 chests of generations 2 to 19.
+
 `scoreUnit` is `flights` for Journey of Light, `spins` for Lucky Wheel, `reapers` for Hero's
 Mission, `Labyrinth Cores` for The Labyrinth, `recycle tokens` for Tundra Album, and
 `Fortune Tokens` for Mia Fortune. The other events count points, and have no `scoreUnit`.

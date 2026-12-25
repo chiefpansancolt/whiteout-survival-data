@@ -27,6 +27,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `buildings()`: the Ski Resort, Parking Lot, and Gaming Parlor entertainment buildings, with their
   furniture in `items()` and a section for each in `wishShop()`.
 - `items()`: the Justus Sigil, so every expert has a sigil item.
+- `items()`: a Battle Commendation Custom Chest for each generation from 2 to 19, each with its own
+  icon. They replace the single Gen Hero chest, and the State of Power rewards list all of them.
 - `items()`: the new `Gift` category with 12 gifts, each with an icon, where it comes from, and what
   unlocks it. The Gift Strength in Unity moves to it from `Others` and gets its icon.
 

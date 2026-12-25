@@ -1,6 +1,6 @@
 # Items
 
-The 543 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 560 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -43,7 +43,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 
 | Category           | Items |
 | ------------------ | ----- |
-| Chest              | 84    |
+| Chest              | 101   |
 | Resources          | 51    |
 | Event              | 58    |
 | Others             | 38    |
@@ -66,7 +66,7 @@ The Skins module has the same rule.
 empty for 270 items.
 
 `rewardRates` is a loot table, a list of `{ reward, amount, probabilityPercent }`. Only chests carry
-it, and only 12 of the 84 chests do.
+it, and only 12 of the 101 chests do.
 
 ## Notes
 
@@ -118,6 +118,15 @@ the image folder of the hero.
 
 There is a `Hero Shard Chest S1` to `Hero Shard Chest S19` and a `Hero Widget Chest S1` to
 `Hero Widget Chest S19` in `Chest`, one of each for the heroes of every season.
+
+### Battle Commendation Custom Chests
+
+The Battle Commendation Custom Chest has one item for each generation from 2 to 19, with the ids
+`battle-commendation-custom-chest-gen-2` to `battle-commendation-custom-chest-gen-19`. Each has its
+own icon, which shows the portrait of one hero of that generation. The name keeps the wording of the
+game, with the generation in it: `Battle Commendation Custom Chest - Gen 2 Hero`. The chest is a
+reward of the Battle personal ranking of State of Power. The package does not say which generation a
+ranking row pays, so the reward lists all 18 chests in `itemIds`.
 
 ### Gifts
 
