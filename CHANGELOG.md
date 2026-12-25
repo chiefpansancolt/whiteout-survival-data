@@ -16,6 +16,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   icon, and the 30 existing icons are replaced.
 - `items()`: a Widget Puzzle Piece for each of the 52 exclusive weapons, and Hero Shard Chests S5 to
   S19.
+- `items()`: Hero Widget Chests S5 to S19.
 - `buildings()`: an `img` icon for The Bakery.
 - `decoration()`: an `img` icon for 123 of the 126 decorations. Harbor of Hope, Starry Lighthouse
   and Celestial Journey have no icon yet.
@@ -32,7 +33,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 #### Game Data
 
-- `items()`: the icons of the Hero Shard Chests S1 to S4 get new images of a different size.
+- `items()`: the icons of the Hero Shard Chests and Hero Widget Chests S1 to S4 get new images of a
+  different size.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.

@@ -1,6 +1,6 @@
 # Items
 
-The 489 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 504 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -43,7 +43,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 
 | Category           | Items |
 | ------------------ | ----- |
-| Chest              | 70    |
+| Chest              | 85    |
 | Resources          | 45    |
 | Event              | 58    |
 | Others             | 39    |
@@ -62,10 +62,10 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 The Skins module has the same rule.
 
 `sources` is a plain list of where an item drops from, such as shops, events, and activities. It is
-empty for 255 items.
+empty for 270 items.
 
 `rewardRates` is a loot table, a list of `{ reward, amount, probabilityPercent }`. Only chests carry
-it, and only 12 of the 70 chests do.
+it, and only 12 of the 85 chests do.
 
 ## Notes
 
@@ -118,10 +118,10 @@ Each of the 52 heroes with an exclusive weapon also has a `<Hero> Widget Puzzle 
 `Hero Items`, with the id `<hero-id>-widget-puzzle-piece`. The icon is `<Name>-WidgetPuzzle.png` in
 the image folder of the hero.
 
-### Hero Shard Chests
+### Hero Shard Chests and Hero Widget Chests
 
-There is a `Hero Shard Chest S1` to `Hero Shard Chest S19` in `Chest`, one for the heroes of each
-season.
+There is a `Hero Shard Chest S1` to `Hero Shard Chest S19` and a `Hero Widget Chest S1` to
+`Hero Widget Chest S19` in `Chest`, one of each for the heroes of every season.
 
 ### Gift Strength in Unity
 
