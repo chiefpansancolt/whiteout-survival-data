@@ -1,6 +1,6 @@
 # Items
 
-The 560 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 564 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -48,7 +48,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 | Event              | 58    |
 | Others             | 38    |
 | Buff               | 31    |
-| Hero Items         | 127   |
+| Hero Items         | 131   |
 | Speedups           | 30    |
 | Experts            | 18    |
 | Chief Material     | 7     |
@@ -103,6 +103,12 @@ link to an item. Their id is `enhancement-xp`, which is not in `items()`.
 The Custom Epic Hero Gear Chest and the Custom Mythic Hero Gear Chest are in `Hero Gear Material`
 and not in `Chest`. Hero gear empowerment spends the Mythic chest as a material, with Mithril. The
 Lucky Hero Gear Chest stays in `Chest`.
+
+### Hero XP
+
+`hero-xp` is the general Hero XP item. It has four pack items, `hero-xp-1k`, `hero-xp-5k`,
+`hero-xp-10k`, and `hero-xp-50k`, with the same icon on a tile and the amount on top. The tile is
+green for 1k, blue for 5k, purple for 10k, and orange for 50k.
 
 ### Hero Shards
 

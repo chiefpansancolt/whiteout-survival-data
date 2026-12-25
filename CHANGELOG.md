@@ -27,6 +27,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `buildings()`: the Ski Resort, Parking Lot, and Gaming Parlor entertainment buildings, with their
   furniture in `items()` and a section for each in `wishShop()`.
 - `items()`: the Justus Sigil, so every expert has a sigil item.
+- `items()`: Hero XP packs of 1k, 5k, 10k, and 50k, each with a colored tile and the amount on top.
 - `troops()`: an `img` icon for each of the 12 tiers of Infantry, Lancer, and Marksman.
 - `items()`: a Battle Commendation Custom Chest for each generation from 2 to 19, each with its own
   icon. They replace the single Gen Hero chest, and the State of Power rewards list all of them.
