@@ -100,7 +100,8 @@ export interface Hero {
   id: string;
   name: string;
   img: string;
-  shardImg?: string;
+  bust: string;
+  shardImg: string;
   powerAtStarZero?: number;
   rarity: HeroRarity;
   class: HeroClass;

@@ -19,19 +19,19 @@ describe('ItemQuery', () => {
 
   it('byCategory() filters to the given category', () => {
     const chests = items().byCategory('Chest');
-    expect(chests.count()).toBe(55);
+    expect(chests.count()).toBe(70);
     expect(chests.get().every((i) => i.category === 'Chest')).toBe(true);
   });
 });
 
 describe('Item catalog', () => {
-  it('tracks 422 items across 14 categories', () => {
-    expect(items().count()).toBe(422);
-    expect(items().byCategory('Hero Items').count()).toBe(75);
+  it('tracks 489 items across 14 categories', () => {
+    expect(items().count()).toBe(489);
+    expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(10);
-    expect(items().byCategory('Chest').count()).toBe(55);
+    expect(items().byCategory('Chest').count()).toBe(70);
     expect(items().byCategory('Resources').count()).toBe(45);
     expect(items().byCategory('Buff').count()).toBe(31);
     expect(items().byCategory('Fire Crystal').count()).toBe(4);
@@ -344,19 +344,42 @@ describe('items of the activity bar of the Daily Missions', () => {
     }
   });
 
-  it('has 64 items without an icon in all', () => {
+  it('has 29 items without an icon in all', () => {
     expect(
       items()
         .get()
         .filter((i) => i.img === ''),
-    ).toHaveLength(64);
+    ).toHaveLength(29);
   });
 
-  it('has a Shard item for every hero, named after the hero', () => {
+  it('has a Shard item for every hero, named after the hero, with the icon of the hero', () => {
     for (const hero of heroes().get()) {
       const shard = items().findByName(`${hero.name} Shard`);
       expect(shard).toBeDefined();
       expect(shard!.category).toBe('Hero Items');
+      expect(shard!.img).toBe(hero.shardImg);
+    }
+  });
+
+  it('has a Widget Puzzle Piece item for every exclusive weapon, with an icon', () => {
+    const withWeapon = heroes()
+      .get()
+      .filter((h) => h.exclusiveWeapon !== undefined);
+    expect(withWeapon).toHaveLength(52);
+    for (const hero of withWeapon) {
+      const piece = items().findByName(`${hero.name} Widget Puzzle Piece`);
+      expect(piece).toBeDefined();
+      expect(piece!.category).toBe('Hero Items');
+      expect(existsSync(join(__dirname, '../..', piece!.img))).toBe(true);
+    }
+  });
+
+  it('has a Hero Shard Chest for each of the 19 seasons, with an icon', () => {
+    for (let season = 1; season <= 19; season++) {
+      const chest = items().find(`hero-shard-chest-s${season}`);
+      expect(chest!.name).toBe(`Hero Shard Chest S${season}`);
+      expect(chest!.category).toBe('Chest');
+      expect(existsSync(join(__dirname, '../..', chest!.img))).toBe(true);
     }
   });
 

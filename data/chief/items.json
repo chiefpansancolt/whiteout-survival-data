@@ -3210,6 +3210,126 @@
     "sources": ["Hall of Heroes"]
   },
   {
+    "id": "hero-shard-chest-s5",
+    "name": "Hero Shard Chest S5",
+    "img": "/images/items/hero-shard-chest-s5.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 5.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s6",
+    "name": "Hero Shard Chest S6",
+    "img": "/images/items/hero-shard-chest-s6.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 6.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s7",
+    "name": "Hero Shard Chest S7",
+    "img": "/images/items/hero-shard-chest-s7.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 7.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s8",
+    "name": "Hero Shard Chest S8",
+    "img": "/images/items/hero-shard-chest-s8.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 8.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s9",
+    "name": "Hero Shard Chest S9",
+    "img": "/images/items/hero-shard-chest-s9.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 9.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s10",
+    "name": "Hero Shard Chest S10",
+    "img": "/images/items/hero-shard-chest-s10.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 10.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s11",
+    "name": "Hero Shard Chest S11",
+    "img": "/images/items/hero-shard-chest-s11.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 11.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s12",
+    "name": "Hero Shard Chest S12",
+    "img": "/images/items/hero-shard-chest-s12.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 12.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s13",
+    "name": "Hero Shard Chest S13",
+    "img": "/images/items/hero-shard-chest-s13.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 13.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s14",
+    "name": "Hero Shard Chest S14",
+    "img": "/images/items/hero-shard-chest-s14.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 14.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s15",
+    "name": "Hero Shard Chest S15",
+    "img": "/images/items/hero-shard-chest-s15.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 15.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s16",
+    "name": "Hero Shard Chest S16",
+    "img": "/images/items/hero-shard-chest-s16.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 16.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s17",
+    "name": "Hero Shard Chest S17",
+    "img": "/images/items/hero-shard-chest-s17.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 17.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s18",
+    "name": "Hero Shard Chest S18",
+    "img": "/images/items/hero-shard-chest-s18.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 18.",
+    "sources": []
+  },
+  {
+    "id": "hero-shard-chest-s19",
+    "name": "Hero Shard Chest S19",
+    "img": "/images/items/hero-shard-chest-s19.png",
+    "category": "Chest",
+    "description": "Contains hero shards. For the heroes of season 19.",
+    "sources": []
+  },
+  {
     "id": "hero-shard-gen-1a",
     "name": "Molly Shard",
     "img": "/images/heroes/Molly/Molly-Shard.png",
@@ -3812,7 +3932,7 @@
   {
     "id": "jeronimo-shard",
     "name": "Jeronimo Shard",
-    "img": "",
+    "img": "/images/heroes/Jeronimo/Jeronimo-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Jeronimo, a Legendary hero.",
     "sources": []
@@ -3820,7 +3940,7 @@
   {
     "id": "ahmose-shard",
     "name": "Ahmose Shard",
-    "img": "",
+    "img": "/images/heroes/Ahmose/Ahmose-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Ahmose, a Legendary hero.",
     "sources": []
@@ -3828,7 +3948,7 @@
   {
     "id": "hector-shard",
     "name": "Hector Shard",
-    "img": "",
+    "img": "/images/heroes/Hector/Hector-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Hector, a Legendary hero.",
     "sources": []
@@ -3836,7 +3956,7 @@
   {
     "id": "renee-shard",
     "name": "Renee Shard",
-    "img": "",
+    "img": "/images/heroes/Renee/Renee-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Renee, a Legendary hero.",
     "sources": []
@@ -3844,7 +3964,7 @@
   {
     "id": "wayne-shard",
     "name": "Wayne Shard",
-    "img": "",
+    "img": "/images/heroes/Wayne/Wayne-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Wayne, a Legendary hero.",
     "sources": []
@@ -3852,7 +3972,7 @@
   {
     "id": "edith-shard",
     "name": "Edith Shard",
-    "img": "",
+    "img": "/images/heroes/Edith/Edith-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Edith, a Legendary hero.",
     "sources": []
@@ -3860,7 +3980,7 @@
   {
     "id": "bradley-shard",
     "name": "Bradley Shard",
-    "img": "",
+    "img": "/images/heroes/Bradley/Bradley-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Bradley, a Legendary hero.",
     "sources": []
@@ -3868,7 +3988,7 @@
   {
     "id": "gatot-shard",
     "name": "Gatot Shard",
-    "img": "",
+    "img": "/images/heroes/Gatot/Gatot-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Gatot, a Legendary hero.",
     "sources": []
@@ -3876,7 +3996,7 @@
   {
     "id": "sonya-shard",
     "name": "Sonya Shard",
-    "img": "",
+    "img": "/images/heroes/Sonya/Sonya-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Sonya, a Legendary hero.",
     "sources": []
@@ -3884,7 +4004,7 @@
   {
     "id": "fred-shard",
     "name": "Fred Shard",
-    "img": "",
+    "img": "/images/heroes/Fred/Fred-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Fred, a Legendary hero.",
     "sources": []
@@ -3892,7 +4012,7 @@
   {
     "id": "xura-shard",
     "name": "Xura Shard",
-    "img": "",
+    "img": "/images/heroes/Xura/Xura-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Xura, a Legendary hero.",
     "sources": []
@@ -3900,7 +4020,7 @@
   {
     "id": "gregory-shard",
     "name": "Gregory Shard",
-    "img": "",
+    "img": "/images/heroes/Gregory/Gregory-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Gregory, a Legendary hero.",
     "sources": []
@@ -3908,7 +4028,7 @@
   {
     "id": "freya-shard",
     "name": "Freya Shard",
-    "img": "",
+    "img": "/images/heroes/Freya/Freya-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Freya, a Legendary hero.",
     "sources": []
@@ -3916,7 +4036,7 @@
   {
     "id": "blanchette-shard",
     "name": "Blanchette Shard",
-    "img": "",
+    "img": "/images/heroes/Blanchette/Blanchette-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Blanchette, a Legendary hero.",
     "sources": []
@@ -3924,7 +4044,7 @@
   {
     "id": "eleonora-shard",
     "name": "Eleonora Shard",
-    "img": "",
+    "img": "/images/heroes/Eleonora/Eleonora-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Eleonora, a Legendary hero.",
     "sources": []
@@ -3932,7 +4052,7 @@
   {
     "id": "lloyd-shard",
     "name": "Lloyd Shard",
-    "img": "",
+    "img": "/images/heroes/Lloyd/Lloyd-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Lloyd, a Legendary hero.",
     "sources": []
@@ -3940,7 +4060,7 @@
   {
     "id": "rufus-shard",
     "name": "Rufus Shard",
-    "img": "",
+    "img": "/images/heroes/Rufus/Rufus-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Rufus, a Legendary hero.",
     "sources": []
@@ -3948,7 +4068,7 @@
   {
     "id": "hervor-shard",
     "name": "Hervor Shard",
-    "img": "",
+    "img": "/images/heroes/Hervor/Hervor-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Hervor, a Legendary hero.",
     "sources": []
@@ -3956,7 +4076,7 @@
   {
     "id": "karol-shard",
     "name": "Karol Shard",
-    "img": "",
+    "img": "/images/heroes/Karol/Karol-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Karol, a Legendary hero.",
     "sources": []
@@ -3964,7 +4084,7 @@
   {
     "id": "ligeia-shard",
     "name": "Ligeia Shard",
-    "img": "",
+    "img": "/images/heroes/Ligeia/Ligeia-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Ligeia, a Legendary hero.",
     "sources": []
@@ -3972,7 +4092,7 @@
   {
     "id": "gisela-shard",
     "name": "Gisela Shard",
-    "img": "",
+    "img": "/images/heroes/Gisela/Gisela-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Gisela, a Legendary hero.",
     "sources": []
@@ -3980,7 +4100,7 @@
   {
     "id": "flora-shard",
     "name": "Flora Shard",
-    "img": "",
+    "img": "/images/heroes/Flora/Flora-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Flora, a Legendary hero.",
     "sources": []
@@ -3988,7 +4108,7 @@
   {
     "id": "vulcanus-shard",
     "name": "Vulcanus Shard",
-    "img": "",
+    "img": "/images/heroes/Vulcanus/Vulcanus-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Vulcanus, a Legendary hero.",
     "sources": []
@@ -3996,7 +4116,7 @@
   {
     "id": "elif-shard",
     "name": "Elif Shard",
-    "img": "",
+    "img": "/images/heroes/Elif/Elif-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Elif, a Legendary hero.",
     "sources": []
@@ -4004,7 +4124,7 @@
   {
     "id": "dominic-shard",
     "name": "Dominic Shard",
-    "img": "",
+    "img": "/images/heroes/Dominic/Dominic-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Dominic, a Legendary hero.",
     "sources": []
@@ -4012,7 +4132,7 @@
   {
     "id": "cara-shard",
     "name": "Cara Shard",
-    "img": "",
+    "img": "/images/heroes/Cara/Cara-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Cara, a Legendary hero.",
     "sources": []
@@ -4020,7 +4140,7 @@
   {
     "id": "hank-shard",
     "name": "Hank Shard",
-    "img": "",
+    "img": "/images/heroes/Hank/Hank-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Hank, a Legendary hero.",
     "sources": []
@@ -4028,7 +4148,7 @@
   {
     "id": "estrella-shard",
     "name": "Estrella Shard",
-    "img": "",
+    "img": "/images/heroes/Estrella/Estrella-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Estrella, a Legendary hero.",
     "sources": []
@@ -4036,7 +4156,7 @@
   {
     "id": "viveca-shard",
     "name": "Viveca Shard",
-    "img": "",
+    "img": "/images/heroes/Viveca/Viveca-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Viveca, a Legendary hero.",
     "sources": []
@@ -4044,7 +4164,7 @@
   {
     "id": "seigel-shard",
     "name": "Seigel Shard",
-    "img": "",
+    "img": "/images/heroes/Seigel/Seigel-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Seigel, a Legendary hero.",
     "sources": []
@@ -4052,7 +4172,7 @@
   {
     "id": "ursar-shard",
     "name": "Ursar Shard",
-    "img": "",
+    "img": "/images/heroes/Ursar/Ursar-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Ursar, a Legendary hero.",
     "sources": []
@@ -4060,7 +4180,7 @@
   {
     "id": "aisling-shard",
     "name": "Aisling Shard",
-    "img": "",
+    "img": "/images/heroes/Aisling/Aisling-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Aisling, a Legendary hero.",
     "sources": []
@@ -4068,7 +4188,7 @@
   {
     "id": "aiden-shard",
     "name": "Aiden Shard",
-    "img": "",
+    "img": "/images/heroes/Aiden/Aiden-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Aiden, a Legendary hero.",
     "sources": []
@@ -4076,7 +4196,7 @@
   {
     "id": "bertha-shard",
     "name": "Bertha Shard",
-    "img": "",
+    "img": "/images/heroes/Bertha/Bertha-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Bertha, a Legendary hero.",
     "sources": []
@@ -4084,9 +4204,425 @@
   {
     "id": "eleanor-shard",
     "name": "Eleanor Shard",
-    "img": "",
+    "img": "/images/heroes/Eleanor/Eleanor-Shard.png",
     "category": "Hero Items",
     "description": "A shard of Eleanor, a Legendary hero.",
+    "sources": []
+  },
+  {
+    "id": "natalia-widget-puzzle-piece",
+    "name": "Natalia Widget Puzzle Piece",
+    "img": "/images/heroes/Natalia/Natalia-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Gale Force, the exclusive weapon of Natalia.",
+    "sources": []
+  },
+  {
+    "id": "logan-widget-puzzle-piece",
+    "name": "Logan Widget Puzzle Piece",
+    "img": "/images/heroes/Logan/Logan-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of First of Steel, the exclusive weapon of Logan.",
+    "sources": []
+  },
+  {
+    "id": "jeronimo-widget-puzzle-piece",
+    "name": "Jeronimo Widget Puzzle Piece",
+    "img": "/images/heroes/Jeronimo/Jeronimo-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Dawnbreak, the exclusive weapon of Jeronimo.",
+    "sources": []
+  },
+  {
+    "id": "molly-widget-puzzle-piece",
+    "name": "Molly Widget Puzzle Piece",
+    "img": "/images/heroes/Molly/Molly-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Yeti Spirit, the exclusive weapon of Molly.",
+    "sources": []
+  },
+  {
+    "id": "philly-widget-puzzle-piece",
+    "name": "Philly Widget Puzzle Piece",
+    "img": "/images/heroes/Philly/Philly-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Pharmacologica, the exclusive weapon of Philly.",
+    "sources": []
+  },
+  {
+    "id": "reina-widget-puzzle-piece",
+    "name": "Reina Widget Puzzle Piece",
+    "img": "/images/heroes/Reina/Reina-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Ninjaken - Raikiri, the exclusive weapon of Reina.",
+    "sources": []
+  },
+  {
+    "id": "gordon-widget-puzzle-piece",
+    "name": "Gordon Widget Puzzle Piece",
+    "img": "/images/heroes/Gordon/Gordon-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Bonecrux Venom, the exclusive weapon of Gordon.",
+    "sources": []
+  },
+  {
+    "id": "mia-widget-puzzle-piece",
+    "name": "Mia Widget Puzzle Piece",
+    "img": "/images/heroes/Mia/Mia-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Fate Crystal, the exclusive weapon of Mia.",
+    "sources": []
+  },
+  {
+    "id": "zinman-widget-puzzle-piece",
+    "name": "Zinman Widget Puzzle Piece",
+    "img": "/images/heroes/Zinman/Zinman-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Woodpecker, the exclusive weapon of Zinman.",
+    "sources": []
+  },
+  {
+    "id": "alonso-widget-puzzle-piece",
+    "name": "Alonso Widget Puzzle Piece",
+    "img": "/images/heroes/Alonso/Alonso-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Captain Ahab, the exclusive weapon of Alonso.",
+    "sources": []
+  },
+  {
+    "id": "wu-ming-widget-puzzle-piece",
+    "name": "Wu Ming Widget Puzzle Piece",
+    "img": "/images/heroes/WuMing/WuMing-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Dragonslayer, the exclusive weapon of Wu Ming.",
+    "sources": []
+  },
+  {
+    "id": "greg-widget-puzzle-piece",
+    "name": "Greg Widget Puzzle Piece",
+    "img": "/images/heroes/Greg/Greg-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of State Edict, the exclusive weapon of Greg.",
+    "sources": []
+  },
+  {
+    "id": "flint-widget-puzzle-piece",
+    "name": "Flint Widget Puzzle Piece",
+    "img": "/images/heroes/Flint/Flint-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Dragonbane, the exclusive weapon of Flint.",
+    "sources": []
+  },
+  {
+    "id": "lynn-widget-puzzle-piece",
+    "name": "Lynn Widget Puzzle Piece",
+    "img": "/images/heroes/Lynn/Lynn-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Ella's Tear, the exclusive weapon of Lynn.",
+    "sources": []
+  },
+  {
+    "id": "ahmose-widget-puzzle-piece",
+    "name": "Ahmose Widget Puzzle Piece",
+    "img": "/images/heroes/Ahmose/Ahmose-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Guardian's Relic, the exclusive weapon of Ahmose.",
+    "sources": []
+  },
+  {
+    "id": "hector-widget-puzzle-piece",
+    "name": "Hector Widget Puzzle Piece",
+    "img": "/images/heroes/Hector/Hector-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Steel Fangs, the exclusive weapon of Hector.",
+    "sources": []
+  },
+  {
+    "id": "norah-widget-puzzle-piece",
+    "name": "Norah Widget Puzzle Piece",
+    "img": "/images/heroes/Norah/Norah-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Snow Cruiser, the exclusive weapon of Norah.",
+    "sources": []
+  },
+  {
+    "id": "gwen-widget-puzzle-piece",
+    "name": "Gwen Widget Puzzle Piece",
+    "img": "/images/heroes/Gwen/Gwen-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Wings of Hope, the exclusive weapon of Gwen.",
+    "sources": []
+  },
+  {
+    "id": "renee-widget-puzzle-piece",
+    "name": "Renee Widget Puzzle Piece",
+    "img": "/images/heroes/Renee/Renee-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Illusion Magiball, the exclusive weapon of Renee.",
+    "sources": []
+  },
+  {
+    "id": "wayne-widget-puzzle-piece",
+    "name": "Wayne Widget Puzzle Piece",
+    "img": "/images/heroes/Wayne/Wayne-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Power Boomerang, the exclusive weapon of Wayne.",
+    "sources": []
+  },
+  {
+    "id": "edith-widget-puzzle-piece",
+    "name": "Edith Widget Puzzle Piece",
+    "img": "/images/heroes/Edith/Edith-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Charm Toolkit, the exclusive weapon of Edith.",
+    "sources": []
+  },
+  {
+    "id": "bradley-widget-puzzle-piece",
+    "name": "Bradley Widget Puzzle Piece",
+    "img": "/images/heroes/Bradley/Bradley-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Thunder Cannon, the exclusive weapon of Bradley.",
+    "sources": []
+  },
+  {
+    "id": "gatot-widget-puzzle-piece",
+    "name": "Gatot Widget Puzzle Piece",
+    "img": "/images/heroes/Gatot/Gatot-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Golden Fang, the exclusive weapon of Gatot.",
+    "sources": []
+  },
+  {
+    "id": "sonya-widget-puzzle-piece",
+    "name": "Sonya Widget Puzzle Piece",
+    "img": "/images/heroes/Sonya/Sonya-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Mangrove Frog, the exclusive weapon of Sonya.",
+    "sources": []
+  },
+  {
+    "id": "hendrik-widget-puzzle-piece",
+    "name": "Hendrik Widget Puzzle Piece",
+    "img": "/images/heroes/Hendrik/Hendrik-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Abyss Driver, the exclusive weapon of Hendrik.",
+    "sources": []
+  },
+  {
+    "id": "magnus-widget-puzzle-piece",
+    "name": "Magnus Widget Puzzle Piece",
+    "img": "/images/heroes/Magnus/Magnus-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Storm Axe, the exclusive weapon of Magnus.",
+    "sources": []
+  },
+  {
+    "id": "fred-widget-puzzle-piece",
+    "name": "Fred Widget Puzzle Piece",
+    "img": "/images/heroes/Fred/Fred-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Blazebearer, the exclusive weapon of Fred.",
+    "sources": []
+  },
+  {
+    "id": "xura-widget-puzzle-piece",
+    "name": "Xura Widget Puzzle Piece",
+    "img": "/images/heroes/Xura/Xura-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Witch Mask, the exclusive weapon of Xura.",
+    "sources": []
+  },
+  {
+    "id": "gregory-widget-puzzle-piece",
+    "name": "Gregory Widget Puzzle Piece",
+    "img": "/images/heroes/Gregory/Gregory-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Solarsword, the exclusive weapon of Gregory.",
+    "sources": []
+  },
+  {
+    "id": "freya-widget-puzzle-piece",
+    "name": "Freya Widget Puzzle Piece",
+    "img": "/images/heroes/Freya/Freya-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Blood Moon Scythe, the exclusive weapon of Freya.",
+    "sources": []
+  },
+  {
+    "id": "blanchette-widget-puzzle-piece",
+    "name": "Blanchette Widget Puzzle Piece",
+    "img": "/images/heroes/Blanchette/Blanchette-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Wolf Hunter, the exclusive weapon of Blanchette.",
+    "sources": []
+  },
+  {
+    "id": "eleonora-widget-puzzle-piece",
+    "name": "Eleonora Widget Puzzle Piece",
+    "img": "/images/heroes/Eleonora/Eleonora-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Scepter of Solaris, the exclusive weapon of Eleonora.",
+    "sources": []
+  },
+  {
+    "id": "lloyd-widget-puzzle-piece",
+    "name": "Lloyd Widget Puzzle Piece",
+    "img": "/images/heroes/Lloyd/Lloyd-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Mastercraft Treasure, the exclusive weapon of Lloyd.",
+    "sources": []
+  },
+  {
+    "id": "rufus-widget-puzzle-piece",
+    "name": "Rufus Widget Puzzle Piece",
+    "img": "/images/heroes/Rufus/Rufus-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Meteor Blaster, the exclusive weapon of Rufus.",
+    "sources": []
+  },
+  {
+    "id": "hervor-widget-puzzle-piece",
+    "name": "Hervor Widget Puzzle Piece",
+    "img": "/images/heroes/Hervor/Hervor-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Hammer of Sathla, the exclusive weapon of Hervor.",
+    "sources": []
+  },
+  {
+    "id": "karol-widget-puzzle-piece",
+    "name": "Karol Widget Puzzle Piece",
+    "img": "/images/heroes/Karol/Karol-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Spirit of Winterwind, the exclusive weapon of Karol.",
+    "sources": []
+  },
+  {
+    "id": "ligeia-widget-puzzle-piece",
+    "name": "Ligeia Widget Puzzle Piece",
+    "img": "/images/heroes/Ligeia/Ligeia-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Fateweaver, the exclusive weapon of Ligeia.",
+    "sources": []
+  },
+  {
+    "id": "gisela-widget-puzzle-piece",
+    "name": "Gisela Widget Puzzle Piece",
+    "img": "/images/heroes/Gisela/Gisela-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Helacore, the exclusive weapon of Gisela.",
+    "sources": []
+  },
+  {
+    "id": "flora-widget-puzzle-piece",
+    "name": "Flora Widget Puzzle Piece",
+    "img": "/images/heroes/Flora/Flora-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Kernel of Plenty, the exclusive weapon of Flora.",
+    "sources": []
+  },
+  {
+    "id": "vulcanus-widget-puzzle-piece",
+    "name": "Vulcanus Widget Puzzle Piece",
+    "img": "/images/heroes/Vulcanus/Vulcanus-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Doom Sigil, the exclusive weapon of Vulcanus.",
+    "sources": []
+  },
+  {
+    "id": "elif-widget-puzzle-piece",
+    "name": "Elif Widget Puzzle Piece",
+    "img": "/images/heroes/Elif/Elif-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Moonscar Lv.10, the exclusive weapon of Elif.",
+    "sources": []
+  },
+  {
+    "id": "dominic-widget-puzzle-piece",
+    "name": "Dominic Widget Puzzle Piece",
+    "img": "/images/heroes/Dominic/Dominic-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Exobox, the exclusive weapon of Dominic.",
+    "sources": []
+  },
+  {
+    "id": "cara-widget-puzzle-piece",
+    "name": "Cara Widget Puzzle Piece",
+    "img": "/images/heroes/Cara/Cara-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Velocomet, the exclusive weapon of Cara.",
+    "sources": []
+  },
+  {
+    "id": "hank-widget-puzzle-piece",
+    "name": "Hank Widget Puzzle Piece",
+    "img": "/images/heroes/Hank/Hank-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Roaring Rage, the exclusive weapon of Hank.",
+    "sources": []
+  },
+  {
+    "id": "estrella-widget-puzzle-piece",
+    "name": "Estrella Widget Puzzle Piece",
+    "img": "/images/heroes/Estrella/Estrella-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Dreamscape Painting, the exclusive weapon of Estrella.",
+    "sources": []
+  },
+  {
+    "id": "viveca-widget-puzzle-piece",
+    "name": "Viveca Widget Puzzle Piece",
+    "img": "/images/heroes/Viveca/Viveca-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Dark Star, the exclusive weapon of Viveca.",
+    "sources": []
+  },
+  {
+    "id": "seigel-widget-puzzle-piece",
+    "name": "Seigel Widget Puzzle Piece",
+    "img": "/images/heroes/Seigel/Seigel-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Blacklight Halberd, the exclusive weapon of Seigel.",
+    "sources": []
+  },
+  {
+    "id": "ursar-widget-puzzle-piece",
+    "name": "Ursar Widget Puzzle Piece",
+    "img": "/images/heroes/Ursar/Ursar-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Progenitor Spear, the exclusive weapon of Ursar.",
+    "sources": []
+  },
+  {
+    "id": "aisling-widget-puzzle-piece",
+    "name": "Aisling Widget Puzzle Piece",
+    "img": "/images/heroes/Aisling/Aisling-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Cord of Destiny, the exclusive weapon of Aisling.",
+    "sources": []
+  },
+  {
+    "id": "aiden-widget-puzzle-piece",
+    "name": "Aiden Widget Puzzle Piece",
+    "img": "/images/heroes/Aiden/Aiden-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Burning Fist, the exclusive weapon of Aiden.",
+    "sources": []
+  },
+  {
+    "id": "bertha-widget-puzzle-piece",
+    "name": "Bertha Widget Puzzle Piece",
+    "img": "/images/heroes/Bertha/Bertha-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Adjudicator, the exclusive weapon of Bertha.",
+    "sources": []
+  },
+  {
+    "id": "eleanor-widget-puzzle-piece",
+    "name": "Eleanor Widget Puzzle Piece",
+    "img": "/images/heroes/Eleanor/Eleanor-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of The Warden, the exclusive weapon of Eleanor.",
     "sources": []
   }
 ]

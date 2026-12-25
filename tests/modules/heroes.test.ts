@@ -1,6 +1,6 @@
 import { heroes, HeroQuery } from '@/modules/heroes';
 import { existsSync } from 'fs';
-import { join } from 'path';
+import { basename, extname, join } from 'path';
 import { testQueryBaseContract } from '../helpers';
 
 testQueryBaseContract('heroes', () => heroes());
@@ -554,43 +554,25 @@ describe('Generation 1-17 heroes (Legendary)', () => {
     }
   });
 
-  it('sets an optional shardImg on the heroes whose shard icon has been captured', () => {
-    const withShard = heroes()
+  it('sets a bust image on every hero and the file exists', () => {
+    heroes()
       .get()
-      .filter((h) => h.shardImg !== undefined);
-    expect(withShard.map((h) => h.id)).toEqual([
-      'smith',
-      'eugene',
-      'charlie',
-      'cloris',
-      'sergey',
-      'jessie',
-      'patrick',
-      'lumak-bokan',
-      'ling-xue',
-      'gina',
-      'bahiti',
-      'jasser',
-      'seo-yoon',
-      'natalia',
-      'molly',
-      'zinman',
-      'flint',
-      'philly',
-      'alonso',
-      'logan',
-      'mia',
-      'greg',
-      'reina',
-      'lynn',
-      'norah',
-      'gwen',
-      'wu-ming',
-      'gordon',
-      'hendrik',
-      'magnus',
-    ]);
-    withShard.forEach((h) => expect(existsSync(join(__dirname, '../..', h.shardImg!))).toBe(true));
+      .forEach((h) => {
+        expect(h.bust).toBe(
+          `/images/heroes/${basename(h.img, extname(h.img))}/${basename(h.img, extname(h.img))}-Bust.png`,
+        );
+        expect(existsSync(join(__dirname, '../..', h.bust))).toBe(true);
+      });
+  });
+
+  it('sets a shard image on every hero and the file exists', () => {
+    heroes()
+      .get()
+      .forEach((h) => {
+        const name = basename(h.img, extname(h.img));
+        expect(h.shardImg).toBe(`/images/heroes/${name}/${name}-Shard.png`);
+        expect(existsSync(join(__dirname, '../..', h.shardImg))).toBe(true);
+      });
   });
 
   describe('star tier power', () => {
