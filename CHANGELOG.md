@@ -18,6 +18,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   S19.
 - `items()`: Hero Widget Chests S5 to S19.
 - `buildings()`: an `img` icon for The Bakery.
+- `items()`: icons for the 27 Furniture items that had none.
+- `items()`: a Blueprint item for each of the six entertainment buildings that shared one.
 - `decoration()`: an `img` icon for 123 of the 126 decorations. Harbor of Hope, Starry Lighthouse
   and Celestial Journey have no icon yet.
 - `decoration()`: eleven Basic decorations (Azure Fence, Celebration Palisade, Dance of Spring, Dawn
@@ -35,6 +37,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `items()`: the icons of the Hero Shard Chests and Hero Widget Chests S1 to S4 get new images of a
   different size.
+- `items()`: the icons of the 17 Furniture items that had one get new images with a different size.
 - `items()`: the icon of the Wish Sigil gets a new image with a different size.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
@@ -45,6 +48,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 #### Game Data
 
 - `items()`: the `[Hero] Lucky Box` chest (`ahmose-lucky-chest`).
+- `items()`: the shared `furniture-blueprint` item. The cost of each entertainment building now uses
+  its own Blueprint item.
 
 ## [0.12.1] - 2026-12-15
 
