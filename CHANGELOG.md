@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-24
+
 ### Added
 
 #### Game Data
@@ -35,11 +37,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   icon. They replace the single Gen Hero chest, and the State of Power rewards list all of them.
 - `items()`: the new `Gift` category with 12 gifts, each with an icon, where it comes from, and what
   unlocks it. The Gift Strength in Unity moves to it from `Others` and gets its icon.
-
-#### Calculators
-
-- `calculateWishSigils()`: the Wish Sigils you earn each day and each week, as a minimum and a
-  maximum, from the Development Index tier and the Farm.
 - `items()`: a Blueprint item for each of the six entertainment buildings that shared one.
 - `decoration()`: an `img` icon for 123 of the 126 decorations. Harbor of Hope, Starry Lighthouse
   and Celestial Journey have no icon yet.
@@ -51,6 +48,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `decoration()`: the Common decorations Exquisite Hedge and Lush Shrubbery.
 - `decoration()`: the limited Mythic decorations Polar Hothouse and Winter’s Marvel. Polar Hothouse
   has no buff yet, and Winter’s Marvel raises Troops’ Defense.
+
+#### Calculators
+
+- `calculateWishSigils()`: the Wish Sigils you earn each day and each week, as a minimum and a
+  maximum, from the Development Index tier and the Farm.
 
 ### Changed
 
