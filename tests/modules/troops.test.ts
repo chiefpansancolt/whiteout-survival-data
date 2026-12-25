@@ -1,6 +1,8 @@
 import { buildings } from '@/modules/buildings';
 import { research } from '@/modules/research';
 import { highestTierAtCampLevel, troopPower, TroopQuery, troops } from '@/modules/troops';
+import { existsSync } from 'fs';
+import { join } from 'path';
 import { testQueryBaseContract } from '../helpers';
 
 testQueryBaseContract('troops', () => troops());
@@ -20,6 +22,15 @@ describe('TroopQuery', () => {
         .get()
         .map((t) => t.id),
     ).toEqual(['infantry', 'lancer', 'marksman']);
+  });
+
+  it('gives every tier an icon file named after its type and tier', () => {
+    for (const troop of troops().get()) {
+      for (const tier of troop.tiers) {
+        expect(tier.img).toBe(`/images/troops/${troop.id}/${troop.id}-t${tier.tier}.png`);
+        expect(existsSync(join(__dirname, '../..', tier.img))).toBe(true);
+      }
+    }
   });
 
   it('has tiers 1 to 12 for each type with the four resources', () => {

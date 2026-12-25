@@ -12,6 +12,7 @@ export interface TroopFireCrystalPower {
 
 export interface TroopTier {
   tier: number;
+  img: string;
   power?: number;
   fireCrystalPower?: TroopFireCrystalPower[];
   unlockCampLevel?: number;

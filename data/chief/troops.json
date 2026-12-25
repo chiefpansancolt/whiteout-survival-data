@@ -5,6 +5,7 @@
     "tiers": [
       {
         "tier": 1,
+        "img": "/images/troops/infantry/infantry-t1.png",
         "power": 3,
         "unlockCampLevel": 1,
         "cost": [
@@ -29,6 +30,7 @@
       },
       {
         "tier": 2,
+        "img": "/images/troops/infantry/infantry-t2.png",
         "power": 4,
         "unlockCampLevel": 4,
         "cost": [
@@ -53,6 +55,7 @@
       },
       {
         "tier": 3,
+        "img": "/images/troops/infantry/infantry-t3.png",
         "power": 6,
         "unlockCampLevel": 7,
         "cost": [
@@ -77,6 +80,7 @@
       },
       {
         "tier": 4,
+        "img": "/images/troops/infantry/infantry-t4.png",
         "power": 9,
         "unlockCampLevel": 11,
         "cost": [
@@ -101,6 +105,7 @@
       },
       {
         "tier": 5,
+        "img": "/images/troops/infantry/infantry-t5.png",
         "power": 13,
         "unlockCampLevel": 13,
         "cost": [
@@ -125,6 +130,7 @@
       },
       {
         "tier": 6,
+        "img": "/images/troops/infantry/infantry-t6.png",
         "power": 20,
         "unlockCampLevel": 16,
         "cost": [
@@ -149,6 +155,7 @@
       },
       {
         "tier": 7,
+        "img": "/images/troops/infantry/infantry-t7.png",
         "power": 28,
         "unlockCampLevel": 19,
         "cost": [
@@ -173,6 +180,7 @@
       },
       {
         "tier": 8,
+        "img": "/images/troops/infantry/infantry-t8.png",
         "power": 38,
         "unlockCampLevel": 22,
         "cost": [
@@ -197,6 +205,7 @@
       },
       {
         "tier": 9,
+        "img": "/images/troops/infantry/infantry-t9.png",
         "power": 50,
         "unlockCampLevel": 26,
         "cost": [
@@ -221,6 +230,7 @@
       },
       {
         "tier": 10,
+        "img": "/images/troops/infantry/infantry-t10.png",
         "power": 66,
         "fireCrystalPower": [
           {
@@ -287,6 +297,7 @@
       },
       {
         "tier": 11,
+        "img": "/images/troops/infantry/infantry-t11.png",
         "power": 80,
         "fireCrystalPower": [
           {
@@ -364,6 +375,7 @@
       },
       {
         "tier": 12,
+        "img": "/images/troops/infantry/infantry-t12.png",
         "power": 178,
         "unlockRequirements": [
           {
@@ -423,6 +435,7 @@
     "tiers": [
       {
         "tier": 1,
+        "img": "/images/troops/lancer/lancer-t1.png",
         "power": 3,
         "unlockCampLevel": 1,
         "cost": [
@@ -447,6 +460,7 @@
       },
       {
         "tier": 2,
+        "img": "/images/troops/lancer/lancer-t2.png",
         "power": 4,
         "unlockCampLevel": 4,
         "cost": [
@@ -471,6 +485,7 @@
       },
       {
         "tier": 3,
+        "img": "/images/troops/lancer/lancer-t3.png",
         "power": 6,
         "unlockCampLevel": 7,
         "cost": [
@@ -495,6 +510,7 @@
       },
       {
         "tier": 4,
+        "img": "/images/troops/lancer/lancer-t4.png",
         "power": 9,
         "unlockCampLevel": 11,
         "cost": [
@@ -519,6 +535,7 @@
       },
       {
         "tier": 5,
+        "img": "/images/troops/lancer/lancer-t5.png",
         "power": 13,
         "unlockCampLevel": 13,
         "cost": [
@@ -543,6 +560,7 @@
       },
       {
         "tier": 6,
+        "img": "/images/troops/lancer/lancer-t6.png",
         "power": 20,
         "unlockCampLevel": 16,
         "cost": [
@@ -567,6 +585,7 @@
       },
       {
         "tier": 7,
+        "img": "/images/troops/lancer/lancer-t7.png",
         "power": 28,
         "unlockCampLevel": 19,
         "cost": [
@@ -591,6 +610,7 @@
       },
       {
         "tier": 8,
+        "img": "/images/troops/lancer/lancer-t8.png",
         "power": 38,
         "unlockCampLevel": 22,
         "cost": [
@@ -615,6 +635,7 @@
       },
       {
         "tier": 9,
+        "img": "/images/troops/lancer/lancer-t9.png",
         "power": 50,
         "unlockCampLevel": 26,
         "cost": [
@@ -639,6 +660,7 @@
       },
       {
         "tier": 10,
+        "img": "/images/troops/lancer/lancer-t10.png",
         "power": 66,
         "fireCrystalPower": [
           {
@@ -705,6 +727,7 @@
       },
       {
         "tier": 11,
+        "img": "/images/troops/lancer/lancer-t11.png",
         "power": 80,
         "fireCrystalPower": [
           {
@@ -782,6 +805,7 @@
       },
       {
         "tier": 12,
+        "img": "/images/troops/lancer/lancer-t12.png",
         "power": 178,
         "unlockRequirements": [
           {
@@ -841,6 +865,7 @@
     "tiers": [
       {
         "tier": 1,
+        "img": "/images/troops/marksman/marksman-t1.png",
         "power": 3,
         "unlockCampLevel": 1,
         "cost": [
@@ -865,6 +890,7 @@
       },
       {
         "tier": 2,
+        "img": "/images/troops/marksman/marksman-t2.png",
         "power": 4,
         "unlockCampLevel": 4,
         "cost": [
@@ -889,6 +915,7 @@
       },
       {
         "tier": 3,
+        "img": "/images/troops/marksman/marksman-t3.png",
         "power": 6,
         "unlockCampLevel": 7,
         "cost": [
@@ -913,6 +940,7 @@
       },
       {
         "tier": 4,
+        "img": "/images/troops/marksman/marksman-t4.png",
         "power": 9,
         "unlockCampLevel": 11,
         "cost": [
@@ -937,6 +965,7 @@
       },
       {
         "tier": 5,
+        "img": "/images/troops/marksman/marksman-t5.png",
         "power": 13,
         "unlockCampLevel": 13,
         "cost": [
@@ -961,6 +990,7 @@
       },
       {
         "tier": 6,
+        "img": "/images/troops/marksman/marksman-t6.png",
         "power": 20,
         "unlockCampLevel": 16,
         "cost": [
@@ -985,6 +1015,7 @@
       },
       {
         "tier": 7,
+        "img": "/images/troops/marksman/marksman-t7.png",
         "power": 28,
         "unlockCampLevel": 19,
         "cost": [
@@ -1009,6 +1040,7 @@
       },
       {
         "tier": 8,
+        "img": "/images/troops/marksman/marksman-t8.png",
         "power": 38,
         "unlockCampLevel": 22,
         "cost": [
@@ -1033,6 +1065,7 @@
       },
       {
         "tier": 9,
+        "img": "/images/troops/marksman/marksman-t9.png",
         "power": 50,
         "unlockCampLevel": 26,
         "cost": [
@@ -1057,6 +1090,7 @@
       },
       {
         "tier": 10,
+        "img": "/images/troops/marksman/marksman-t10.png",
         "power": 66,
         "fireCrystalPower": [
           {
@@ -1123,6 +1157,7 @@
       },
       {
         "tier": 11,
+        "img": "/images/troops/marksman/marksman-t11.png",
         "power": 80,
         "fireCrystalPower": [
           {
@@ -1200,6 +1235,7 @@
       },
       {
         "tier": 12,
+        "img": "/images/troops/marksman/marksman-t12.png",
         "power": 178,
         "unlockRequirements": [
           {
