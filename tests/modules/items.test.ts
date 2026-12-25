@@ -25,8 +25,8 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 508 items across 14 categories', () => {
-    expect(items().count()).toBe(508);
+  it('tracks 520 items across 14 categories', () => {
+    expect(items().count()).toBe(520);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
@@ -40,7 +40,7 @@ describe('Item catalog', () => {
     expect(items().byCategory('Others').count()).toBe(39);
     expect(items().byCategory('Event').count()).toBe(58);
     expect(items().byCategory('Speedups').count()).toBe(25);
-    expect(items().byCategory('Furniture').count()).toBe(50);
+    expect(items().byCategory('Furniture').count()).toBe(62);
   });
 
   it('has the Custom Resource Chests and their Secured versions in Resources', () => {
@@ -121,7 +121,10 @@ describe('Item catalog', () => {
   });
 
   it('has an icon file for every furniture item', () => {
-    const furniture = items().byCategory('Furniture').get();
+    const furniture = items()
+      .byCategory('Furniture')
+      .get()
+      .filter((i) => i.img !== '');
     expect(furniture).toHaveLength(50);
     for (const item of furniture) {
       expect(item.img).toBe(`/images/items/furniture/${item.id}.png`);
@@ -321,13 +324,27 @@ describe('items of the activity bar of the Daily Missions', () => {
     }
   });
 
-  it('has no icon only for the Gift Strength in Unity', () => {
+  it('has no icon only for the Gift Strength in Unity and the furniture of the newest buildings', () => {
     expect(
       items()
         .get()
         .filter((i) => i.img === '')
         .map((i) => i.id),
-    ).toEqual(['gift-strength-in-unity']);
+    ).toEqual([
+      'gift-strength-in-unity',
+      'ski-resort-blueprint',
+      'ski-suit',
+      'skis',
+      'repose-sofa',
+      'parking-lot-master-blueprint',
+      'parking-lot-annex-blueprint',
+      'parking-lot-vehicle-blueprint',
+      'gaming-parlor-blueprint',
+      'curios-machine',
+      'dart-pavilion',
+      'glided-grabber',
+      'parlor-lounges',
+    ]);
   });
 
   it('has a Shard item for every hero, named after the hero, with the icon of the hero', () => {

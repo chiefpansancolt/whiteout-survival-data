@@ -17,7 +17,7 @@ describe('BuildingQuery', () => {
   it('filters by category', () => {
     expect(buildings().byCategory('Military').count()).toBe(11);
     expect(buildings().byCategory('Inner City').count()).toBe(7);
-    expect(buildings().byCategory('Entertainment').count()).toBe(9);
+    expect(buildings().byCategory('Entertainment').count()).toBe(12);
   });
 
   it('assigns every building the expected category', () => {
@@ -49,6 +49,9 @@ describe('BuildingQuery', () => {
       Farm: 'Entertainment',
       'Yoga Studio': 'Entertainment',
       'Climbing Gym': 'Entertainment',
+      'Ski Resort': 'Entertainment',
+      'Parking Lot': 'Entertainment',
+      'Gaming Parlor': 'Entertainment',
     };
     Object.entries(categoryByName).forEach(([name, category]) => {
       expect(buildings().findByName(name)!.category).toBe(category);
@@ -533,7 +536,7 @@ describe('building cost item ids', () => {
 
   it('gives every entertainment building cost the id of a furniture item with its name', () => {
     const furniture = costs.filter((c) => !(c.name in ITEM_IDS));
-    expect(furniture).toHaveLength(53);
+    expect(furniture).toHaveLength(65);
     for (const cost of furniture) {
       const item = items().find(cost.itemId!)!;
       expect(item.category).toBe('Furniture');
@@ -551,8 +554,72 @@ describe('building cost item ids', () => {
   it('uses one furniture item for the pieces that several buildings share', () => {
     const idsOf = (name: string) =>
       new Set(costs.filter((c) => c.name === name).map((c) => c.itemId));
-    expect(idsOf('Blueprint').size).toBe(9);
+    expect(idsOf('Blueprint').size).toBe(11);
     expect(idsOf('Counter')).toEqual(new Set(['counter']));
     expect(idsOf('Table & Chair Set')).toEqual(new Set(['table-and-chair-set']));
+  });
+});
+
+describe('Ski Resort, Parking Lot, and Gaming Parlor', () => {
+  const level = (id: string) => buildings().find(id)!.levels[0];
+  const totalSigils = (id: string) =>
+    level(id).cost.reduce((sum, c) => sum + c.count * c.pricePerItem!, 0);
+
+  it('needs Furnace FC 6 and gives the same power, index, and capacity as the others', () => {
+    for (const id of ['ski-resort', 'parking-lot', 'gaming-parlor']) {
+      expect(buildings().find(id)!.category).toBe('Entertainment');
+      expect(level(id)).toMatchObject({
+        prerequisites: [{ building: 'Furnace', level: 'FC 6' }],
+        buildTimeSeconds: 0,
+        power: 30000,
+        developmentIndex: 100000,
+        troopDeploymentCapacity: 100,
+      });
+    }
+  });
+
+  it('costs the pieces of the Ski Resort', () => {
+    expect(level('ski-resort').cost).toEqual([
+      { name: 'Blueprint', count: 1, pricePerItem: 2000, itemId: 'ski-resort-blueprint' },
+      { name: 'Ski Suit', count: 4, pricePerItem: 2500, itemId: 'ski-suit' },
+      { name: 'Skis', count: 2, pricePerItem: 2000, itemId: 'skis' },
+      { name: 'Repose Sofa', count: 2, pricePerItem: 2000, itemId: 'repose-sofa' },
+    ]);
+    expect(totalSigils('ski-resort')).toBe(20000);
+  });
+
+  it('costs the three blueprints of the Parking Lot', () => {
+    expect(level('parking-lot').cost).toEqual([
+      {
+        name: 'Master Blueprint 1',
+        count: 1,
+        pricePerItem: 4000,
+        itemId: 'parking-lot-master-blueprint',
+      },
+      {
+        name: 'Annex Blueprint',
+        count: 1,
+        pricePerItem: 3000,
+        itemId: 'parking-lot-annex-blueprint',
+      },
+      {
+        name: 'Vehicle Blueprint',
+        count: 1,
+        pricePerItem: 3000,
+        itemId: 'parking-lot-vehicle-blueprint',
+      },
+    ]);
+    expect(totalSigils('parking-lot')).toBe(10000);
+  });
+
+  it('costs the pieces of the Gaming Parlor', () => {
+    expect(level('gaming-parlor').cost).toEqual([
+      { name: 'Blueprint', count: 1, pricePerItem: 2000, itemId: 'gaming-parlor-blueprint' },
+      { name: 'Curios Machine', count: 1, pricePerItem: 5000, itemId: 'curios-machine' },
+      { name: 'Dart Pavilion', count: 1, pricePerItem: 5000, itemId: 'dart-pavilion' },
+      { name: 'Glided Grabber', count: 1, pricePerItem: 5000, itemId: 'glided-grabber' },
+      { name: 'Parlor Lounges', count: 1, pricePerItem: 3000, itemId: 'parlor-lounges' },
+    ]);
+    expect(totalSigils('gaming-parlor')).toBe(20000);
   });
 });

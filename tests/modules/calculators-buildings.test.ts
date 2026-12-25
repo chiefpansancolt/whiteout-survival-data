@@ -153,7 +153,7 @@ describe('calculateBuildings', () => {
   it('adds every building to its max level without a circular prerequisite', () => {
     const goals = buildings()
       .get()
-      .filter((b) => b.levels[0].cost.every((c) => c.name !== 'Blueprint'))
+      .filter((b) => b.category !== 'Entertainment')
       .map((b) => ({ id: b.id, current: null, goal: b.levels[b.levels.length - 1].label }));
     const result = calculateBuildings(goals);
     expect(result.steps.length).toBe(

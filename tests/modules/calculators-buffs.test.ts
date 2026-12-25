@@ -1767,8 +1767,8 @@ describe('calculateBuffs VIP, buildings, and castle', () => {
       buildingLevels: Object.fromEntries(BUFF_ENTERTAINMENT_BUILDINGS.map((id) => [id, '1'])),
     });
     const deployment = category(result, 'troops-deployment-capacity', 'flat')!;
-    expect(deployment.total).toBe(900);
-    expect(deployment.sources).toHaveLength(9);
+    expect(deployment.total).toBe(1200);
+    expect(deployment.sources).toHaveLength(12);
     expect(deployment.sources[0]).toMatchObject({
       type: 'building',
       id: 'the-bakery',

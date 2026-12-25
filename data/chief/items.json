@@ -4776,5 +4776,101 @@
     "category": "Hero Items",
     "description": "A puzzle piece of The Warden, the exclusive weapon of Eleanor.",
     "sources": []
+  },
+  {
+    "id": "ski-resort-blueprint",
+    "name": "Blueprint",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Blueprint of the Ski Resort. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "ski-suit",
+    "name": "Ski Suit",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Ski Resort. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "skis",
+    "name": "Skis",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Ski Resort. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "repose-sofa",
+    "name": "Repose Sofa",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Ski Resort. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "parking-lot-master-blueprint",
+    "name": "Master Blueprint 1",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Master Blueprint 1 of the Parking Lot. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "parking-lot-annex-blueprint",
+    "name": "Annex Blueprint",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Annex Blueprint of the Parking Lot. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "parking-lot-vehicle-blueprint",
+    "name": "Vehicle Blueprint",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Vehicle Blueprint of the Parking Lot. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "gaming-parlor-blueprint",
+    "name": "Blueprint",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Blueprint of the Gaming Parlor. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "curios-machine",
+    "name": "Curios Machine",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Gaming Parlor. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "dart-pavilion",
+    "name": "Dart Pavilion",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Gaming Parlor. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "glided-grabber",
+    "name": "Glided Grabber",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Gaming Parlor. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "parlor-lounges",
+    "name": "Parlor Lounges",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Gaming Parlor. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
   }
 ]

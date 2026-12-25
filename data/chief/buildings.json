@@ -36456,5 +36456,155 @@
         "troopDeploymentCapacity": 100
       }
     ]
+  },
+  {
+    "id": "ski-resort",
+    "name": "Ski Resort",
+    "category": "Entertainment",
+    "maxLevelLabel": "1",
+    "levels": [
+      {
+        "id": "ski-resort-1",
+        "label": "1",
+        "order": 1,
+        "tier": "standard",
+        "prerequisites": [
+          {
+            "building": "Furnace",
+            "level": "FC 6"
+          }
+        ],
+        "cost": [
+          {
+            "name": "Blueprint",
+            "count": 1,
+            "pricePerItem": 2000,
+            "itemId": "ski-resort-blueprint"
+          },
+          {
+            "name": "Ski Suit",
+            "count": 4,
+            "pricePerItem": 2500,
+            "itemId": "ski-suit"
+          },
+          {
+            "name": "Skis",
+            "count": 2,
+            "pricePerItem": 2000,
+            "itemId": "skis"
+          },
+          {
+            "name": "Repose Sofa",
+            "count": 2,
+            "pricePerItem": 2000,
+            "itemId": "repose-sofa"
+          }
+        ],
+        "buildTimeSeconds": 0,
+        "power": 30000,
+        "developmentIndex": 100000,
+        "troopDeploymentCapacity": 100
+      }
+    ]
+  },
+  {
+    "id": "parking-lot",
+    "name": "Parking Lot",
+    "category": "Entertainment",
+    "maxLevelLabel": "1",
+    "levels": [
+      {
+        "id": "parking-lot-1",
+        "label": "1",
+        "order": 1,
+        "tier": "standard",
+        "prerequisites": [
+          {
+            "building": "Furnace",
+            "level": "FC 6"
+          }
+        ],
+        "cost": [
+          {
+            "name": "Master Blueprint 1",
+            "count": 1,
+            "pricePerItem": 4000,
+            "itemId": "parking-lot-master-blueprint"
+          },
+          {
+            "name": "Annex Blueprint",
+            "count": 1,
+            "pricePerItem": 3000,
+            "itemId": "parking-lot-annex-blueprint"
+          },
+          {
+            "name": "Vehicle Blueprint",
+            "count": 1,
+            "pricePerItem": 3000,
+            "itemId": "parking-lot-vehicle-blueprint"
+          }
+        ],
+        "buildTimeSeconds": 0,
+        "power": 30000,
+        "developmentIndex": 100000,
+        "troopDeploymentCapacity": 100
+      }
+    ]
+  },
+  {
+    "id": "gaming-parlor",
+    "name": "Gaming Parlor",
+    "category": "Entertainment",
+    "maxLevelLabel": "1",
+    "levels": [
+      {
+        "id": "gaming-parlor-1",
+        "label": "1",
+        "order": 1,
+        "tier": "standard",
+        "prerequisites": [
+          {
+            "building": "Furnace",
+            "level": "FC 6"
+          }
+        ],
+        "cost": [
+          {
+            "name": "Blueprint",
+            "count": 1,
+            "pricePerItem": 2000,
+            "itemId": "gaming-parlor-blueprint"
+          },
+          {
+            "name": "Curios Machine",
+            "count": 1,
+            "pricePerItem": 5000,
+            "itemId": "curios-machine"
+          },
+          {
+            "name": "Dart Pavilion",
+            "count": 1,
+            "pricePerItem": 5000,
+            "itemId": "dart-pavilion"
+          },
+          {
+            "name": "Glided Grabber",
+            "count": 1,
+            "pricePerItem": 5000,
+            "itemId": "glided-grabber"
+          },
+          {
+            "name": "Parlor Lounges",
+            "count": 1,
+            "pricePerItem": 3000,
+            "itemId": "parlor-lounges"
+          }
+        ],
+        "buildTimeSeconds": 0,
+        "power": 30000,
+        "developmentIndex": 100000,
+        "troopDeploymentCapacity": 100
+      }
+    ]
   }
 ]

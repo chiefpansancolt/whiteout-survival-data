@@ -291,6 +291,9 @@ export const BUFF_ENTERTAINMENT_BUILDINGS: readonly string[] = [
   'farm',
   'yoga-studio',
   'climbing-gym',
+  'ski-resort',
+  'parking-lot',
+  'gaming-parlor',
 ];
 
 const entertainmentBuffs = (): Record<string, BuildingBuff[]> =>

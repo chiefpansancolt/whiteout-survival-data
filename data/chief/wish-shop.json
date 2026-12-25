@@ -337,6 +337,90 @@
     ]
   },
   {
+    "id": "ski-resort",
+    "name": "Ski Resort",
+    "buildingId": "ski-resort",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "ski-resort-blueprint",
+        "sigilCost": 2000,
+        "limit": 1
+      },
+      {
+        "itemId": "ski-suit",
+        "sigilCost": 2500,
+        "limit": 4
+      },
+      {
+        "itemId": "skis",
+        "sigilCost": 2000,
+        "limit": 2
+      },
+      {
+        "itemId": "repose-sofa",
+        "sigilCost": 2000,
+        "limit": 2
+      }
+    ]
+  },
+  {
+    "id": "parking-lot",
+    "name": "Parking Lot",
+    "buildingId": "parking-lot",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "parking-lot-master-blueprint",
+        "sigilCost": 4000,
+        "limit": 1
+      },
+      {
+        "itemId": "parking-lot-annex-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "parking-lot-vehicle-blueprint",
+        "sigilCost": 3000,
+        "limit": 1
+      }
+    ]
+  },
+  {
+    "id": "gaming-parlor",
+    "name": "Gaming Parlor",
+    "buildingId": "gaming-parlor",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "gaming-parlor-blueprint",
+        "sigilCost": 2000,
+        "limit": 1
+      },
+      {
+        "itemId": "curios-machine",
+        "sigilCost": 5000,
+        "limit": 1
+      },
+      {
+        "itemId": "dart-pavilion",
+        "sigilCost": 5000,
+        "limit": 1
+      },
+      {
+        "itemId": "glided-grabber",
+        "sigilCost": 5000,
+        "limit": 1
+      },
+      {
+        "itemId": "parlor-lounges",
+        "sigilCost": 3000,
+        "limit": 1
+      }
+    ]
+  },
+  {
     "id": "general",
     "name": "General Shop",
     "refresh": "weekly",

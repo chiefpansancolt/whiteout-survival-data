@@ -22,9 +22,9 @@ describe('WishShopQuery', () => {
     expect(new WishShopQuery().count()).toBeGreaterThan(0);
   });
 
-  it('has a section for each of the nine entertainment buildings and a general shop', () => {
-    expect(wishShop().count()).toBe(10);
-    expect(wishShop().buildings().count()).toBe(9);
+  it('has a section for each of the twelve entertainment buildings and a general shop', () => {
+    expect(wishShop().count()).toBe(13);
+    expect(wishShop().buildings().count()).toBe(12);
     expect(
       wishShop()
         .buildings()
@@ -40,6 +40,9 @@ describe('WishShopQuery', () => {
       'farm',
       'yoga-studio',
       'climbing-gym',
+      'ski-resort',
+      'parking-lot',
+      'gaming-parlor',
     ]);
     expect(
       wishShop()
@@ -233,11 +236,17 @@ describe('WishQuery', () => {
     const built = wishes().get().slice(7);
     built.forEach((w) => expect(w.goal.type).toBe('build'));
     expect(built.map((w) => w.goal.buildingId).sort()).toEqual(
-      wishShop()
-        .buildings()
-        .get()
-        .map((s) => s.buildingId!)
-        .sort(),
+      [
+        'the-bakery',
+        'the-vinyl-shop',
+        'tea-milk-shop',
+        'cinema',
+        'cafe',
+        'gym',
+        'farm',
+        'yoga-studio',
+        'climbing-gym',
+      ].sort(),
     );
   });
 
