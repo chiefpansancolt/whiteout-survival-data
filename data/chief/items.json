@@ -418,7 +418,7 @@
     "id": "custom-epic-hero-gear-chest",
     "name": "Custom Epic Hero Gear Chest",
     "img": "/images/items/custom-epic-hero-gear-chest.png",
-    "category": "Chest",
+    "category": "Hero Gear Material",
     "description": "Grants an Epic Hero Gear of your choice",
     "sources": ["Arena Shop"]
   },
