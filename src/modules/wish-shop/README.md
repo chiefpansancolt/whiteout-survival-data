@@ -1,6 +1,6 @@
 # Wish Shop
 
-The Wish Shop sells goods for Wish Sigils. It has one section for each of the nine entertainment
+The Wish Shop sells goods for Wish Sigils. It has one section for each of the twelve entertainment
 buildings and one General Shop. Use it to look up what a piece costs, how many you can buy, and
 whether the stock refreshes.
 
@@ -34,17 +34,17 @@ console.log(tier?.rewards.map((r) => `${r.amount} ${items().find(r.itemId)?.name
 
 ## Query methods
 
-| Method         | Returns         | Description                                            |
-| -------------- | --------------- | ------------------------------------------------------ |
-| `.buildings()` | `WishShopQuery` | Keeps the nine sections of the entertainment buildings |
-| `.general()`   | `WishShopQuery` | Keeps the General Shop                                 |
+| Method         | Returns         | Description                                              |
+| -------------- | --------------- | -------------------------------------------------------- |
+| `.buildings()` | `WishShopQuery` | Keeps the twelve sections of the entertainment buildings |
+| `.general()`   | `WishShopQuery` | Keeps the General Shop                                   |
 
 The shared terminal methods (`get`, `first`, `find`, `findByName`, `search`, `count`) are described
 in [How It Works](../../../README.md#how-it-works).
 
 ## Data
 
-The data is in `data/chief/wish-shop.json`. Each of the 10 sections has:
+The data is in `data/chief/wish-shop.json`. Each of the 13 sections has:
 
 | Field        | Description                                                            |
 | ------------ | ---------------------------------------------------------------------- |

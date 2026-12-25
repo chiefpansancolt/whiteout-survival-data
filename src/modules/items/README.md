@@ -1,6 +1,6 @@
 # Items
 
-The 508 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
+The 520 functional items of the game: resources, currencies, chests, buffs, speedups, and more. Use
 it to look up an item by id, to resolve the item ids that other modules use for rewards and costs,
 or to read the loot table of a chest.
 
@@ -56,7 +56,7 @@ and its length in `minutes`, read from the id (`speedup-general-1h` is 60 minute
 | Pet                | 7     |
 | Fire Crystal       | 4     |
 | Teleporter         | 4     |
-| Furniture          | 50    |
+| Furniture          | 62    |
 
 `id` is a unique slug, not a slug made from the name alone. Several names repeat across categories.
 The Skins module has the same rule.
@@ -154,18 +154,19 @@ and for the packs a description.
 
 ### Furniture
 
-The 50 furniture items are the pieces that the nine entertainment buildings need, plus a Blueprint
+The 62 furniture items are the pieces that the twelve entertainment buildings need, plus a Blueprint
 for each building. They come from the in-game data of the package owner. The owner states that
 furniture is bought with Wish Sigils in the Wish Shop, so `sources` is `Wish Shop` for all of them.
 The Wish Sigil is its own item, `wish-sigil`. Each building has its own Blueprint item, with the id
 `<building-id>-blueprint`, such as `the-bakery-blueprint`, because the game shows a different
 picture for each building. A Blueprint is named `Blueprint`, as in the costs of the buildings.
 
-Every furniture item has an icon in `images/items/furniture/`, named `<id>.png`. A piece that
-several buildings use is one item: the Counter and the Table & Chair Set. Its price can differ by
-building, so the `pricePerItem` stays on the cost of the building and not on the item. The Wish Shop
-prices and limits are in [`wishShop()`](../wish-shop/README.md), with the Development Index rewards
-that give the Wish Sigils.
+Fifty furniture items have an icon in `images/items/furniture/`, named `<id>.png`. The 12 items of
+the Ski Resort, the Parking Lot, and the Gaming Parlor have no icon yet, so their `img` is empty. A
+piece that several buildings use is one item: the Counter and the Table & Chair Set. Its price can
+differ by building, so the `pricePerItem` stays on the cost of the building and not on the item. The
+Wish Shop prices and limits are in [`wishShop()`](../wish-shop/README.md), with the Development
+Index rewards that give the Wish Sigils.
 
 The Wish Sigil is the currency of the Wish Shop, which the package owner states for the furniture of
 the entertainment buildings. It is in `Others`, with the other standing currencies, because the game

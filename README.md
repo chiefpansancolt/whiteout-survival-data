@@ -78,7 +78,7 @@ notes on where the data came from. The counts below are the number of entries ea
 
 | Factory                   | Entries | Description                                                                   | Details                                                  |
 | ------------------------- | ------- | ----------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `buildings()`             | 27      | Every building with its per-level cost, build time, power, and requirements   | [README](src/modules/buildings/README.md)                |
+| `buildings()`             | 30      | Every building with its per-level cost, build time, power, and requirements   | [README](src/modules/buildings/README.md)                |
 | `facilities()`            | 10      | Buildings that have no upgrade levels                                         | [README](src/modules/facilities/README.md)               |
 | `fireCrystalTable()`      | 8       | Fire Crystals and Refined Fire Crystals each building needs for FC 1 to FC 10 | [README](src/modules/fire-crystal-table/README.md)       |
 | `fireCrystalLevels()`     | 10      | FC 1 to FC 10 level badge icons                                               | [README](src/modules/fire-crystal-table/README.md)       |
@@ -134,7 +134,7 @@ notes on where the data came from. The counts below are the number of entries ea
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `events()`                  | 65      | Game events with scoring, rewards, and tips                                                                | [README](src/modules/events/README.md)                   |
 | `eventBuff()`               | 14      | Buff sources that apply in each game mode                                                                  | [README](src/modules/event-buff/README.md)               |
-| `items()`                   | 508     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
+| `items()`                   | 520     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
 | `wishShop()`                | 10      | Wish Shop sections: one for each entertainment building and the General Shop, with sigil prices and limits | [README](src/modules/wish-shop/README.md)                |
 | `developmentIndexRewards()` | 6       | Development Index reward tiers, with `atIndex()` to find the tier of an index                              | [README](src/modules/wish-shop/README.md)                |
 | `wishes()`                  | 16      | The 16 wishes, with the task, the unlock, and the rewards of each                                          | [README](src/modules/wish-shop/README.md)                |
@@ -212,7 +212,7 @@ This is what the data does not hold yet. Each module README gives the detail.
 - **Skins.** The 39 newest skins have no `img`. See [Skins](src/modules/skins/README.md).
 - **Facilities.** The Monument has no `img` and no `unlockFurnaceLevel`. See
   [Facilities](src/modules/facilities/README.md).
-- **Buildings.** The nine entertainment buildings have no `img`. See
+- **Buildings.** Eleven of the twelve entertainment buildings have no `img`. See
   [Buildings](src/modules/buildings/README.md).
 - **Alliance prestige buildings.** The tiers of five of the six buildings are numbered, because
   their names are not known, and the cost to build one is not stored. See

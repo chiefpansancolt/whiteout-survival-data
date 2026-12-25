@@ -1,6 +1,6 @@
 # Buildings
 
-All 27 city buildings with their full level-by-level upgrade progression. Use it to read the cost,
+All 30 city buildings with their full level-by-level upgrade progression. Use it to read the cost,
 build time, power, prerequisites, and building-specific bonuses of any level.
 
 ## Usage
@@ -35,13 +35,13 @@ in [How It Works](../../../README.md#how-it-works).
 
 The data is in `data/chief/buildings.json`. Each `Building` has an `id`, `name`, `category`,
 `maxLevelLabel`, and a `levels` array. `img`, `fireCrystalImg`, and `description` are optional.
-`category` splits the 27 buildings as follows.
+`category` splits the 30 buildings as follows.
 
 | Category      | Count | Buildings                                                                                                     |
 | ------------- | ----- | ------------------------------------------------------------------------------------------------------------- |
 | Military      | 11    | Furnace, Embassy, Research Center, Command Center, three Camps, War Academy, Infirmary, Storehouse, Barricade |
 | Inner City    | 7     | Hunter's Hut, Sawmill, Coal Mine, Iron Mine, Clinic, Cookhouse, Shelter                                       |
-| Entertainment | 9     | The Bakery, The Vinyl Shop, Tea Milk Shop, Cinema, Cafe, Gym, Farm, Yoga Studio, Climbing Gym                 |
+| Entertainment | 12    | The Bakery, The Vinyl Shop, Tea Milk Shop, Cinema, Cafe, Gym, Farm, Yoga Studio, Climbing Gym                 |
 
 Each `BuildingLevel` has `id`, `label`, `order`, `tier` (`standard` or `fireCrystal`), `cost`,
 `buildTimeSeconds`, `power`, `developmentIndex`, and optional `prerequisites`. Fire Crystal levels
@@ -152,11 +152,11 @@ plain strings that are not linked to this entry.
 
 ### Entertainment buildings
 
-The nine entertainment buildings have no upgrade path. Each has a single `levels` entry
-(`maxLevelLabel: "1"`). A Furnace Fire Crystal level gates each one (FC 3, FC 4, or FC 5, depending
-on the building) instead of a standard-level floor. The data comes from the package maintainer's
-in-game data. Only The Bakery has a published portrait. `img` is omitted for the other eight instead
-of using a placeholder. This is why `Building.img` is optional.
+The twelve entertainment buildings have no upgrade path. Each has a single `levels` entry
+(`maxLevelLabel: "1"`). A Furnace Fire Crystal level gates each one (FC 3 to FC 6, depending on the
+building) instead of a standard-level floor. The data comes from the package maintainer's in-game
+data. Only The Bakery has a published portrait. `img` is omitted for the other eleven instead of
+using a placeholder. This is why `Building.img` is optional.
 
 Their `cost` entries are furniture pieces, not raw materials. Each has a `pricePerItem`, which other
 buildings' costs do not have, because the pieces are bought one by one. Every level also has

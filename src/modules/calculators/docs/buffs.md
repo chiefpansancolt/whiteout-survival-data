@@ -256,7 +256,7 @@ sources. The Embassy gives `ally-assists`, `ally-help-time` in `seconds`, and `r
 The Command Center gives `rally-capacity` and its march capacity as `troops-deployment-capacity`, so
 it adds to the same category as research and the other sources. The Infirmary gives
 `infirmary-capacity`, the Storehouse gives `storehouse-capacity`, and each camp gives its training
-capacity to the general `training-capacity`, next to its training speed. Each of the nine
+capacity to the general `training-capacity`, next to its training speed. Each of the twelve
 entertainment buildings, such as the Cafe and the Gym, gives 100 `troops-deployment-capacity` at its
 one level. `BUFF_ENTERTAINMENT_BUILDINGS` lists them. A Fire Crystal sub-level, such as `30-1` or
 `FC 3-2`, has no stats of its own and keeps the stats of the full level before it. The Command

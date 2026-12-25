@@ -24,6 +24,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `developmentIndexRewards()`: the six Development Index reward tiers, with the Wish Sigils and four
   other rewards of each, and `atIndex()` to find the tier of an index.
 - `wishes()`: the 16 Wishes, with the task, the unlock, and the rewards of each.
+- `buildings()`: the Ski Resort, Parking Lot, and Gaming Parlor entertainment buildings, with their
+  furniture in `items()` and a section for each in `wishShop()`.
 
 #### Calculators
 
