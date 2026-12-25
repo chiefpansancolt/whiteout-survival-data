@@ -4724,6 +4724,30 @@
     "sources": []
   },
   {
+    "id": "jordan-shard",
+    "name": "Jordan Shard",
+    "img": "/images/heroes/Jordan/Jordan-Shard.png",
+    "category": "Hero Items",
+    "description": "A shard of Jordan, a Legendary hero.",
+    "sources": []
+  },
+  {
+    "id": "nikola-shard",
+    "name": "Nikola Shard",
+    "img": "/images/heroes/Nikola/Nikola-Shard.png",
+    "category": "Hero Items",
+    "description": "A shard of Nikola, a Legendary hero.",
+    "sources": []
+  },
+  {
+    "id": "aisha-shard",
+    "name": "Aisha Shard",
+    "img": "/images/heroes/Aisha/Aisha-Shard.png",
+    "category": "Hero Items",
+    "description": "A shard of Aisha, a Legendary hero.",
+    "sources": []
+  },
+  {
     "id": "natalia-widget-puzzle-piece",
     "name": "Natalia Widget Puzzle Piece",
     "img": "/images/heroes/Natalia/Natalia-WidgetPuzzle.png",
@@ -5137,6 +5161,30 @@
     "img": "/images/heroes/Eleanor/Eleanor-WidgetPuzzle.png",
     "category": "Hero Items",
     "description": "A puzzle piece of The Warden, the exclusive weapon of Eleanor.",
+    "sources": []
+  },
+  {
+    "id": "jordan-widget-puzzle-piece",
+    "name": "Jordan Widget Puzzle Piece",
+    "img": "/images/heroes/Jordan/Jordan-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Wavebreaker, the exclusive weapon of Jordan.",
+    "sources": []
+  },
+  {
+    "id": "nikola-widget-puzzle-piece",
+    "name": "Nikola Widget Puzzle Piece",
+    "img": "/images/heroes/Nikola/Nikola-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Stormbolt, the exclusive weapon of Nikola.",
+    "sources": []
+  },
+  {
+    "id": "aisha-widget-puzzle-piece",
+    "name": "Aisha Widget Puzzle Piece",
+    "img": "/images/heroes/Aisha/Aisha-WidgetPuzzle.png",
+    "category": "Hero Items",
+    "description": "A puzzle piece of Glitterflame Staff, the exclusive weapon of Aisha.",
     "sources": []
   },
   {

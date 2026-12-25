@@ -364,11 +364,11 @@ describe('Generation 0 heroes', () => {
   });
 });
 
-describe('Generation 1-17 heroes (Legendary)', () => {
-  it('tracks all 65 heroes total, 52 of them Legendary across Generations 1-17', () => {
-    expect(heroes().count()).toBe(65);
-    expect(heroes().byRarity('Legendary').count()).toBe(52);
-    for (let gen = 1; gen <= 17; gen++) {
+describe('Generation 1-18 heroes (Legendary)', () => {
+  it('tracks all 68 heroes total, 55 of them Legendary across Generations 1-18', () => {
+    expect(heroes().count()).toBe(68);
+    expect(heroes().byRarity('Legendary').count()).toBe(55);
+    for (let gen = 1; gen <= 18; gen++) {
       const inGen = heroes()
         .get()
         .filter((h) => h.generation === gen);
@@ -683,9 +683,9 @@ describe('hero skill effects', () => {
       `${m[1]}${m[2]}`.split('/').map((v) => Number(v.replace(/[%\s,s]/g, ''))),
     );
 
-  it('gives all 375 skills five levels with an effect for every set of numbers in the text', () => {
+  it('gives all 393 skills five levels with an effect for every set of numbers in the text', () => {
     const skills = allSkills();
-    expect(skills).toHaveLength(375);
+    expect(skills).toHaveLength(393);
     let sets = 0;
     for (const skill of skills) {
       const fromText = textSets(skill.description);
@@ -696,7 +696,7 @@ describe('hero skill effects', () => {
       });
       sets += fromText.length;
     }
-    expect(sets).toBe(488);
+    expect(sets).toBe(516);
   });
 
   it('keeps the same names and units at every level of a skill', () => {
@@ -723,7 +723,7 @@ describe('hero skill effects', () => {
         counts[effect.unit] = (counts[effect.unit] ?? 0) + 1;
       }
     }
-    expect(counts).toEqual({ percent: 362, percentOfAttack: 115, number: 7, seconds: 4 });
+    expect(counts).toEqual({ percent: 381, percentOfAttack: 124, number: 7, seconds: 4 });
   });
 
   it('gives the Stamina Cost Reduction of Gina at each level of Endurance Training', () => {

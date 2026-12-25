@@ -25,9 +25,9 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 564 items across 15 categories', () => {
-    expect(items().count()).toBe(564);
-    expect(items().byCategory('Hero Items').count()).toBe(131);
+  it('tracks 570 items across 15 categories', () => {
+    expect(items().count()).toBe(570);
+    expect(items().byCategory('Hero Items').count()).toBe(137);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(11);
@@ -333,7 +333,7 @@ describe('items of the activity bar of the Daily Missions', () => {
     const withWeapon = heroes()
       .get()
       .filter((h) => h.exclusiveWeapon !== undefined);
-    expect(withWeapon).toHaveLength(52);
+    expect(withWeapon).toHaveLength(55);
     for (const hero of withWeapon) {
       const piece = items().findByName(`${hero.name} Widget Puzzle Piece`);
       expect(piece).toBeDefined();
