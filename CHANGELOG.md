@@ -35,6 +35,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `items()`: the icons of the Hero Shard Chests and Hero Widget Chests S1 to S4 get new images of a
   different size.
+- `items()`: the icon of the Wish Sigil gets a new image with a different size.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.
