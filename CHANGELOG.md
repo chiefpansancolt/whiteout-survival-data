@@ -19,6 +19,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `items()`: Hero Widget Chests S5 to S19.
 - `buildings()`: an `img` icon for The Bakery.
 - `items()`: icons for the 27 Furniture items that had none.
+- `wishShop()`: the Wish Shop, with a section for each of the nine entertainment buildings and a
+  weekly General Shop. Each entry has the item, the price in Wish Sigils, and the limit.
+- `developmentIndexRewards()`: the six Development Index reward tiers, with the Wish Sigils and four
+  other rewards of each, and `atIndex()` to find the tier of an index.
+- `wishes()`: the 16 Wishes, with the task, the unlock, and the rewards of each.
+
+#### Calculators
+
+- `calculateWishSigils()`: the Wish Sigils you earn each day and each week, as a minimum and a
+  maximum, from the Development Index tier and the Farm.
 - `items()`: a Blueprint item for each of the six entertainment buildings that shared one.
 - `decoration()`: an `img` icon for 123 of the 126 decorations. Harbor of Hope, Starry Lighthouse
   and Celestial Journey have no icon yet.

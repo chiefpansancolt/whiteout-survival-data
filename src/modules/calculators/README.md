@@ -51,3 +51,4 @@ calculator names its constants.
 | `calculateBuildings()`        | [buildings](docs/buildings.md)                 | Resources, build time, power, and event points to upgrade buildings.       |
 | `calculateHeroGear()`         | [hero-gear](docs/hero-gear.md)                 | Resources, power, stats, and event points to level one hero gear piece.    |
 | `calculateHeroUpgrade()`      | [hero-upgrade](docs/hero-upgrade.md)           | Shards, skill manuals, and widgets to upgrade one hero.                    |
+| `calculateWishSigils()`       | [wish-sigils](docs/wish-sigils.md)             | Wish Sigils each day and week, as a minimum and a maximum.                 |

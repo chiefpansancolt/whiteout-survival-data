@@ -163,7 +163,9 @@ picture for each building. A Blueprint is named `Blueprint`, as in the costs of 
 
 Every furniture item has an icon in `images/items/furniture/`, named `<id>.png`. A piece that
 several buildings use is one item: the Counter and the Table & Chair Set. Its price can differ by
-building, so the `pricePerItem` stays on the cost of the building and not on the item.
+building, so the `pricePerItem` stays on the cost of the building and not on the item. The Wish Shop
+prices and limits are in [`wishShop()`](../wish-shop/README.md), with the Development Index rewards
+that give the Wish Sigils.
 
 The Wish Sigil is the currency of the Wish Shop, which the package owner states for the furniture of
 the entertainment buildings. It is in `Others`, with the other standing currencies, because the game

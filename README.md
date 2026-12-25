@@ -130,22 +130,25 @@ notes on where the data came from. The counts below are the number of entries ea
 
 ### Events, items, and account
 
-| Factory                    | Entries | Description                                                                                | Details                                                  |
-| -------------------------- | ------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `events()`                 | 65      | Game events with scoring, rewards, and tips                                                | [README](src/modules/events/README.md)                   |
-| `eventBuff()`              | 14      | Buff sources that apply in each game mode                                                  | [README](src/modules/event-buff/README.md)               |
-| `items()`                  | 508     | Item catalog with icons and sources                                                        | [README](src/modules/items/README.md)                    |
-| `skins()`                  | 247     | Cosmetic skins                                                                             | [README](src/modules/skins/README.md)                    |
-| `serverTimeline()`         | 33      | Server age timeline of unlocks, with `serverAge()` and `serverTimelineStatus()`            | [README](src/modules/server-timeline/README.md)          |
-| `chiefOrders()`            | 9       | The Chief Orders, with the three that replace others at Fire Crystal 1                     | [README](src/modules/chief-orders/README.md)             |
-| `castleAppointments()`     | 8       | Castle positions and the buffs they give                                                   | [README](src/modules/castle-appointments/README.md)      |
-| `presidentSkills()`        | 9       | The President's skills: global perks, Receive Tribute, and the skills that act on a Chief  | [README](src/modules/president-skills/README.md)         |
-| `dailies()`                | 15      | Default daily tasks: the steps of a daily routine                                          | [README](src/modules/dailies/README.md)                  |
-| `dailyMissions()`          | 21      | The in-game Daily Missions, with the task and rewards of each, and the activeness          | [README](src/modules/daily-missions/README.md)           |
-| `collectionRewardLevels()` | 51      | The collection levels, with the medallion and the rewards of each, and the medallion buffs | [README](src/modules/collection-reward-levels/README.md) |
-| `tundraAlbum()`            | 15      | Tundra Album albums, with the puzzles, pieces, rewards, and buff of each                   | [README](src/modules/tundra-album/README.md)             |
-| `vip()`                    | 12      | VIP 1 to 12 progression                                                                    | [README](src/modules/vip/README.md)                      |
-| `vipSignInRewards()`       | 5       | VIP points of the daily sign-in by streak day, with `vipSignInPoints()`                    | [README](src/modules/vip/README.md#daily-sign-in-streak) |
+| Factory                     | Entries | Description                                                                                                | Details                                                  |
+| --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `events()`                  | 65      | Game events with scoring, rewards, and tips                                                                | [README](src/modules/events/README.md)                   |
+| `eventBuff()`               | 14      | Buff sources that apply in each game mode                                                                  | [README](src/modules/event-buff/README.md)               |
+| `items()`                   | 508     | Item catalog with icons and sources                                                                        | [README](src/modules/items/README.md)                    |
+| `wishShop()`                | 10      | Wish Shop sections: one for each entertainment building and the General Shop, with sigil prices and limits | [README](src/modules/wish-shop/README.md)                |
+| `developmentIndexRewards()` | 6       | Development Index reward tiers, with `atIndex()` to find the tier of an index                              | [README](src/modules/wish-shop/README.md)                |
+| `wishes()`                  | 16      | The 16 wishes, with the task, the unlock, and the rewards of each                                          | [README](src/modules/wish-shop/README.md)                |
+| `skins()`                   | 247     | Cosmetic skins                                                                                             | [README](src/modules/skins/README.md)                    |
+| `serverTimeline()`          | 33      | Server age timeline of unlocks, with `serverAge()` and `serverTimelineStatus()`                            | [README](src/modules/server-timeline/README.md)          |
+| `chiefOrders()`             | 9       | The Chief Orders, with the three that replace others at Fire Crystal 1                                     | [README](src/modules/chief-orders/README.md)             |
+| `castleAppointments()`      | 8       | Castle positions and the buffs they give                                                                   | [README](src/modules/castle-appointments/README.md)      |
+| `presidentSkills()`         | 9       | The President's skills: global perks, Receive Tribute, and the skills that act on a Chief                  | [README](src/modules/president-skills/README.md)         |
+| `dailies()`                 | 15      | Default daily tasks: the steps of a daily routine                                                          | [README](src/modules/dailies/README.md)                  |
+| `dailyMissions()`           | 21      | The in-game Daily Missions, with the task and rewards of each, and the activeness                          | [README](src/modules/daily-missions/README.md)           |
+| `collectionRewardLevels()`  | 51      | The collection levels, with the medallion and the rewards of each, and the medallion buffs                 | [README](src/modules/collection-reward-levels/README.md) |
+| `tundraAlbum()`             | 15      | Tundra Album albums, with the puzzles, pieces, rewards, and buff of each                                   | [README](src/modules/tundra-album/README.md)             |
+| `vip()`                     | 12      | VIP 1 to 12 progression                                                                                    | [README](src/modules/vip/README.md)                      |
+| `vipSignInRewards()`        | 5       | VIP points of the daily sign-in by streak day, with `vipSignInPoints()`                                    | [README](src/modules/vip/README.md#daily-sign-in-streak) |
 
 ## Calculators
 
@@ -171,6 +174,7 @@ calculator has its own guide.
 | `calculateBuildings()`        | Resources, time, power, and event points for building upgrades     | [Guide](src/modules/calculators/docs/buildings.md)         |
 | `calculateHeroGear()`         | Resources, power, stats, and event points for one hero gear piece  | [Guide](src/modules/calculators/docs/hero-gear.md)         |
 | `calculateHeroUpgrade()`      | Shards, skill manuals, and Widgets for one hero                    | [Guide](src/modules/calculators/docs/hero-upgrade.md)      |
+| `calculateWishSigils()`       | Wish Sigils each day and week, minimum and maximum                 | [Guide](src/modules/calculators/docs/wish-sigils.md)       |
 
 ---
 
