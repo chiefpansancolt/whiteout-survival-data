@@ -25,9 +25,9 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 560 items across 15 categories', () => {
-    expect(items().count()).toBe(560);
-    expect(items().byCategory('Hero Items').count()).toBe(127);
+  it('tracks 564 items across 15 categories', () => {
+    expect(items().count()).toBe(564);
+    expect(items().byCategory('Hero Items').count()).toBe(131);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(11);
@@ -476,5 +476,23 @@ describe('Battle Commendation Custom Chests', () => {
 
   it('has no generic Gen Hero chest any more', () => {
     expect(items().find('battle-commendation-custom-chest-gen-hero')).toBeUndefined();
+  });
+});
+
+describe('Hero XP packs', () => {
+  it('has a 1k, 5k, 10k, and 50k Hero XP item in Hero Items, each with its own icon', () => {
+    for (const [size, amount] of [
+      ['1k', '1,000'],
+      ['5k', '5,000'],
+      ['10k', '10,000'],
+      ['50k', '50,000'],
+    ]) {
+      const item = items().find(`hero-xp-${size}`)!;
+      expect(item.name).toBe(`${size} Hero XP`);
+      expect(item.category).toBe('Hero Items');
+      expect(item.description).toBe(`A pack of ${amount} Hero XP.`);
+      expect(item.img).toBe(`/images/items/hero-xp-${size}.png`);
+      expect(existsSync(join(__dirname, '../..', item.img))).toBe(true);
+    }
   });
 });
