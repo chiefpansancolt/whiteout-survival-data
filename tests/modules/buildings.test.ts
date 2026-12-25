@@ -463,7 +463,7 @@ describe('The Bakery cost', () => {
   it('matches the exact furniture list, quantities, and per-item price', () => {
     const bakery = buildings().findByName('The Bakery')!;
     expect(bakery.levels[0].cost).toEqual([
-      { name: 'Blueprint', count: 1, pricePerItem: 3000, itemId: 'furniture-blueprint' },
+      { name: 'Blueprint', count: 1, pricePerItem: 3000, itemId: 'the-bakery-blueprint' },
       { name: 'Counter', count: 1, pricePerItem: 2500, itemId: 'counter' },
       { name: 'Oven', count: 1, pricePerItem: 2000, itemId: 'oven' },
       { name: 'Dough Maker', count: 1, pricePerItem: 1500, itemId: 'dough-maker' },
@@ -541,35 +541,17 @@ describe('building cost item ids', () => {
     }
   });
 
-  it('gives the Farm, the Climbing Gym, and the Yoga Studio a Blueprint item of their own', () => {
-    for (const [building, itemId] of [
-      ['farm', 'farm-blueprint'],
-      ['climbing-gym', 'climbing-gym-blueprint'],
-      ['yoga-studio', 'yoga-studio-blueprint'],
-    ]) {
-      const blueprint = buildings()
-        .find(building)!
-        .levels[0].cost!.find((c) => c.name === 'Blueprint')!;
-      expect(blueprint.itemId).toBe(itemId);
-    }
+  it('gives every entertainment building a Blueprint item of its own', () => {
     for (const building of buildings().get()) {
-      if (['farm', 'climbing-gym', 'yoga-studio'].includes(building.id)) continue;
       const blueprint = building.levels[0].cost?.find((c) => c.name === 'Blueprint');
-      if (blueprint) expect(blueprint.itemId).toBe('furniture-blueprint');
+      if (blueprint) expect(blueprint.itemId).toBe(`${building.id}-blueprint`);
     }
   });
 
   it('uses one furniture item for the pieces that several buildings share', () => {
     const idsOf = (name: string) =>
       new Set(costs.filter((c) => c.name === name).map((c) => c.itemId));
-    expect(idsOf('Blueprint')).toEqual(
-      new Set([
-        'furniture-blueprint',
-        'farm-blueprint',
-        'climbing-gym-blueprint',
-        'yoga-studio-blueprint',
-      ]),
-    );
+    expect(idsOf('Blueprint').size).toBe(9);
     expect(idsOf('Counter')).toEqual(new Set(['counter']));
     expect(idsOf('Table & Chair Set')).toEqual(new Set(['table-and-chair-set']));
   });

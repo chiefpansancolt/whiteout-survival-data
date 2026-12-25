@@ -25,8 +25,8 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 503 items across 14 categories', () => {
-    expect(items().count()).toBe(503);
+  it('tracks 508 items across 14 categories', () => {
+    expect(items().count()).toBe(508);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
@@ -40,7 +40,7 @@ describe('Item catalog', () => {
     expect(items().byCategory('Others').count()).toBe(39);
     expect(items().byCategory('Event').count()).toBe(58);
     expect(items().byCategory('Speedups').count()).toBe(25);
-    expect(items().byCategory('Furniture').count()).toBe(45);
+    expect(items().byCategory('Furniture').count()).toBe(50);
   });
 
   it('has the Custom Resource Chests and their Secured versions in Resources', () => {
@@ -120,36 +120,13 @@ describe('Item catalog', () => {
     }
   });
 
-  it('has an icon file for the furniture and the Blueprint of the Farm, the Climbing Gym, and the Yoga Studio only', () => {
-    const withIcon = [
-      'farm-blueprint',
-      'climbing-gym-blueprint',
-      'yoga-studio-blueprint',
-      'fertile-soil',
-      'seed-pack',
-      'fertigation-unit',
-      'underfloor-heating',
-      'storage-box',
-      'indoor-training-wall',
-      'protective-mat',
-      'outdoor-climbing-wall',
-      'indoor-climbing-wall',
-      'rope-and-belay-set',
-      'yoga-mat',
-      'yoga-wall-rope',
-      'yoga-equipment',
-      'meditation-equipment',
-    ];
+  it('has an icon file for every furniture item', () => {
     const furniture = items().byCategory('Furniture').get();
-    expect(furniture.filter((i) => i.img !== '').map((i) => i.id)).toEqual(
-      furniture.filter((i) => withIcon.includes(i.id)).map((i) => i.id),
-    );
-    for (const id of withIcon) {
-      const item = items().find(id)!;
-      expect(item.img).toBe(`/images/items/furniture/${id}.png`);
+    expect(furniture).toHaveLength(50);
+    for (const item of furniture) {
+      expect(item.img).toBe(`/images/items/furniture/${item.id}.png`);
       expect(existsSync(join(__dirname, '../..', item.img))).toBe(true);
     }
-    expect(furniture.filter((i) => i.img === '')).toHaveLength(28);
   });
 
   it('resolves items tagged under both Chest and another tab to Chest', () => {
@@ -344,12 +321,13 @@ describe('items of the activity bar of the Daily Missions', () => {
     }
   });
 
-  it('has 29 items without an icon in all', () => {
+  it('has no icon only for the Gift Strength in Unity', () => {
     expect(
       items()
         .get()
-        .filter((i) => i.img === ''),
-    ).toHaveLength(29);
+        .filter((i) => i.img === '')
+        .map((i) => i.id),
+    ).toEqual(['gift-strength-in-unity']);
   });
 
   it('has a Shard item for every hero, named after the hero, with the icon of the hero', () => {
