@@ -140,9 +140,10 @@ game marks with a shield.
 An id is the resource and the size, such as `meat-10k`, with `-secured` added for the Secured
 version, such as `meat-10k-secured`.
 
-The pack icons are item images of the game, in `images/items/resources/`. The package has no loot,
-source, or content data for the Secured chests and packs, so they only have a name, an icon, and for
-the packs a description.
+The pack icons are in `images/items/resources/`. Each is the item image of the game on a tile with
+the count on top. The tile is grey for 100, green for 1k, blue for 10k and 100k, and purple for 1M.
+The package has no loot, source, or content data for the Secured chests and packs, so they only have
+a name, an icon, and for the packs a description.
 
 ### Furniture
 

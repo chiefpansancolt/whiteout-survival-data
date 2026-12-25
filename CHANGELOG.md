@@ -57,6 +57,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and the 100 Secured packs of Meat, Wood, Coal, and Iron are added.
 - `items()`: the 25 Speedup icons get new images. The 8h Construction, Research, and Learning
   Speedups and the 3h and 8h Troop Healing Speedups are added, so every type has five lengths.
+- `items()`: the icons of the Meat, Wood, Coal, and Iron packs get a colored tile with the count on
+  top.
 - `decoration()`: the icons of Conquering Sword, Dragon Pagoda, Giant Horn, Hero’s Sanctum, Icefire
   Way, Luminari Citadel, Serpent Sanctuary, Tundra Truck and War Chariot get new images with a
   different size.
