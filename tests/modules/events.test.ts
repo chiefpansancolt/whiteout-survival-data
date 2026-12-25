@@ -1848,7 +1848,7 @@ describe('scoring action item ids', () => {
       .filter((i) => i.category === 'Experts' && i.name.endsWith('Sigil'))
       .map((i) => i.id)
       .filter((id) => id !== 'common-expert-sigil');
-    expect(named).toHaveLength(10);
+    expect(named).toHaveLength(11);
     for (const action of sigilActions) expect(action.itemIds).toEqual(named);
   });
 

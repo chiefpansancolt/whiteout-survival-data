@@ -25,8 +25,8 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 531 items across 14 categories', () => {
-    expect(items().count()).toBe(531);
+  it('tracks 543 items across 15 categories', () => {
+    expect(items().count()).toBe(543);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
@@ -35,12 +35,13 @@ describe('Item catalog', () => {
     expect(items().byCategory('Resources').count()).toBe(51);
     expect(items().byCategory('Buff').count()).toBe(31);
     expect(items().byCategory('Fire Crystal').count()).toBe(4);
-    expect(items().byCategory('Experts').count()).toBe(17);
+    expect(items().byCategory('Experts').count()).toBe(18);
     expect(items().byCategory('Teleporter').count()).toBe(4);
-    expect(items().byCategory('Others').count()).toBe(39);
+    expect(items().byCategory('Others').count()).toBe(38);
     expect(items().byCategory('Event').count()).toBe(58);
     expect(items().byCategory('Speedups').count()).toBe(30);
     expect(items().byCategory('Furniture').count()).toBe(62);
+    expect(items().byCategory('Gift').count()).toBe(12);
   });
 
   it('has the Custom Resource Chests and their Secured versions in Resources', () => {
@@ -241,10 +242,8 @@ describe('expert sigils', () => {
   const sigilId = (expertId: string) =>
     expertId === 'baldur' ? 'baldurs-sigil' : `${expertId}-sigil`;
 
-  it('has a sigil item with an icon file for every expert except Justus', () => {
-    for (const expert of experts()
-      .get()
-      .filter((e) => e.id !== 'justus')) {
+  it('has a sigil item with an icon file for every expert', () => {
+    for (const expert of experts().get()) {
       const sigil = items().find(sigilId(expert.id));
       expect(sigil).toBeDefined();
       expect(sigil!.category).toBe('Experts');
@@ -253,9 +252,7 @@ describe('expert sigils', () => {
   });
 
   it('gives the sigils of the experts one description pattern and the same sources', () => {
-    for (const expert of experts()
-      .get()
-      .filter((e) => e.id !== 'justus')) {
+    for (const expert of experts().get()) {
       const sigil = items().find(sigilId(expert.id))!;
       expect(sigil.description).toBe(
         `Advances your relationship with Expert ${expert.name}. Once maxed, it can be used for Expert Research.`,
@@ -301,14 +298,13 @@ describe('items of the activity bar of the Daily Missions', () => {
     }
   });
 
-  it('has no icon only for the Gift Strength in Unity and the furniture of the newest buildings', () => {
+  it('has no icon only for the furniture of the newest buildings', () => {
     expect(
       items()
         .get()
         .filter((i) => i.img === '')
         .map((i) => i.id),
     ).toEqual([
-      'gift-strength-in-unity',
       'ski-resort-blueprint',
       'ski-suit',
       'skis',
@@ -373,11 +369,52 @@ describe('items of the activity bar of the Daily Missions', () => {
     ]);
   });
 
-  it('has the Gift Strength in Unity of Alliance Mobilization with no icon yet', () => {
+  it('has the 12 gifts in the Gift category, each with an icon file', () => {
+    const gifts = items().byCategory('Gift').get();
+    expect(gifts.map((g) => g.name)).toEqual([
+      'Epic Showdown',
+      'Gift Strength in Unity',
+      'Flowers',
+      'Cake',
+      'Luxury Coupe',
+      'Rocket',
+      'Fantasy Wheel',
+      'Polar Express',
+      'Sunken Palace',
+      'Cloud Voyager',
+      'Starlight Castle',
+      'Arena of Stars',
+    ]);
+    for (const gift of gifts) {
+      expect(gift.img).toBe(`/images/items/gifts/${gift.id}.png`);
+      expect(existsSync(join(__dirname, '../..', gift.img))).toBe(true);
+      expect(gift.sources!.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('gives the gifts that need a purchase the place and the level that unlock them', () => {
+    const purchase = items()
+      .byCategory('Gift')
+      .get()
+      .filter((g) => g.description!.includes('Requires purchase'));
+    expect(purchase.map((g) => g.id)).toEqual([
+      'gift-luxury-coupe',
+      'gift-rocket',
+      'gift-fantasy-wheel',
+      'gift-polar-express',
+      'gift-sunken-palace',
+      'gift-cloud-voyager',
+      'gift-starlight-castle',
+    ]);
+    expect(items().find('gift-starlight-castle')!.description).toContain('Frost Sphere Tier 6');
+    expect(items().find('gift-cloud-voyager')!.description).toContain('Gift Lv. 25');
+    expect(items().find('gift-rocket')!.sources).toEqual(['VIP']);
+  });
+
+  it('keeps the Gift Strength in Unity as the reward of Alliance Mobilization', () => {
     expect(items().find('gift-strength-in-unity')).toMatchObject({
       name: 'Gift Strength in Unity',
-      category: 'Others',
-      img: '',
+      category: 'Gift',
     });
   });
 

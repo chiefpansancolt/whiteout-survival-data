@@ -12,7 +12,8 @@ export type ItemCategory =
   | 'Speedups'
   | 'Others'
   | 'Event'
-  | 'Furniture';
+  | 'Furniture'
+  | 'Gift';
 
 export interface ItemRewardRate {
   reward: string;

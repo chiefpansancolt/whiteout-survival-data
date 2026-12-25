@@ -1956,6 +1956,14 @@
     "sources": ["Tundra & Frontier Treks", "Packs", "Exchange Common Sigils"]
   },
   {
+    "id": "justus-sigil",
+    "name": "Justus Sigil",
+    "img": "/images/items/justus-sigil.png",
+    "category": "Experts",
+    "description": "Advances your relationship with Expert Justus. Once maxed, it can be used for Expert Research.",
+    "sources": ["Tundra & Frontier Treks", "Packs", "Exchange Common Sigils"]
+  },
+  {
     "id": "kathy-sigil",
     "name": "Kathy Sigil",
     "img": "/images/items/kathy-sigil.png",
@@ -2493,11 +2501,106 @@
     ]
   },
   {
+    "id": "gift-epic-showdown",
+    "name": "Epic Showdown",
+    "img": "/images/items/gifts/gift-epic-showdown.png",
+    "category": "Gift",
+    "description": "A gift obtained from the Arena.",
+    "sources": ["Arena"]
+  },
+  {
     "id": "gift-strength-in-unity",
     "name": "Gift Strength in Unity",
-    "img": "",
-    "category": "Others",
-    "sources": []
+    "img": "/images/items/gifts/gift-strength-in-unity.png",
+    "category": "Gift",
+    "description": "A gift obtained from Special Events, King of Icefield, Alliance Showdown, Alliance Mobilization, and State of Power.",
+    "sources": [
+      "Special Events",
+      "King of Icefield",
+      "Alliance Showdown",
+      "Alliance Mobilization",
+      "State of Power"
+    ]
+  },
+  {
+    "id": "gift-flowers",
+    "name": "Flowers",
+    "img": "/images/items/gifts/gift-flowers.png",
+    "category": "Gift",
+    "description": "A gift obtained from Daily Missions.",
+    "sources": ["Daily Missions"]
+  },
+  {
+    "id": "gift-cake",
+    "name": "Cake",
+    "img": "/images/items/gifts/gift-cake.png",
+    "category": "Gift",
+    "description": "A gift obtained from Special Events.",
+    "sources": ["Special Events"]
+  },
+  {
+    "id": "gift-luxury-coupe",
+    "name": "Luxury Coupe",
+    "img": "/images/items/gifts/gift-luxury-coupe.png",
+    "category": "Gift",
+    "description": "A gift obtained from VIP. Unlocks at VIP level 9. Requires purchase.",
+    "sources": ["VIP"]
+  },
+  {
+    "id": "gift-rocket",
+    "name": "Rocket",
+    "img": "/images/items/gifts/gift-rocket.png",
+    "category": "Gift",
+    "description": "A gift obtained from VIP. Unlocks at VIP level 9. Requires purchase.",
+    "sources": ["VIP"]
+  },
+  {
+    "id": "gift-fantasy-wheel",
+    "name": "Fantasy Wheel",
+    "img": "/images/items/gifts/gift-fantasy-wheel.png",
+    "category": "Gift",
+    "description": "A gift obtained from Gift Level Perks. Unlocks at Gift Lv. 15. Requires purchase.",
+    "sources": ["Gift Level Perks"]
+  },
+  {
+    "id": "gift-polar-express",
+    "name": "Polar Express",
+    "img": "/images/items/gifts/gift-polar-express.png",
+    "category": "Gift",
+    "description": "A gift obtained from Prestige Merit. Unlocks at Frost Sphere Tier 1. Requires purchase.",
+    "sources": ["Prestige Merit"]
+  },
+  {
+    "id": "gift-sunken-palace",
+    "name": "Sunken Palace",
+    "img": "/images/items/gifts/gift-sunken-palace.png",
+    "category": "Gift",
+    "description": "A gift obtained from Gift Level Perks. Unlocks at Gift Lv. 20. Requires purchase.",
+    "sources": ["Gift Level Perks"]
+  },
+  {
+    "id": "gift-cloud-voyager",
+    "name": "Cloud Voyager",
+    "img": "/images/items/gifts/gift-cloud-voyager.png",
+    "category": "Gift",
+    "description": "A gift obtained from Gift Level Perks. Unlocks at Gift Lv. 25. Requires purchase.",
+    "sources": ["Gift Level Perks"]
+  },
+  {
+    "id": "gift-starlight-castle",
+    "name": "Starlight Castle",
+    "img": "/images/items/gifts/gift-starlight-castle.png",
+    "category": "Gift",
+    "description": "A gift obtained from Prestige Merit. Unlocks at Frost Sphere Tier 6. Requires purchase.",
+    "sources": ["Prestige Merit"]
+  },
+  {
+    "id": "gift-arena-of-stars",
+    "name": "Arena of Stars",
+    "img": "/images/items/gifts/gift-arena-of-stars.png",
+    "category": "Gift",
+    "description": "A gift obtained from the Arena of Glory as a season reward for 1st to 3rd place.",
+    "sources": ["Arena of Glory"]
   },
   {
     "id": "harbor-of-hope-blueprint",
