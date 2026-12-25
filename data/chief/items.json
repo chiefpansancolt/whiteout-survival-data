@@ -3334,9 +3334,128 @@
     "sources": ["Frostdragon Tyrant"]
   },
   {
-    "id": "battle-commendation-custom-chest-gen-hero",
-    "name": "Battle Commendation Custom Chest - Gen Hero",
-    "img": "/images/items/battle-commendation-custom-chest-gen-hero.png",
+    "id": "battle-commendation-custom-chest-gen-2",
+    "name": "Battle Commendation Custom Chest - Gen 2 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-2.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-3",
+    "name": "Battle Commendation Custom Chest - Gen 3 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-3.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-4",
+    "name": "Battle Commendation Custom Chest - Gen 4 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-4.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-5",
+    "name": "Battle Commendation Custom Chest - Gen 5 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-5.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-6",
+    "name": "Battle Commendation Custom Chest - Gen 6 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-6.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-7",
+    "name": "Battle Commendation Custom Chest - Gen 7 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-7.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-8",
+    "name": "Battle Commendation Custom Chest - Gen 8 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-8.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-9",
+    "name": "Battle Commendation Custom Chest - Gen 9 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-9.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-10",
+    "name": "Battle Commendation Custom Chest - Gen 10 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-10.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-11",
+    "name": "Battle Commendation Custom Chest - Gen 11 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-11.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-12",
+    "name": "Battle Commendation Custom Chest - Gen 12 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-12.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-13",
+    "name": "Battle Commendation Custom Chest - Gen 13 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-13.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-14",
+    "name": "Battle Commendation Custom Chest - Gen 14 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-14.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-15",
+    "name": "Battle Commendation Custom Chest - Gen 15 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-15.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-16",
+    "name": "Battle Commendation Custom Chest - Gen 16 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-16.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-17",
+    "name": "Battle Commendation Custom Chest - Gen 17 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-17.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-18",
+    "name": "Battle Commendation Custom Chest - Gen 18 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-18.png",
+    "category": "Chest",
+    "sources": ["State of Power"]
+  },
+  {
+    "id": "battle-commendation-custom-chest-gen-19",
+    "name": "Battle Commendation Custom Chest - Gen 19 Hero",
+    "img": "/images/items/battle-commendation-custom-chest-gen-19.png",
     "category": "Chest",
     "sources": ["State of Power"]
   },

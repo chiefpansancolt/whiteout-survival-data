@@ -16,6 +16,11 @@ import { testQueryBaseContract } from '../helpers';
 
 testQueryBaseContract('events', () => events());
 
+const GEN_HERO_CHEST_IDS = Array.from(
+  { length: 18 },
+  (_, i) => `battle-commendation-custom-chest-gen-${i + 2}`,
+);
+
 describe('EventsQuery', () => {
   it('accepts an explicit source array', () => {
     const subset = events().get().slice(0, 1);
@@ -217,7 +222,7 @@ describe('Events data', () => {
           ]),
         ]),
       ])
-      .map((reward) => reward.itemId)
+      .flatMap((reward) => [reward.itemId, ...(reward.itemIds ?? [])])
       .filter((id): id is string => id !== undefined);
     expect(itemIds.length).toBeGreaterThan(0);
     itemIds.forEach((id) => expect(items().find(id)).toBeDefined());
@@ -905,7 +910,7 @@ describe('Events data', () => {
       { name: 'Lv.1 Conquering Sword', decorationId: 'conquering-sword', amount: 1 },
       {
         name: 'Battle Commendation Custom Chest - Gen Hero',
-        itemId: 'battle-commendation-custom-chest-gen-hero',
+        itemIds: GEN_HERO_CHEST_IDS,
         amount: 100,
       },
     ]);

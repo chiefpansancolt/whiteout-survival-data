@@ -15,6 +15,7 @@ export interface GameEventPhase {
 export interface GameEventReward {
   name: string;
   itemId?: string;
+  itemIds?: string[];
   decorationId?: string;
   skinId?: string;
   amount?: number;

@@ -19,19 +19,19 @@ describe('ItemQuery', () => {
 
   it('byCategory() filters to the given category', () => {
     const chests = items().byCategory('Chest');
-    expect(chests.count()).toBe(84);
+    expect(chests.count()).toBe(101);
     expect(chests.get().every((i) => i.category === 'Chest')).toBe(true);
   });
 });
 
 describe('Item catalog', () => {
-  it('tracks 543 items across 15 categories', () => {
-    expect(items().count()).toBe(543);
+  it('tracks 560 items across 15 categories', () => {
+    expect(items().count()).toBe(560);
     expect(items().byCategory('Hero Items').count()).toBe(127);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
     expect(items().byCategory('Hero Gear Material').count()).toBe(10);
-    expect(items().byCategory('Chest').count()).toBe(84);
+    expect(items().byCategory('Chest').count()).toBe(101);
     expect(items().byCategory('Resources').count()).toBe(51);
     expect(items().byCategory('Buff').count()).toBe(31);
     expect(items().byCategory('Fire Crystal').count()).toBe(4);
@@ -453,5 +453,28 @@ describe('Custom Resource Chest icons', () => {
         expect(existsSync(join(__dirname, '../..', item.img))).toBe(true);
       }
     }
+  });
+});
+
+describe('Battle Commendation Custom Chests', () => {
+  const chests = items()
+    .get()
+    .filter((i) => i.id.startsWith('battle-commendation-custom-chest'));
+
+  it('has one chest for each generation from 2 to 19, with its own icon', () => {
+    expect(chests.map((c) => c.id)).toEqual(
+      Array.from({ length: 18 }, (_, n) => `battle-commendation-custom-chest-gen-${n + 2}`),
+    );
+    for (const [n, chest] of chests.entries()) {
+      expect(chest.name).toBe(`Battle Commendation Custom Chest - Gen ${n + 2} Hero`);
+      expect(chest.category).toBe('Chest');
+      expect(chest.sources).toEqual(['State of Power']);
+      expect(chest.img).toBe(`/images/items/${chest.id}.png`);
+      expect(existsSync(join(__dirname, '../..', chest.img))).toBe(true);
+    }
+  });
+
+  it('has no generic Gen Hero chest any more', () => {
+    expect(items().find('battle-commendation-custom-chest-gen-hero')).toBeUndefined();
   });
 });

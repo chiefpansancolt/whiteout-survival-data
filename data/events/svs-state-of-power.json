@@ -2057,7 +2057,26 @@
             },
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 100
             },
             {
@@ -2087,7 +2106,26 @@
             },
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 60
             },
             {
@@ -2117,7 +2155,26 @@
             },
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 45
             },
             {
@@ -2147,7 +2204,26 @@
             },
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 36
             },
             {
@@ -2177,7 +2253,26 @@
             },
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 18
             },
             {
@@ -2202,7 +2297,26 @@
           "rewards": [
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 9
             },
             {
@@ -2227,7 +2341,26 @@
           "rewards": [
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 4
             },
             {
@@ -2252,7 +2385,26 @@
           "rewards": [
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 2
             },
             {
@@ -2277,7 +2429,26 @@
           "rewards": [
             {
               "name": "Battle Commendation Custom Chest - Gen Hero",
-              "itemId": "battle-commendation-custom-chest-gen-hero",
+              "itemIds": [
+                "battle-commendation-custom-chest-gen-2",
+                "battle-commendation-custom-chest-gen-3",
+                "battle-commendation-custom-chest-gen-4",
+                "battle-commendation-custom-chest-gen-5",
+                "battle-commendation-custom-chest-gen-6",
+                "battle-commendation-custom-chest-gen-7",
+                "battle-commendation-custom-chest-gen-8",
+                "battle-commendation-custom-chest-gen-9",
+                "battle-commendation-custom-chest-gen-10",
+                "battle-commendation-custom-chest-gen-11",
+                "battle-commendation-custom-chest-gen-12",
+                "battle-commendation-custom-chest-gen-13",
+                "battle-commendation-custom-chest-gen-14",
+                "battle-commendation-custom-chest-gen-15",
+                "battle-commendation-custom-chest-gen-16",
+                "battle-commendation-custom-chest-gen-17",
+                "battle-commendation-custom-chest-gen-18",
+                "battle-commendation-custom-chest-gen-19"
+              ],
               "amount": 1
             },
             {
