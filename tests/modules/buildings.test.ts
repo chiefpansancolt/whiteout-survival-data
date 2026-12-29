@@ -17,7 +17,7 @@ describe('BuildingQuery', () => {
   it('filters by category', () => {
     expect(buildings().byCategory('Military').count()).toBe(11);
     expect(buildings().byCategory('Inner City').count()).toBe(7);
-    expect(buildings().byCategory('Entertainment').count()).toBe(12);
+    expect(buildings().byCategory('Entertainment').count()).toBe(14);
   });
 
   it('assigns every building the expected category', () => {
@@ -536,7 +536,7 @@ describe('building cost item ids', () => {
 
   it('gives every entertainment building cost the id of a furniture item with its name', () => {
     const furniture = costs.filter((c) => !(c.name in ITEM_IDS));
-    expect(furniture).toHaveLength(65);
+    expect(furniture).toHaveLength(75);
     for (const cost of furniture) {
       const item = items().find(cost.itemId!)!;
       expect(item.category).toBe('Furniture');
@@ -554,7 +554,7 @@ describe('building cost item ids', () => {
   it('uses one furniture item for the pieces that several buildings share', () => {
     const idsOf = (name: string) =>
       new Set(costs.filter((c) => c.name === name).map((c) => c.itemId));
-    expect(idsOf('Blueprint').size).toBe(11);
+    expect(idsOf('Blueprint').size).toBe(13);
     expect(idsOf('Counter')).toEqual(new Set(['counter']));
     expect(idsOf('Table & Chair Set')).toEqual(new Set(['table-and-chair-set']));
   });
@@ -621,5 +621,57 @@ describe('Ski Resort, Parking Lot, and Gaming Parlor', () => {
       { name: 'Parlor Lounges', count: 1, pricePerItem: 3000, itemId: 'parlor-lounges' },
     ]);
     expect(totalSigils('gaming-parlor')).toBe(20000);
+  });
+});
+
+describe('Bunjee Tower', () => {
+  const level = buildings().find('bunjee-tower')!.levels[0];
+
+  it('needs Furnace FC 7 and gives the same power, index, and capacity as the others', () => {
+    expect(buildings().find('bunjee-tower')!.category).toBe('Entertainment');
+    expect(level).toMatchObject({
+      prerequisites: [{ building: 'Furnace', level: 'FC 7' }],
+      buildTimeSeconds: 0,
+      power: 30000,
+      developmentIndex: 100000,
+      troopDeploymentCapacity: 100,
+    });
+  });
+
+  it('costs 20,000 Wish Sigils for the pieces of the Bunjee Tower', () => {
+    expect(level.cost).toEqual([
+      { name: 'Blueprint', count: 1, pricePerItem: 5000, itemId: 'bunjee-tower-blueprint' },
+      { name: 'Rebound Line', count: 1, pricePerItem: 4000, itemId: 'rebound-line' },
+      { name: 'Safety Straps', count: 1, pricePerItem: 3000, itemId: 'safety-straps' },
+      { name: 'Catching Berth', count: 1, pricePerItem: 4000, itemId: 'catching-berth' },
+      { name: 'Pulley Block', count: 1, pricePerItem: 4000, itemId: 'pulley-block' },
+    ]);
+    expect(level.cost.reduce((sum, c) => sum + c.count * c.pricePerItem!, 0)).toBe(20000);
+  });
+});
+
+describe('Swimming Pool', () => {
+  const level = buildings().find('swimming-pool')!.levels[0];
+
+  it('needs Furnace FC 7 and gives the same power, index, and capacity as the others', () => {
+    expect(buildings().find('swimming-pool')!.category).toBe('Entertainment');
+    expect(level).toMatchObject({
+      prerequisites: [{ building: 'Furnace', level: 'FC 7' }],
+      buildTimeSeconds: 0,
+      power: 30000,
+      developmentIndex: 100000,
+      troopDeploymentCapacity: 100,
+    });
+  });
+
+  it('costs 20,000 Wish Sigils for the pieces of the Swimming Pool', () => {
+    expect(level.cost).toEqual([
+      { name: 'Blueprint', count: 1, pricePerItem: 2000, itemId: 'swimming-pool-blueprint' },
+      { name: 'Boiler', count: 1, pricePerItem: 5000, itemId: 'boiler' },
+      { name: 'Diving Platform', count: 3, pricePerItem: 3000, itemId: 'diving-platform' },
+      { name: 'Lounge Chair', count: 2, pricePerItem: 1000, itemId: 'lounge-chair' },
+      { name: 'Lifeboy', count: 1, pricePerItem: 2000, itemId: 'lifeboy' },
+    ]);
+    expect(level.cost.reduce((sum, c) => sum + c.count * c.pricePerItem!, 0)).toBe(20000);
   });
 });

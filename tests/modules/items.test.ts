@@ -25,8 +25,8 @@ describe('ItemQuery', () => {
 });
 
 describe('Item catalog', () => {
-  it('tracks 570 items across 15 categories', () => {
-    expect(items().count()).toBe(570);
+  it('tracks 580 items across 15 categories', () => {
+    expect(items().count()).toBe(580);
     expect(items().byCategory('Hero Items').count()).toBe(137);
     expect(items().byCategory('Pet').count()).toBe(7);
     expect(items().byCategory('Chief Material').count()).toBe(7);
@@ -40,7 +40,7 @@ describe('Item catalog', () => {
     expect(items().byCategory('Others').count()).toBe(38);
     expect(items().byCategory('Event').count()).toBe(58);
     expect(items().byCategory('Speedups').count()).toBe(30);
-    expect(items().byCategory('Furniture').count()).toBe(62);
+    expect(items().byCategory('Furniture').count()).toBe(72);
     expect(items().byCategory('Gift').count()).toBe(12);
   });
 
@@ -317,6 +317,16 @@ describe('items of the activity bar of the Daily Missions', () => {
       'dart-pavilion',
       'glided-grabber',
       'parlor-lounges',
+      'bunjee-tower-blueprint',
+      'rebound-line',
+      'safety-straps',
+      'catching-berth',
+      'pulley-block',
+      'swimming-pool-blueprint',
+      'boiler',
+      'diving-platform',
+      'lounge-chair',
+      'lifeboy',
     ]);
   });
 

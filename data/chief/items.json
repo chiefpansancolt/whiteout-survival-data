@@ -5282,5 +5282,85 @@
     "category": "Furniture",
     "description": "A furniture piece for Gaming Parlor. Bought with Wish Sigils.",
     "sources": ["Wish Shop"]
+  },
+  {
+    "id": "bunjee-tower-blueprint",
+    "name": "Blueprint",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Blueprint of the Bunjee Tower. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "rebound-line",
+    "name": "Rebound Line",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Bunjee Tower. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "safety-straps",
+    "name": "Safety Straps",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Bunjee Tower. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "catching-berth",
+    "name": "Catching Berth",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Bunjee Tower. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "pulley-block",
+    "name": "Pulley Block",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Bunjee Tower. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "swimming-pool-blueprint",
+    "name": "Blueprint",
+    "img": "",
+    "category": "Furniture",
+    "description": "The Blueprint of the Swimming Pool. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "boiler",
+    "name": "Boiler",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Swimming Pool. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "diving-platform",
+    "name": "Diving Platform",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Swimming Pool. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "lounge-chair",
+    "name": "Lounge Chair",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Swimming Pool. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
+  },
+  {
+    "id": "lifeboy",
+    "name": "Lifeboy",
+    "img": "",
+    "category": "Furniture",
+    "description": "A furniture piece for Swimming Pool. Bought with Wish Sigils.",
+    "sources": ["Wish Shop"]
   }
 ]

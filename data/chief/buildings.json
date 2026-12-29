@@ -36606,5 +36606,117 @@
         "troopDeploymentCapacity": 100
       }
     ]
+  },
+  {
+    "id": "bunjee-tower",
+    "name": "Bunjee Tower",
+    "category": "Entertainment",
+    "maxLevelLabel": "1",
+    "levels": [
+      {
+        "id": "bunjee-tower-1",
+        "label": "1",
+        "order": 1,
+        "tier": "standard",
+        "prerequisites": [
+          {
+            "building": "Furnace",
+            "level": "FC 7"
+          }
+        ],
+        "cost": [
+          {
+            "name": "Blueprint",
+            "count": 1,
+            "pricePerItem": 5000,
+            "itemId": "bunjee-tower-blueprint"
+          },
+          {
+            "name": "Rebound Line",
+            "count": 1,
+            "pricePerItem": 4000,
+            "itemId": "rebound-line"
+          },
+          {
+            "name": "Safety Straps",
+            "count": 1,
+            "pricePerItem": 3000,
+            "itemId": "safety-straps"
+          },
+          {
+            "name": "Catching Berth",
+            "count": 1,
+            "pricePerItem": 4000,
+            "itemId": "catching-berth"
+          },
+          {
+            "name": "Pulley Block",
+            "count": 1,
+            "pricePerItem": 4000,
+            "itemId": "pulley-block"
+          }
+        ],
+        "buildTimeSeconds": 0,
+        "power": 30000,
+        "developmentIndex": 100000,
+        "troopDeploymentCapacity": 100
+      }
+    ]
+  },
+  {
+    "id": "swimming-pool",
+    "name": "Swimming Pool",
+    "category": "Entertainment",
+    "maxLevelLabel": "1",
+    "levels": [
+      {
+        "id": "swimming-pool-1",
+        "label": "1",
+        "order": 1,
+        "tier": "standard",
+        "prerequisites": [
+          {
+            "building": "Furnace",
+            "level": "FC 7"
+          }
+        ],
+        "cost": [
+          {
+            "name": "Blueprint",
+            "count": 1,
+            "pricePerItem": 2000,
+            "itemId": "swimming-pool-blueprint"
+          },
+          {
+            "name": "Boiler",
+            "count": 1,
+            "pricePerItem": 5000,
+            "itemId": "boiler"
+          },
+          {
+            "name": "Diving Platform",
+            "count": 3,
+            "pricePerItem": 3000,
+            "itemId": "diving-platform"
+          },
+          {
+            "name": "Lounge Chair",
+            "count": 2,
+            "pricePerItem": 1000,
+            "itemId": "lounge-chair"
+          },
+          {
+            "name": "Lifeboy",
+            "count": 1,
+            "pricePerItem": 2000,
+            "itemId": "lifeboy"
+          }
+        ],
+        "buildTimeSeconds": 0,
+        "power": 30000,
+        "developmentIndex": 100000,
+        "troopDeploymentCapacity": 100
+      }
+    ]
   }
 ]

@@ -421,6 +421,72 @@
     ]
   },
   {
+    "id": "bunjee-tower",
+    "name": "Bunjee Tower",
+    "buildingId": "bunjee-tower",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "bunjee-tower-blueprint",
+        "sigilCost": 5000,
+        "limit": 1
+      },
+      {
+        "itemId": "rebound-line",
+        "sigilCost": 4000,
+        "limit": 1
+      },
+      {
+        "itemId": "safety-straps",
+        "sigilCost": 3000,
+        "limit": 1
+      },
+      {
+        "itemId": "catching-berth",
+        "sigilCost": 4000,
+        "limit": 1
+      },
+      {
+        "itemId": "pulley-block",
+        "sigilCost": 4000,
+        "limit": 1
+      }
+    ]
+  },
+  {
+    "id": "swimming-pool",
+    "name": "Swimming Pool",
+    "buildingId": "swimming-pool",
+    "refresh": "never",
+    "entries": [
+      {
+        "itemId": "swimming-pool-blueprint",
+        "sigilCost": 2000,
+        "limit": 1
+      },
+      {
+        "itemId": "boiler",
+        "sigilCost": 5000,
+        "limit": 1
+      },
+      {
+        "itemId": "diving-platform",
+        "sigilCost": 3000,
+        "limit": 3
+      },
+      {
+        "itemId": "lounge-chair",
+        "sigilCost": 1000,
+        "limit": 2
+      },
+      {
+        "itemId": "lifeboy",
+        "sigilCost": 2000,
+        "limit": 1
+      }
+    ]
+  },
+  {
     "id": "general",
     "name": "General Shop",
     "refresh": "weekly",

@@ -22,9 +22,9 @@ describe('WishShopQuery', () => {
     expect(new WishShopQuery().count()).toBeGreaterThan(0);
   });
 
-  it('has a section for each of the twelve entertainment buildings and a general shop', () => {
-    expect(wishShop().count()).toBe(13);
-    expect(wishShop().buildings().count()).toBe(12);
+  it('has a section for each of the fourteen entertainment buildings and a general shop', () => {
+    expect(wishShop().count()).toBe(15);
+    expect(wishShop().buildings().count()).toBe(14);
     expect(
       wishShop()
         .buildings()
@@ -43,6 +43,8 @@ describe('WishShopQuery', () => {
       'ski-resort',
       'parking-lot',
       'gaming-parlor',
+      'bunjee-tower',
+      'swimming-pool',
     ]);
     expect(
       wishShop()

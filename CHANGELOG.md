@@ -7,6 +7,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+#### Game data
+
+- `buildings()`: the Bunjee Tower and Swimming Pool entertainment buildings, with their furniture in
+  `items()` and a section for each in `wishShop()`.
+
 ### Changed
 
 #### Game data
