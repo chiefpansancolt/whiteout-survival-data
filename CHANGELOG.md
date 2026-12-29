@@ -7,6 +7,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+#### Game data
+
+- `events()`: State of Power pays points for the Chief Charm and Chief Gear materials used, not for
+  the score. Each material has its own scoring row, and scoring rows can have a `quantity`.
+- `chiefCharmConverter()`: each exchange has a `weeklyLimit`.
+
+#### Calculators
+
+- `calculateChiefCharm()` and `calculateChiefGear()`: the SvS points come from the materials used.
+
 ## [0.13.0] - 2026-12-24
 
 ### Added

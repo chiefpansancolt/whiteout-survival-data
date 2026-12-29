@@ -60,10 +60,10 @@ describe('calculateChiefGear', () => {
     expect(amountOf(result.materials, 'lunar-amber')).toBeGreaterThan(0);
   });
 
-  it('turns the score into event points with the points of each event', () => {
+  it('pays SvS points for each material used and the other events for each score', () => {
     const result = calculateChiefGear([{ from: 'common-star-0', to: 'rare-star-0' }]);
     expect(result.eventPoints).toEqual({
-      svs: 4875 * 36,
+      svs: 10800 * 2.88 + 110 * 288,
       allianceShowdown: 4875 * 22,
       kingOfIcefield: 4875 * 36,
       hallOfChief: 4875 * 500,
@@ -93,16 +93,27 @@ describe('calculateChiefGear', () => {
   });
 
   it('reads one points value for each event from the gear scoring rows of the event', () => {
-    ['svs-state-of-power', 'alliance-showdown', 'king-of-icefield', 'hall-of-chief'].forEach(
-      (id) => {
-        const points = events()
-          .find(id)!
-          .days!.flatMap((d) => d.scoring)
-          .filter((s) => /Chief Gear/.test(s.action))
-          .map((s) => s.points);
-        expect(points.length).toBeGreaterThan(0);
-        expect(new Set(points).size).toBe(1);
-      },
-    );
+    ['alliance-showdown', 'king-of-icefield', 'hall-of-chief'].forEach((id) => {
+      const points = events()
+        .find(id)!
+        .days!.flatMap((d) => d.scoring)
+        .filter((s) => /Chief Gear/.test(s.action))
+        .map((s) => s.points);
+      expect(points.length).toBeGreaterThan(0);
+      expect(new Set(points).size).toBe(1);
+    });
+  });
+
+  it('pays SvS points for a full upgrade from the materials of the whole table', () => {
+    const result = calculateChiefGear([{ from: null, to: 'legendary-t6-star-3-stage-0' }]);
+    expect(result.eventPoints.svs).toBe(4310500 * 2.88 + 45330 * 288 + 8040 * 1440 + 1000 * 14400);
+  });
+
+  it('pays 144 SvS points for each 50 Hardened Alloy', () => {
+    const row = events()
+      .find('svs-state-of-power')!
+      .days!.flatMap((d) => d.scoring)
+      .find((s) => s.itemId === 'hardened-alloy')!;
+    expect(row).toMatchObject({ points: 144, quantity: 50 });
   });
 });

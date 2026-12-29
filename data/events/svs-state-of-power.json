@@ -52,8 +52,19 @@
       "name": "City Construction",
       "scoring": [
         {
-          "action": "Raise Chief Charm max score by 1",
-          "points": 70
+          "action": "Use 1 Charm Guide",
+          "points": 2800,
+          "itemId": "charm-guide"
+        },
+        {
+          "action": "Use 1 Charm Design",
+          "points": 2800,
+          "itemId": "charm-design"
+        },
+        {
+          "action": "Use 1 Charm Secrets",
+          "points": 90000,
+          "itemId": "charm-secrets"
         },
         {
           "action": "Use 1 Refined Fire Crystal to upgrade buildings",
@@ -560,8 +571,19 @@
           "itemId": "common-wild-mark"
         },
         {
-          "action": "Raise Chief Charm max score by 1",
-          "points": 70
+          "action": "Use 1 Charm Guide",
+          "points": 2800,
+          "itemId": "charm-guide"
+        },
+        {
+          "action": "Use 1 Charm Design",
+          "points": 2800,
+          "itemId": "charm-design"
+        },
+        {
+          "action": "Use 1 Charm Secrets",
+          "points": 90000,
+          "itemId": "charm-secrets"
         },
         {
           "action": "Play Lucky Wheel 1 times",
@@ -786,8 +808,19 @@
       "name": "Hero Development",
       "scoring": [
         {
-          "action": "Raise Chief Charm max score by 1",
-          "points": 70
+          "action": "Use 1 Charm Guide",
+          "points": 2800,
+          "itemId": "charm-guide"
+        },
+        {
+          "action": "Use 1 Charm Design",
+          "points": 2800,
+          "itemId": "charm-design"
+        },
+        {
+          "action": "Use 1 Charm Secrets",
+          "points": 90000,
+          "itemId": "charm-secrets"
         },
         {
           "action": "Use 1 Hero Gear Essence Stone",
@@ -1028,8 +1061,25 @@
           "itemId": "mithril"
         },
         {
-          "action": "Raise max Chief Gear score by 1 (excluding Charm)",
-          "points": 36
+          "action": "Use 1 Lunar Amber",
+          "points": 14400,
+          "itemId": "lunar-amber"
+        },
+        {
+          "action": "Use 1 Design Plans",
+          "points": 1440,
+          "itemId": "design-plans"
+        },
+        {
+          "action": "Use 1 Polishing Solution",
+          "points": 288,
+          "itemId": "polishing-solution"
+        },
+        {
+          "action": "Use 50 Hardened Alloy",
+          "points": 144,
+          "itemId": "hardened-alloy",
+          "quantity": 50
         },
         {
           "action": "Use 1 Hero Gear Essence Stone",

@@ -866,7 +866,7 @@ describe('Events data', () => {
   it('lists SVS scoring and milestones for each preparation day and the battle phase', () => {
     const days = events().find('svs-state-of-power')!.days!;
     expect(days.map((d) => d.day)).toEqual(['1', '2', '3', '4', '5', 'Battle']);
-    expect(days.map((d) => d.scoring.length)).toEqual([8, 17, 16, 16, 14, 23]);
+    expect(days.map((d) => d.scoring.length)).toEqual([10, 17, 18, 18, 17, 23]);
     expect(days[3].scoring.find((a) => a.action === 'Use 1 Mithril')!.points).toBe(144000);
     expect(days.map((d) => d.milestones!.map((m) => m.scoreTotal))).toEqual([
       [30000, 100000, 200000],
@@ -1799,7 +1799,7 @@ describe('scoring action item ids', () => {
 
   it('resolves every item id through items()', () => {
     const linked = actions.filter((a) => a.itemId !== undefined);
-    expect(linked).toHaveLength(134);
+    expect(linked).toHaveLength(147);
     for (const action of linked) expect(items().find(action.itemId!)).toBeDefined();
   });
 

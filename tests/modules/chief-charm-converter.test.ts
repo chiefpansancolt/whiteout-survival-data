@@ -40,12 +40,12 @@ describe('Chief Charm converter', () => {
     });
   });
 
-  it('has no weekly limit, unlike the Chief Gear converter', () => {
-    expect(
-      chiefCharmConverter()
-        .get()
-        .every((c) => c.weeklyLimit === undefined),
-    ).toBe(true);
+  it('limits each exchange to 500 a week, or 50 a week for Charm Secrets', () => {
+    chiefCharmConverter()
+      .get()
+      .forEach((c) => {
+        expect(c.weeklyLimit).toBe(c.toItemId === 'charm-secrets' ? 50 : 500);
+      });
   });
 
   it('matches the exact rates for each conversion', () => {

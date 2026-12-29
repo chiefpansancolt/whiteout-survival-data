@@ -67,10 +67,10 @@ describe('calculateSvs', () => {
 
   it('rounds the bonus of a day to a whole number', () => {
     const result = calculateSvs(
-      { '1': { 'Raise Chief Charm max score by 1': 1 } },
+      { '1': { 'Use 1 Fire Crystal Shard for Research': 1 } },
       { valeriaLevel: 1 },
     );
-    expect(result.days[0]).toMatchObject({ base: 70, bonus: 1, total: 71 });
+    expect(result.days[0]).toMatchObject({ base: 1000, bonus: 20, total: 1020 });
   });
 
   it.each([0, 11, 1.5, Number.NaN])('rejects the Valeria level %s', (level) => {

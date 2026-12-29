@@ -5,7 +5,8 @@
     "fromItemId": "charm-guide",
     "fromQuantity": 2,
     "toItemId": "charm-design",
-    "toQuantity": 1
+    "toQuantity": 1,
+    "weeklyLimit": 500
   },
   {
     "id": "charm-design-to-charm-guide",
@@ -13,7 +14,8 @@
     "fromItemId": "charm-design",
     "fromQuantity": 2,
     "toItemId": "charm-guide",
-    "toQuantity": 1
+    "toQuantity": 1,
+    "weeklyLimit": 500
   },
   {
     "id": "charm-guide-to-charm-secrets",
@@ -21,7 +23,8 @@
     "fromItemId": "charm-guide",
     "fromQuantity": 40,
     "toItemId": "charm-secrets",
-    "toQuantity": 1
+    "toQuantity": 1,
+    "weeklyLimit": 50
   },
   {
     "id": "charm-design-to-charm-secrets",
@@ -29,6 +32,7 @@
     "fromItemId": "charm-design",
     "fromQuantity": 40,
     "toItemId": "charm-secrets",
-    "toQuantity": 1
+    "toQuantity": 1,
+    "weeklyLimit": 50
   }
 ]

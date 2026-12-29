@@ -61,10 +61,10 @@ describe('calculateChiefCharm', () => {
     });
   });
 
-  it('turns the score into event points with the points of each event', () => {
+  it('pays SvS points for each material used and the other events for each score', () => {
     const result = calculateChiefCharm([{ from: null, to: 'level-3' }]);
     expect(result.eventPoints).toEqual({
-      svs: 5000 * 70,
+      svs: 105 * 2800 + 60 * 2800,
       allianceShowdown: 5000 * 45,
       kingOfIcefield: 5000 * 70,
       hallOfChief: 5000 * 1000,
@@ -91,16 +91,31 @@ describe('calculateChiefCharm', () => {
   });
 
   it('reads one points value for each event from the charm scoring rows of the event', () => {
-    ['svs-state-of-power', 'alliance-showdown', 'king-of-icefield', 'hall-of-chief'].forEach(
-      (id) => {
-        const points = events()
-          .find(id)!
-          .days!.flatMap((d) => d.scoring)
-          .filter((s) => /Chief Charm/.test(s.action))
-          .map((s) => s.points);
-        expect(points.length).toBeGreaterThan(0);
-        expect(new Set(points).size).toBe(1);
-      },
-    );
+    ['alliance-showdown', 'king-of-icefield', 'hall-of-chief'].forEach((id) => {
+      const points = events()
+        .find(id)!
+        .days!.flatMap((d) => d.scoring)
+        .filter((s) => /Chief Charm/.test(s.action))
+        .map((s) => s.points);
+      expect(points.length).toBeGreaterThan(0);
+      expect(new Set(points).size).toBe(1);
+    });
+  });
+
+  it('pays SvS points for a full upgrade from the materials of the whole table', () => {
+    const result = calculateChiefCharm([{ from: null, to: 'level-18-stage-0' }]);
+    expect(result.eventPoints.svs).toBe(7100 * 2800 + 6910 * 2800 + 575 * 90000);
+  });
+
+  it('pays the same SvS points per material on every day that has the row', () => {
+    ['charm-guide', 'charm-design', 'charm-secrets'].forEach((itemId) => {
+      const points = events()
+        .find('svs-state-of-power')!
+        .days!.flatMap((d) => d.scoring)
+        .filter((s) => s.itemId === itemId)
+        .map((s) => s.points);
+      expect(points.length).toBe(3);
+      expect(new Set(points).size).toBe(1);
+    });
   });
 });

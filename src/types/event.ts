@@ -116,6 +116,8 @@ export interface GameEventScoringAction {
   points: number;
   itemId?: string;
   itemIds?: string[];
+  /** Number of items that one payment of `points` covers. Absent means 1. */
+  quantity?: number;
 }
 
 export interface GameEventVersion {

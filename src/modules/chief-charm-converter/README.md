@@ -36,5 +36,6 @@ and `fromQuantity`, `toItemId` and `toQuantity`. Both item ids are ids from `ite
 
 ## Notes
 
-These conversions have no `weeklyLimit`. The Chief Gear converter does have one. See
-[Chief Gear Converter](../chief-gear-converter/README.md).
+`weeklyLimit` is the maximum number of times that an exchange can be used in one week. It is 500 for
+the exchanges between Charm Guides and Charm Designs, and 50 for the exchanges into Charm Secrets.
+See also [Chief Gear Converter](../chief-gear-converter/README.md).

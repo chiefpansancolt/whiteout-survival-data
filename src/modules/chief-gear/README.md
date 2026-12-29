@@ -92,12 +92,14 @@ The materials are Hardened Alloy, Polishing Solution, Design Plans, and Lunar Am
 linked to its `items()` id by matching the material icon filename to the icon already downloaded for
 that item.
 
-The score is what events count. The rows "Raise max Chief Gear score by 1" pay 36 points per score
-point in SvS and King of Icefield, 22 in Alliance Showdown, and 500 in Hall of Chief. The score does
-not depend on power. A whole level scores 1,125 and 1,875 for the two Common levels, 3,000 to 5,440
-for Rare, 3,230 to 4,085 for Epic, 6,250 for every Mythic level, and 9,560 for Legendary up to T3.
-From Legendary T4 it is 15,560, 15,400, or 15,390. The steps that lead to a level split its score
-evenly, and they add up to the level score for all 54 levels.
+The score is what King of Icefield, Alliance Showdown, and Hall of Chief count. The rows "Raise
+Chief Gear max score by 1" pay 36 points per score point in King of Icefield, 22 in Alliance
+Showdown, and 500 in Hall of Chief. SvS pays for the materials used instead: 14,400 points for each
+Lunar Amber, 1,440 for each Design Plans, 288 for each Polishing Solution, and 144 for each 50
+Hardened Alloy. The score does not depend on power. A whole level scores 1,125 and 1,875 for the two
+Common levels, 3,000 to 5,440 for Rare, 3,230 to 4,085 for Epic, 6,250 for every Mythic level, and
+9,560 for Legendary up to T3. From Legendary T4 it is 15,560, 15,400, or 15,390. The steps that lead
+to a level split its score evenly, and they add up to the level score for all 54 levels.
 
 The set bonus is described in the section below.
 

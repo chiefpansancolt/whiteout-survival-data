@@ -101,6 +101,9 @@ game:
 An action has an `itemId` or `itemIds`, never both. The 13 "Use 1 Widget of any Hero Exclusive Gear"
 rows have no link, because `items()` has no widget items.
 
+An action can have a `quantity` when one payment covers more than one item. "Use 50 Hardened Alloy"
+in State of Power pays 144 points with a `quantity` of 50.
+
 A reward has an `itemId` when it is one item. When the game names a group of items, the reward has
 `itemIds`, a list of the items of the group. The Battle Commendation Custom Chest of State of Power
 uses it, with the 18 chests of generations 2 to 19.

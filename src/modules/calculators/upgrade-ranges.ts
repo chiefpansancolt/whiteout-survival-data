@@ -8,22 +8,38 @@ export interface UpgradeLevel {
   score: number;
 }
 
-const EVENT_IDS: Record<keyof UpgradeEventPoints, string> = {
-  svs: 'svs-state-of-power',
+const SVS_EVENT_ID = 'svs-state-of-power';
+
+type ScoreEventKey = Exclude<keyof UpgradeEventPoints, 'svs'>;
+
+const EVENT_IDS: Record<ScoreEventKey, string> = {
   allianceShowdown: 'alliance-showdown',
   kingOfIcefield: 'king-of-icefield',
   hallOfChief: 'hall-of-chief',
 };
 
-function pointsPerScore(rowPattern: RegExp): UpgradeEventPoints {
-  const result = {} as UpgradeEventPoints;
-  (Object.keys(EVENT_IDS) as (keyof UpgradeEventPoints)[]).forEach((key) => {
+function pointsPerScore(rowPattern: RegExp): Record<ScoreEventKey, number> {
+  const result = {} as Record<ScoreEventKey, number>;
+  (Object.keys(EVENT_IDS) as ScoreEventKey[]).forEach((key) => {
     result[key] = events()
       .find(EVENT_IDS[key])!
       .days!.flatMap((day) => day.scoring)
       .find((row) => rowPattern.test(row.action))!.points;
   });
   return result;
+}
+
+function svsPointsPerItem(): Map<string, number> {
+  const rows = events()
+    .find(SVS_EVENT_ID)!
+    .days!.flatMap((day) => day.scoring)
+    .filter((row) => row.itemId !== undefined);
+  return new Map(rows.map((row) => [row.itemId!, row.points / (row.quantity ?? 1)]));
+}
+
+function svsPoints(materials: UpgradeMaterial[]): number {
+  const perItem = svsPointsPerItem();
+  return Math.round(materials.reduce((sum, m) => sum + m.amount * perItem.get(m.itemId)!, 0));
 }
 
 function addMaterials(lists: UpgradeMaterial[][]): UpgradeMaterial[] {
@@ -43,7 +59,8 @@ function indexOfLevel(levels: UpgradeLevel[], id: string, label: string): number
  * and including `to`.
  *
  * @param label Name of the kind of piece in error messages.
- * @param scoreRowPattern Matches the scoring row of each event that pays points for this score.
+ * @param scoreRowPattern Matches the scoring row of each event that pays points for this score. SvS
+ *   is the exception. It pays points for each material used, so it does not use this pattern.
  * @throws Error when a range names a level that does not exist.
  * @throws RangeError when a range goes down.
  */
@@ -66,13 +83,14 @@ export function upgradeRanges(
   });
   const score = steps.reduce((sum, l) => sum + l.score, 0);
   const perScore = pointsPerScore(scoreRowPattern);
+  const materials = addMaterials(steps.map((l) => l.materials));
   return {
     steps: steps.length,
-    materials: addMaterials(steps.map((l) => l.materials)),
+    materials,
     score,
     power,
     eventPoints: {
-      svs: score * perScore.svs,
+      svs: svsPoints(materials),
       allianceShowdown: score * perScore.allianceShowdown,
       kingOfIcefield: score * perScore.kingOfIcefield,
       hallOfChief: score * perScore.hallOfChief,

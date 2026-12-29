@@ -13,7 +13,7 @@ result.steps; // 2
 result.materials; // [{ itemId: 'charm-guide', amount: 45 }, { itemId: 'charm-design', amount: 20 }]
 result.score; // 1875
 result.power; // 288000
-result.eventPoints.svs; // 131250
+result.eventPoints.svs; // 182000
 ```
 
 ## Input
@@ -43,10 +43,14 @@ The levels of `chiefCharm()` form one ordered list. For a range, the calculator 
 after `from` up to and including `to`. It adds the materials and the score of those levels, and the
 power gain is the difference of the cumulative `powerTotal` values. Ranges are added together.
 
-Event points are the score times the points that the "Raise Chief Charm max score" row pays in each
-event. The calculator reads that row from the `scoring` lists of `svs-state-of-power`,
-`alliance-showdown`, `king-of-icefield`, and `hall-of-chief` in `events()`. In the example, a score
-of 1,875 is worth 70 points per score in SvS, which gives 131,250.
+SvS points are the sum of the materials used times the points that each material pays. The
+calculator reads the rows of Charm Guide, Charm Design, and Charm Secrets from the `scoring` lists
+of `svs-state-of-power` in `events()`. In the example, 45 Charm Guides and 20 Charm Designs are
+worth 2,800 points each, which gives 182,000.
+
+The other events pay points for the score. The calculator multiplies the score by the points that
+the "Raise Chief Charm max score" row pays in `alliance-showdown`, `king-of-icefield`, and
+`hall-of-chief`.
 
 ## Errors
 

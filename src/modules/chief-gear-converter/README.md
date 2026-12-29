@@ -38,5 +38,4 @@ The module holds 7 conversions from `data/converters/chief-gear.json`. Each one 
 ## Notes
 
 `weeklyLimit` is the maximum number of times that an exchange can be used in one week. The Chief
-Charm converter does not have this field. See
-[Chief Charm Converter](../chief-charm-converter/README.md).
+Charm converter has the same field. See [Chief Charm Converter](../chief-charm-converter/README.md).

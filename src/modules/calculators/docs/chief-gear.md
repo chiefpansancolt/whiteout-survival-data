@@ -16,7 +16,7 @@ result.steps; // 4
 result.materials; // [{ itemId: 'hardened-alloy', amount: 22000 }, { itemId: 'polishing-solution', amount: 220 }]
 result.score; // 10500
 result.power; // 510000
-result.eventPoints.svs; // 378000
+result.eventPoints.svs; // 126720
 ```
 
 ## Input
@@ -46,11 +46,15 @@ after `from` up to and including `to`. It adds the materials and the score of th
 power gain is the difference of the cumulative `powerTotal` values. Ranges are added together, so
 two pieces cost the sum of their ranges.
 
-Event points are the score times the points that the "Raise Chief Gear max score" row pays in each
-event. The calculator reads that row from the `scoring` lists of `svs-state-of-power`,
-`alliance-showdown`, `king-of-icefield`, and `hall-of-chief` in `events()`, so no point value is
-copied into code. In the example, a score of 10,500 is worth 36 points per score in SvS, which gives
-378,000.
+SvS points are the sum of the materials used times the points that each material pays. The
+calculator reads the rows of Lunar Amber, Design Plans, Polishing Solution, and Hardened Alloy from
+the `scoring` lists of `svs-state-of-power` in `events()`, so no point value is copied into code.
+Hardened Alloy pays 144 points for each 50, so each one is worth 2.88. In the example, 22,000
+Hardened Alloy and 220 Polishing Solution give 63,360 and 63,360, which is 126,720.
+
+The other events pay points for the score. The calculator multiplies the score by the points that
+the "Raise Chief Gear max score" row pays in `alliance-showdown`, `king-of-icefield`, and
+`hall-of-chief`.
 
 ## Errors
 

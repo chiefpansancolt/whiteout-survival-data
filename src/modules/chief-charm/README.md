@@ -51,11 +51,13 @@ three.
 A charm changes its look at each of its 18 levels. For that reason `images` is a plain array and not
 a map by rarity, as it is for Chief Gear.
 
-The score is what events count. The rows "Raise Chief Charm max score by 1" pay 70 points per score
-point in SvS and King of Icefield, 45 in Alliance Showdown, and 1,000 in Hall of Chief. The score
-does not depend on power. A whole level scores 625, 1,250, 3,125, 8,750, 11,250, 12,500, 12,500,
-13,000, 14,000, 15,000, 16,000, 17,000, 18,000, 19,000, 20,000, 21,000, 22,500, and 24,300 for
-levels 1 to 18. A level with several steps splits its score evenly over them, with the remainder on
-the first steps. The game does not confirm this split. The steps that lead up to a level carry its
-score, so the rows `level-4-stage-1`, `level-4-stage-2`, `level-4-stage-3`, and `level-5-stage-0`
-together score 11,250, the whole score of level 5.
+The score is what King of Icefield, Alliance Showdown, and Hall of Chief count. The rows "Raise
+Chief Charm max score by 1" pay 70 points per score point in King of Icefield, 45 in Alliance
+Showdown, and 1,000 in Hall of Chief. SvS pays for the materials used instead: 2,800 points for each
+Charm Guide and Charm Design, and 90,000 for each Charm Secrets. The score does not depend on power.
+A whole level scores 625, 1,250, 3,125, 8,750, 11,250, 12,500, 12,500, 13,000, 14,000, 15,000,
+16,000, 17,000, 18,000, 19,000, 20,000, 21,000, 22,500, and 24,300 for levels 1 to 18. A level with
+several steps splits its score evenly over them, with the remainder on the first steps. The game
+does not confirm this split. The steps that lead up to a level carry its score, so the rows
+`level-4-stage-1`, `level-4-stage-2`, `level-4-stage-3`, and `level-5-stage-0` together score
+11,250, the whole score of level 5.
